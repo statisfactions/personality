@@ -292,7 +292,12 @@ def pc_top_loaded(n_pcs=5, k=10, which="level", labels=None, mem=None):
     "kind" loads positive (as top_component), later PCs so their longer tail
     is positive (sum of cubed loadings > 0). Returns a long DataFrame
     indexed (channel, pc, rank) with share (spectrum_share, SHARE_DIAG) and
-    the top_loaded columns."""
+    the top_loaded columns, plus unique_pos / unique_neg: words specific to
+    this PC (as scripts/battery_pcs.py): among the 20% largest |loadings| on
+    it, ranked by purity |v_j| / sqrt(sum over the n_pcs PCs of v^2), so a
+    word that loads on every leading PC drops out. (Cross-channel
+    specificity, PC1 loadings beyond the other four channels' mean, is
+    pc1_summary's unique_pos / unique_neg.)"""
     import pandas as pd
     labels = labels or load.adjectives()
     mem = mem or {c: members(c, labels) for c in CHANNELS}
@@ -303,11 +308,16 @@ def pc_top_loaded(n_pcs=5, k=10, which="level", labels=None, mem=None):
     for c in CHANNELS:
         A = _zero_diag(M[c]); w, V = np.linalg.eigh(A); o = np.argsort(w)[::-1]
         share = spectrum_share(w, SHARE_DIAG[c])
+        Vk = V[:, o[:n_pcs]]; norm = np.sqrt((Vk ** 2).sum(1)) + 1e-12
         for j in range(n_pcs):
             v = V[:, o[j]]
             v = v * (np.sign(v[labels.index("kind")]) if j == 0 and which != "top"
                      else np.sign((v ** 3).sum()))
             t = top_loaded(v, labels, k).reset_index()
+            big = np.abs(v) >= np.percentile(np.abs(v), 80); pur = np.abs(v) / norm
+            for side, sgn in (("unique_pos", 1), ("unique_neg", -1)):
+                idx = np.where(big & (sgn * v > 0))[0]; idx = idx[np.argsort(-pur[idx])][:k]
+                t[side] = [labels[i] for i in idx] + [None] * (k - len(idx))
             t.insert(0, "share", float(share[o[j]])); t.insert(0, "pc", j + 1); t.insert(0, "channel", c)
             rows.append(t)
     return pd.concat(rows).set_index(["channel", "pc", "rank"])
