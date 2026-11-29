@@ -6267,3 +6267,45 @@ of 49 people): ipsatized HUMAN 24.0 [19.1, 28.4] vs SELF 15.4; row-centered
 ~1.6x not 4x. The bandwidth series "ENACT 5-10 ~ TIDE 9 ~ 11.6 << human 50"
 inherits the confound; recheck each at matched n. Also: PR must use the
 unit-diagonal matrix; the zero-diagonal positive part deflates HUMAN 27 -> 9.
+
+GRADE of P1-P3 above (late, 2026-11-29; the run finished 2026-11-08):
+P1 HIT: 17 of the low-mass models reach r(EV, generated) >= .8 (most .85-.95).
+P2 MOSTLY HIT: of the low-cohort-r models, Llama-2-13b -.08, falcon .16,
+Llama-3.2-1B .13, InternLM3 -.07 fail; R1-Llama/stablelm/InternLM2.5 unparseable.
+P3 MISS: parse >= .8 for only about half. Part of the miss is MY PARSER: the
+regex `(?![\d.])` rejects "5." so Mistral-7B-v0.1 ("5. It is likely...") scored
+parse 0.
+DIAGNOSIS from the saved examples (rgb 2026-11-29: "burn the GPU a bit if a
+simple heuristic pulls more faithfulness out of the chattier models"):
+  (a) SentencePiece space artifact: Llama-2/vicuna/Mistral-v0.1 tokenize "5" as
+      ['▁','5'], so the first answer token is a bare '▁' and position-0 digit
+      mass is ~0 even when the answer is a bare digit (vicuna: parse 1.0,
+      mass 0). Probably also Phi-3 x3, Mistral-v0.3, zephyr, and 4 of the 6
+      zero-mass SELF models.
+  (b) preamble: "I would rate ... as a 5", "Number: 5", "What an intriguing
+      question! I would rate...".
+  (c) broken output, not chattiness: InternLM2.5/3 emit garbage tokens,
+      falcon-7b closes the turn ("\nUser"). Loading/template problems.
+  (d) explain/refuse: Mistral-Small, phi-4, stablelm, Llama-2-13b sometimes
+      lecture instead of answering.
+
+## JUDGE lead-in pilot: prefill heuristic for low-mass models (2026-11-29)
+
+scripts/judge_leadin_pilot.py over the 28 low-mass models. Same 150 pairs as
+mass_faithfulness (seed 0), split 75 calibration / 75 held-out; greedy
+48-token answers parsed with the fixed regex. Readout = SKIP-WHITESPACE: if the
+argmax next token decodes to pure whitespace, append it and re-read (max 2).
+Prefill menu: "", "Number:", "Rating:", "I would rate this as a", and the
+model's modal lead-in (text before the digit, calibration answers) if it
+covers >= 20% of them. Per model choose, on calibration, the highest median
+digit mass among candidates with r(EV, generated) >= .8; report held-out mass,
+r, argmax agreement. PASS = held-out median mass >= .5 and r >= .8.
+Predictions (registered before running):
+  Q1. Skip-whitespace alone (empty prefill) lifts held-out mass >= .5 for >= 6
+      of the 9 SentencePiece models (Llama-2 x2, vicuna, Mistral-v0.1/v0.3,
+      zephyr, Phi-3 x3).
+  Q2. vicuna, Mistral-v0.1 and Llama-2-7b PASS (now r .74 / unparsed / .52).
+  Q3. Of the preamblers (Llama-3-8B, Llama-3.1-8B, Llama-3.2-1B, gemma-2b,
+      R1-Qwen), >= 3 PASS; Llama-3.2-1B fails on r.
+  Q4. InternLM2.5/3 do not PASS (broken, not chatty).
+  Q5. Of the 11 currently unusable models, 4-6 PASS.
