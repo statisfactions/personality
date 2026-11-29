@@ -314,6 +314,21 @@ not regenerated).
    tired, sleepy, scared) -> trait/state split; REPRESENT = health and
    disability words (handicapped, disabled, sickly). Caveat: JUDGE centrality
    includes the model's scale use (generosity).
+   - **Is REPRESENT's desirability share just a pinched ball? (2026-11-29,
+     rgb.)** Toy: 525 random unit vectors in d = 4096, half "positive",
+     pinched toward one fixed axis. Real REPRESENT (n = 49, already
+     adjective-centered): PC1 8.7%, r .91 with SDY; 8.4% along the SDY
+     scores themselves (263 rated words). Toy shares, centered as the real
+     grids are: positive end only, pinched to pos-pos .10 -> 2.7% (5.2%
+     uncentered; centering splits the offset across both halves, pos-pos
+     falls to .023); both ends at opposite poles matching .103 / .073 ->
+     8.9%; no pinch 0.3%. So a two-pole single axis reproduces the share,
+     but not the blocks: one axis forces pos-neg^2 = pos-pos x neg-neg
+     (predicts -.087, observed -.044), and a centered single axis with
+     equal halves forces pos-pos = neg-neg. About half the within-half
+     closeness, and the whole good-is-denser asymmetry, live off the
+     desirability axis. The axis accounts for the share; the density
+     story is beyond it. Script was scratch (not in repo).
 
 8. **Noise floor for the joint-axis shares; what axis 2 means outside
    REPRESENT (2026-11-08).** Floor = 1/n = 0.19% (expected share of an
