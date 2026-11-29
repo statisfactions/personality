@@ -272,6 +272,47 @@ def top_component(M, labels, ref="kind", diag="ones"):
     return v * np.sign(v[labels.index(ref)]), float(w[k]), float(spectrum_share(w, diag)[k])
 
 
+def top_loaded(v, labels, k=10):
+    """The k highest- and k lowest-loading adjectives on direction v (one
+    loading per label: an eigenvector, a joint axis, a norm vector).
+    DataFrame with rank rows 1..k and columns pos, pos_load, neg, neg_load."""
+    import pandas as pd
+    v = np.asarray(v, float); o = np.argsort(v)
+    hi, lo = o[::-1][:k], o[:k]
+    return pd.DataFrame({"pos": [labels[i] for i in hi], "pos_load": v[hi],
+                         "neg": [labels[i] for i in lo], "neg_load": v[lo]},
+                        index=pd.RangeIndex(1, k + 1, name="rank"))
+
+
+def pc_top_loaded(n_pcs=5, k=10, which="level", labels=None, mem=None):
+    """top_loaded for the leading PCs of every channel's cohort matrix.
+    which: "raw", "level" (level removed, the default) or "top" (level and
+    top removed, so pc1 here is the second component of "level"). PCs are
+    the largest eigenvalues of the zero-diagonal matrix; PC1 is signed so
+    "kind" loads positive (as top_component), later PCs so their longer tail
+    is positive (sum of cubed loadings > 0). Returns a long DataFrame
+    indexed (channel, pc, rank) with share (spectrum_share, SHARE_DIAG) and
+    the top_loaded columns."""
+    import pandas as pd
+    labels = labels or load.adjectives()
+    mem = mem or {c: members(c, labels) for c in CHANNELS}
+    M = {"raw": lambda: {c: cohort_matrix(mem[c][0], mem[c][1]) for c in CHANNELS},
+         "level": lambda: channel_level_removed(labels, mem),
+         "top": lambda: channel_residuals(labels, mem)}[which]()
+    rows = []
+    for c in CHANNELS:
+        A = _zero_diag(M[c]); w, V = np.linalg.eigh(A); o = np.argsort(w)[::-1]
+        share = spectrum_share(w, SHARE_DIAG[c])
+        for j in range(n_pcs):
+            v = V[:, o[j]]
+            v = v * (np.sign(v[labels.index("kind")]) if j == 0 and which != "top"
+                     else np.sign((v ** 3).sum()))
+            t = top_loaded(v, labels, k).reset_index()
+            t.insert(0, "share", float(share[o[j]])); t.insert(0, "pc", j + 1); t.insert(0, "channel", c)
+            rows.append(t)
+    return pd.concat(rows).set_index(["channel", "pc", "rank"])
+
+
 def congruence_table(which="level", labels=None, mem=None):
     """5x5 DataFrame of off-diagonal Pearson congruence on the full 525
     matrices. which: "raw" (native coefficients), "level" (level removed),
