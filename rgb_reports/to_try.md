@@ -6324,7 +6324,7 @@ GRADE (2026-11-29, all 28 run; results/adjectives/introspect_full/leadin_pilot.j
   Q5 HIT (top edge): 6 of the 11 unusable PASS (Llama-2-7b/13b, vicuna,
      Mistral-v0.1, Llama-3.2-1B, R1-Qwen); fail: R1-Llama, stablelm,
      falcon, InternLM x2.
-  Overall 21/28 PASS. Fails: R1-Llama-8B, stablelm-2-12b, falcon-7b,
+  Overall 20/28 PASS (corrected 2026-11-29; first count said 21). Fails: R1-Llama-8B, stablelm-2-12b, falcon-7b,
   InternLM2.5/3, gemma-2b, Mistral-Small-24B, Aya-expanse-32B (last two:
   high r vs generation on the few parsed answers, but no prefill in the menu
   got digit mass up; not tried further).
@@ -6333,5 +6333,11 @@ GRADE (2026-11-29, all 28 run; results/adjectives/introspect_full/leadin_pilot.j
   prefills, each by <= .04 in calibration r; every model PASSes either way.
   Use the re-picked prefill for the full runs (Mistral-v0.3: held-out r .98
   empty vs .89 "Rating:").
-  NEXT (rgb's call, GPU): full JUDGE runs with the chosen prefill for the 21
+  NEXT (rgb's call, GPU): full JUDGE runs with the chosen prefill for the 20
   (~275k prompts each; 2-3 h at 7B, 8-9 h at 32B), then the inclusion rule.
+QUEUED 2026-11-29 16:55: scripts/gpu_chain_judge_prefill.sh over the 20,
+smallest first (tmp/judge_prefill_todo.tsv), to <stem>_tom_likely_dir_pf.npz
+(original runs kept; base-rate query/fit not rerun). Status page:
+scripts/judge_prefill_status.py -> tmp/status_judge, served on :8766.
+Skip-whitespace re-reads run a second uncached forward pass, so speed is
+~0.58x the original runs: ~90 h total.
