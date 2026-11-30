@@ -51,6 +51,9 @@ ap = argparse.ArgumentParser(); ap.add_argument("--k", type=int, default=6)
 ap.add_argument("--drop", nargs="*", default=[])
 ap.add_argument("--ips", action="store_true",
                 help="add ipsatized Human/Self, scored on the fixed axes (not in the fit)")
+ap.add_argument("--show", nargs="*", default=None,
+                help="display only these channels (fit unchanged), e.g. HUMAN REPRESENT JUDGE ENACT")
+ap.add_argument("--out", default=None, help="output path (one file; extension picks the format)")
 args = ap.parse_args()
 SUF = "".join(f"_no{c}" for c in args.drop)
 REF = "results/persona_vectors/joint_diag/joint_diag_k7"       # where the names live
@@ -74,6 +77,10 @@ if args.ips:   # ipsatized (row z-scored) Human/Self after their row-centered co
         Xz = X - X.mean(1, keepdims=True); Xz /= Xz.std(1, keepdims=True)
         per, own = J.item_shares(Q, C.cohort_matrix(kind, Xz), C.SHARE_DIAG[c])
         CH.append(c + "_ips"); CHD.append(c.title() + r"$^{\dagger}$"); SH.append(per); OWNK.append(own)
+if args.show:   # display-only subset (slides, rgb 2026-11-29): the fit and its axes are unchanged
+    keep = [t for t, c in enumerate(CH) if c.split("_")[0] in args.show]
+    CH, CHD = [CH[t] for t in keep], [CHD[t] for t in keep]
+    SH, OWNK = [SH[t] for t in keep], [OWNK[t] for t in keep]
 NFIT = sum(not c.endswith("_ips") for c in CH)          # fitted channels come first
 GAP = 0.45                                               # whitespace before the scored-only ones
 XPOS = np.array([t + (GAP if t >= NFIT else 0) for t in range(len(CH))])
@@ -187,8 +194,12 @@ fig.text(axb.get_position().x0 - 0.06, 0.95, "(b) each channel's variance, by ax
 if args.ips:
     fig.text(axa.get_position().x0, 0.035, r"$^{\dagger}$ipsatized (each respondent's profile z-scored); scored on the fixed axes, not in the fit",
              ha="left", fontsize=7, color=MUTED)
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
-for ext in ("pdf", "png"):
-    fig.savefig(f"{OUT}.{ext}", dpi=200)
-print("wrote", OUT, "| names:", NAMES, f"| shared sum / own top-{K}:",
+if args.out:
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    fig.savefig(args.out, dpi=200)
+else:
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    for ext in ("pdf", "png"):
+        fig.savefig(f"{OUT}.{ext}", dpi=200)
+print("wrote", args.out or OUT, "| names:", NAMES, f"| shared sum / own top-{K}:",
       {c: (round(float(SH[t].sum()), 3), round(float(OWNK[t]), 3)) for t, c in enumerate(CH)})
