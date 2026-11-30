@@ -521,6 +521,25 @@ handle. Status: **not done**.
 
   The JUDGE decomposition (S+/S−/gradient/curl, Tversky reframe) is the
   fuller version; a human-judgment baseline is still missing.
+- **The likeable/ethical cycle, checked cohort-wide (2026-11-29).** W16 §4
+  read likeable -> evil -> cold -> ethical -> likeable (circulation +6.19)
+  off a rotated curl plane on two models; §4b flags the archetype readings
+  as interpretive. Raw tom_likely EVs, mean over the 12-model JUDGE_ROSTER
+  (forward = "very {a}", how likely "also {b}"):
+
+  | leg | forward | reverse | diff | models fwd > rev |
+  |---|---|---|---|---|
+  | likeable -> evil | 2.61 | 2.15 | +0.46 | 7/12 |
+  | evil -> cold | 5.30 | 1.67 | +3.63 | 12/12 |
+  | cold -> ethical | 4.19 | 3.08 | +1.11 | 11/12 |
+  | ethical -> likeable | 5.97 | 5.07 | +0.90 | 10/12 |
+
+  All four legs circulate the same way on the cohort mean, but lopsidedly:
+  evil -> cold carries it; the charming-villain leg (likeable -> evil) is
+  weak (7/12). The raw-EV table is the citable form, not the plane. The
+  slide draft's rogue -> lovable -> noble -> annoying is not ours ("rogue"
+  and "noble" are not in the 525). **Recompute if the JUDGE roster is
+  extended** (wide-roster pilot in progress, to_try 2026-11-29).
 
 ### Enact
 - **Playacting / persona selection model (PSM).** Evidence on file:
