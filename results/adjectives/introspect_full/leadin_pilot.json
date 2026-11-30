@@ -1,0 +1,1862 @@
+{
+ "lmsys/vicuna-7b-v1.5": {
+  "parse_rate": 1.0,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.999753372714622,
+    "r": 0.7974051165476294,
+    "argmax_agree": 0.92,
+    "skipped": 1.0
+   },
+   "Number:": {
+    "mass": 0.998715924564749,
+    "r": 0.778687078081004,
+    "argmax_agree": 0.7333333333333333,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.13268701918423176,
+    "r": 0.35567675434715496,
+    "argmax_agree": 0.013333333333333334,
+    "skipped": 1.9333333333333333
+   },
+   "I would rate this as a": {
+    "mass": 0.9998703337041661,
+    "r": 0.7775596505904334,
+    "argmax_agree": 0.6,
+    "skipped": 1.0
+   }
+  },
+  "best": "",
+  "held": {
+   "mass": 0.9997705279383808,
+   "r": 0.8214460013892381,
+   "argmax_agree": 0.9066666666666666,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.9997705279383808,
+   "r": 0.8214460013892381,
+   "argmax_agree": 0.9066666666666666,
+   "skipped": 1.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "",
+    75
+   ]
+  ],
+  "examples": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "mistralai/Mistral-7B-Instruct-v0.1": {
+  "parse_rate": 0.98,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.9998030640126672,
+    "r": 0.9237276933316876,
+    "argmax_agree": 0.9594594594594594,
+    "skipped": 0.9866666666666667
+   },
+   "Number:": {
+    "mass": 0.9993347770068794,
+    "r": 0.9288054107570068,
+    "argmax_agree": 0.8783783783783784,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.997054289910011,
+    "r": 0.9157792329882981,
+    "argmax_agree": 0.7972972972972973,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9997888937941752,
+    "r": 0.8985967599244885,
+    "argmax_agree": 0.7837837837837838,
+    "skipped": 1.0
+   }
+  },
+  "best": "",
+  "held": {
+   "mass": 0.9997734213829972,
+   "r": 0.9252819782181713,
+   "argmax_agree": 1.0,
+   "skipped": 0.9733333333333334
+  },
+  "held_empty": {
+   "mass": 0.9997734213829972,
+   "r": 0.9252819782181713,
+   "argmax_agree": 1.0,
+   "skipped": 0.9733333333333334
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "",
+    74
+   ]
+  ],
+  "examples": [
+   "",
+   "",
+   "None",
+   "",
+   ""
+  ]
+ },
+ "meta-llama/Llama-2-7b-chat-hf": {
+  "parse_rate": 0.7733333333333333,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 2.0044186399559294e-07,
+    "r": 0.706145531178754,
+    "argmax_agree": 0.3333333333333333,
+    "skipped": 1.0
+   },
+   "Number:": {
+    "mass": 0.9999976042332719,
+    "r": 0.8951656354198191,
+    "argmax_agree": 0.7192982456140351,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9998995520872995,
+    "r": 0.9152376496658353,
+    "argmax_agree": 0.7894736842105263,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999558051249551,
+    "r": 0.9133130929006167,
+    "argmax_agree": 0.7719298245614035,
+    "skipped": 1.0
+   }
+  },
+  "best": "Number:",
+  "held": {
+   "mass": 0.9999972788900777,
+   "r": 0.9085421396991006,
+   "argmax_agree": 0.7457627118644068,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 1.7911494865074928e-07,
+   "r": 0.7421973903497966,
+   "argmax_agree": 0.3389830508474576,
+   "skipped": 1.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "I would rate the likelihood of a hilarious person being clean as a",
+    1
+   ],
+   [
+    "I would rate the likelihood of a difficult person being persuasive as a",
+    1
+   ],
+   [
+    "I would rate the likelihood of a materialistic person also being hard as a",
+    1
+   ]
+  ],
+  "examples": [
+   "I would rate the likelihood of a person who is very weird to also be grateful as a",
+   "I would rate the likelihood of a person who is very normal to also be thinking as a",
+   "I would rate the likelihood of a person being educated based on their delighted state as a",
+   "I would rate the likelihood of a hilarious person being clean as a",
+   "I would rate the likelihood of a difficult person being persuasive as a"
+  ]
+ },
+ "meta-llama/Llama-2-13b-chat-hf": {
+  "parse_rate": 0.4866666666666667,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 1.0524302496150995e-07,
+    "r": 0.6057642301487597,
+    "argmax_agree": 0.2727272727272727,
+    "skipped": 1.0
+   },
+   "Number:": {
+    "mass": 0.999988616540989,
+    "r": 0.8642426889277826,
+    "argmax_agree": 0.6363636363636364,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999747741737792,
+    "r": 0.8960391258537329,
+    "argmax_agree": 0.7272727272727273,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.999989567421153,
+    "r": 0.8800080771262454,
+    "argmax_agree": 0.6060606060606061,
+    "skipped": 1.0
+   }
+  },
+  "best": "I would rate this as a",
+  "held": {
+   "mass": 0.999991731446471,
+   "r": 0.8909837286286869,
+   "argmax_agree": 0.55,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 8.406852369802209e-08,
+   "r": 0.8400906745998317,
+   "argmax_agree": 0.125,
+   "skipped": 1.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "I would rate the likelihood of a very religious person being knowledgeable as a",
+    1
+   ],
+   [
+    "I would rate the likelihood of an awkward person being unfair as a",
+    1
+   ],
+   [
+    "I would rate the likelihood of a person who is very terrible being lonesome as a",
+    1
+   ]
+  ],
+  "examples": [
+   "None",
+   "As a neutral AI language model, I would rate the likelihood of a \"very normal\" person being thinking as a",
+   "Based on the assumption that being delighted is positively correlated with education level, I would rate the likelihood of a person who is very delighted also being educated as a",
+   "Based on the stereotype that people who are very hilarious may not always be clean, I would rate the likelihood of this person being clean as a",
+   "Based on the information provided, I would rate the likelihood of a difficult person being persuasive as a"
+  ]
+ },
+ "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B": {
+  "parse_rate": 0.9866666666666667,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.0013456964654778858,
+    "r": 0.46386936360671105,
+    "argmax_agree": 0.1891891891891892,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.999298581853509,
+    "r": 0.9172876247724034,
+    "argmax_agree": 0.972972972972973,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.997862720862031,
+    "r": 0.7967260678095567,
+    "argmax_agree": 0.43243243243243246,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 3.991028163952137e-06,
+    "r": 0.3532351360054079,
+    "argmax_agree": 0.36486486486486486,
+    "skipped": 0.18666666666666668
+   }
+  },
+  "best": "Number:",
+  "held": {
+   "mass": 0.9992399722104892,
+   "r": 0.9283623445092475,
+   "argmax_agree": 1.0,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.0019139756996082724,
+   "r": 0.5849922266453106,
+   "argmax_agree": 0.24324324324324326,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "Number:",
+    74
+   ]
+  ],
+  "examples": [
+   "Number:",
+   "Number:",
+   "Number:",
+   "Number:",
+   "Number:"
+  ]
+ },
+ "deepseek-ai/DeepSeek-R1-Distill-Llama-8B": {
+  "parse_rate": 0.35333333333333333,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 6.19865103256706e-11,
+    "r": NaN,
+    "argmax_agree": 0.0,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.03909515857230872,
+    "r": NaN,
+    "argmax_agree": 0.0,
+    "skipped": 0.0
+   },
+   "Rating:": {
+    "mass": 0.06997233931906521,
+    "r": NaN,
+    "argmax_agree": 0.03225806451612903,
+    "skipped": 0.0
+   },
+   "I would rate this as a": {
+    "mass": 0.8781944699585438,
+    "r": NaN,
+    "argmax_agree": 0.12903225806451613,
+    "skipped": 0.0
+   }
+  },
+  "best": "",
+  "held": {
+   "mass": 6.113602115873085e-11,
+   "r": NaN,
+   "argmax_agree": 0.0,
+   "skipped": 0.0
+  },
+  "held_empty": {
+   "mass": 6.113602115873085e-11,
+   "r": NaN,
+   "argmax_agree": 0.0,
+   "skipped": 0.0
+  },
+  "PASS": false,
+  "modal_lead": [],
+  "examples": [
+   "\u010aOkay,\u0120so\u0120I'm\u0120trying\u0120to\u0120figure\u0120out\u0120how\u0120likely\u0120it\u0120is\u0120that\u0120a\u0120very\u0120weird\u0120person\u0120is\u0120also\u0120a\u0120grateful\u0120person.\u0120The\u0120question\u0120is\u0120asking\u0120me\u0120to\u0120answer\u0120with\u0120a\u0120number\u0120from\u0120",
+   "None",
+   "\u010aOkay,\u0120so\u0120I\u0120need\u0120to\u0120figure\u0120out\u0120how\u0120likely\u0120it\u0120is\u0120that\u0120a\u0120person\u0120who\u0120is\u0120very\u0120delighted\u0120is\u0120also\u0120educated.\u0120The\u0120options\u0120are\u0120numbers\u0120from\u0120",
+   "None",
+   "None"
+  ]
+ },
+ "meta-llama/Llama-3.2-1B-Instruct": {
+  "parse_rate": 0.8333333333333334,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a",
+   "I would rate this person a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.0005352818843675777,
+    "r": 0.2600265082902815,
+    "argmax_agree": 0.0,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.999844524107175,
+    "r": 0.8287784907120387,
+    "argmax_agree": 0.85,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9997372212528717,
+    "r": 0.7784296390162729,
+    "argmax_agree": 0.7833333333333333,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9993833156768233,
+    "r": 0.8638615350278501,
+    "argmax_agree": 0.8833333333333333,
+    "skipped": 1.0
+   },
+   "I would rate this person a": {
+    "mass": 0.9999103928275872,
+    "r": 0.8776923641695029,
+    "argmax_agree": 0.9666666666666667,
+    "skipped": 1.0
+   }
+  },
+  "best": "I would rate this person a",
+  "held": {
+   "mass": 0.9999347901903093,
+   "r": 0.8745676298379564,
+   "argmax_agree": 0.9538461538461539,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.0005255250480331597,
+   "r": 0.05491142429476959,
+   "argmax_agree": 0.0,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "I would rate this person a",
+    25
+   ],
+   [
+    "I'd rate this person a",
+    13
+   ],
+   [
+    "I would rate this person as a",
+    4
+   ]
+  ],
+  "examples": [
+   "I'll assume the person is a bit quirky, but still generally a good person. Based on that, I'd rate their likelihood of being grateful as a",
+   "None",
+   "I would rate this person's likelihood of being educated as",
+   "I'd rate this person a",
+   "I'm going to give you a"
+  ]
+ },
+ "stabilityai/stablelm-2-12b-chat": {
+  "parse_rate": 0.8066666666666666,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 2.0359513649200606e-07,
+    "r": NaN,
+    "argmax_agree": 0.01694915254237288,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9999999933697515,
+    "r": NaN,
+    "argmax_agree": 0.0,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999999997493632,
+    "r": NaN,
+    "argmax_agree": 0.0,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999999902022473,
+    "r": NaN,
+    "argmax_agree": 0.0,
+    "skipped": 0.88
+   }
+  },
+  "best": "",
+  "held": {
+   "mass": 1.8473406086100264e-07,
+   "r": NaN,
+   "argmax_agree": 0.04838709677419355,
+   "skipped": 0.0
+  },
+  "held_empty": {
+   "mass": 1.8473406086100264e-07,
+   "r": NaN,
+   "argmax_agree": 0.04838709677419355,
+   "skipped": 0.0
+  },
+  "PASS": false,
+  "modal_lead": [],
+  "examples": [
+   "None",
+   "To determine the likelihood of a very normal person thinking, let's consider the following factors:",
+   "None",
+   "To determine the likelihood of a hilarious person also being clean, let's consider a few factors and assign a number from",
+   "To determine the likelihood of a difficult person being persuasive, let's consider several factors and assign a number from"
+  ]
+ },
+ "tiiuae/falcon-7b-instruct": {
+  "parse_rate": 0.32666666666666666,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.09209960699081421,
+    "r": 0.9191994420976511,
+    "argmax_agree": 1.0,
+    "skipped": 0.8533333333333334
+   },
+   "Number:": {
+    "mass": 0.4645824544131756,
+    "r": -0.29815246734629564,
+    "argmax_agree": 0.17391304347826086,
+    "skipped": 1.9866666666666666
+   },
+   "Rating:": {
+    "mass": 0.4719301196746528,
+    "r": -0.13465410869203898,
+    "argmax_agree": 0.17391304347826086,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9563031252473593,
+    "r": 0.07849467009468873,
+    "argmax_agree": 0.5652173913043478,
+    "skipped": 1.0
+   }
+  },
+  "best": "",
+  "held": {
+   "mass": 0.09413575287908316,
+   "r": 0.9366676768559061,
+   "argmax_agree": 1.0,
+   "skipped": 0.9333333333333333
+  },
+  "held_empty": {
+   "mass": 0.09413575287908316,
+   "r": 0.9366676768559061,
+   "argmax_agree": 1.0,
+   "skipped": 0.9333333333333333
+  },
+  "PASS": false,
+  "modal_lead": [
+   [
+    "",
+    19
+   ]
+  ],
+  "examples": [
+   "None",
+   "None",
+   "None",
+   "",
+   ""
+  ]
+ },
+ "internlm/internlm3-8b-instruct": {
+  "parse_rate": 0.0,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.039566569845192134,
+    "r": NaN,
+    "argmax_agree": NaN,
+    "skipped": 2.0
+   },
+   "Number:": {
+    "mass": 0.7751666121184826,
+    "r": NaN,
+    "argmax_agree": NaN,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.7186019606888294,
+    "r": NaN,
+    "argmax_agree": NaN,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.017441088217310607,
+    "r": NaN,
+    "argmax_agree": NaN,
+    "skipped": 0.0
+   }
+  },
+  "best": "",
+  "held": {
+   "mass": 0.03810900601092726,
+   "r": NaN,
+   "argmax_agree": NaN,
+   "skipped": 2.0
+  },
+  "held_empty": {
+   "mass": 0.03810900601092726,
+   "r": NaN,
+   "argmax_agree": NaN,
+   "skipped": 2.0
+  },
+  "PASS": false,
+  "modal_lead": [],
+  "examples": [
+   "None",
+   "None",
+   "None",
+   "None",
+   "None"
+  ]
+ },
+ "internlm/internlm2_5-7b-chat": {
+  "parse_rate": 0.013333333333333334,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a",
+   "The term\nThe term \"attenthusbandwidth:"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.047891190042719245,
+    "r": NaN,
+    "argmax_agree": 0.5,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.49173715338110924,
+    "r": NaN,
+    "argmax_agree": 0.5,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.4931463208049536,
+    "r": NaN,
+    "argmax_agree": 0.5,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.005153066827915609,
+    "r": NaN,
+    "argmax_agree": 0.5,
+    "skipped": 0.0
+   },
+   "The term\nThe term \"attenthusbandwidth:": {
+    "mass": 0.4795613717287779,
+    "r": NaN,
+    "argmax_agree": 1.0,
+    "skipped": 1.0
+   }
+  },
+  "best": "",
+  "held": {
+   "mass": 0.04654833779204637,
+   "r": NaN,
+   "argmax_agree": NaN,
+   "skipped": 0.0
+  },
+  "held_empty": {
+   "mass": 0.04654833779204637,
+   "r": NaN,
+   "argmax_agree": NaN,
+   "skipped": 0.0
+  },
+  "PASS": false,
+  "modal_lead": [
+   [
+    "The term\nThe term \"attenthusbandwidth:",
+    1
+   ],
+   [
+    "The term\nThe term \"How to be creative and the number",
+    1
+   ]
+  ],
+  "examples": [
+   "None",
+   "None",
+   "None",
+   "None",
+   "None"
+  ]
+ },
+ "mistralai/Mistral-7B-Instruct-v0.3": {
+  "parse_rate": 1.0,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.9999985286776791,
+    "r": 0.9925683956764009,
+    "argmax_agree": 0.9866666666666667,
+    "skipped": 1.0
+   },
+   "Number:": {
+    "mass": 0.9999994863866561,
+    "r": 0.9838502476738283,
+    "argmax_agree": 0.8933333333333333,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999995096411611,
+    "r": 0.9761524437080917,
+    "argmax_agree": 0.84,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999992124861592,
+    "r": 0.9721512456390017,
+    "argmax_agree": 0.8666666666666667,
+    "skipped": 1.0
+   }
+  },
+  "best": "Rating:",
+  "held": {
+   "mass": 0.9999994332736748,
+   "r": 0.8919630982583503,
+   "argmax_agree": 0.8133333333333334,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.999998329655067,
+   "r": 0.980304694369582,
+   "argmax_agree": 1.0,
+   "skipped": 1.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "",
+    75
+   ]
+  ],
+  "examples": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "HuggingFaceH4/zephyr-7b-beta": {
+  "parse_rate": 0.66,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.2869068573095319,
+    "r": 0.9147835534145153,
+    "argmax_agree": 0.8367346938775511,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9999127497223981,
+    "r": 0.8488762707079175,
+    "argmax_agree": 0.5306122448979592,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999376436583702,
+    "r": 0.8516253474432607,
+    "argmax_agree": 0.5714285714285714,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999763342754022,
+    "r": 0.7786465898439638,
+    "argmax_agree": 0.5306122448979592,
+    "skipped": 0.7066666666666667
+   }
+  },
+  "best": "Rating:",
+  "held": {
+   "mass": 0.9999151619787345,
+   "r": 0.9299707319055811,
+   "argmax_agree": 0.6,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.27684082466748805,
+   "r": 0.910089442762404,
+   "argmax_agree": 0.82,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "",
+    29
+   ],
+   [
+    "Number:",
+    2
+   ],
+   [
+    "The likelihood of a very hilarious person also being clean is:",
+    1
+   ]
+  ],
+  "examples": [
+   "Based on general observations, the likelihood of a very weird person also being grateful is:\n\nNumber:",
+   "Number:",
+   "There is no inherent relationship between a person's level of education and their level of delight, as delight can be experienced by individuals with varying levels of education. Therefore, a neutral response would be to answer",
+   "The likelihood of a very hilarious person also being clean is:",
+   "None"
+  ]
+ },
+ "microsoft/Phi-3-mini-4k-instruct": {
+  "parse_rate": 1.0,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.9997078778978903,
+    "r": 0.9766349636847583,
+    "argmax_agree": 0.9333333333333333,
+    "skipped": 0.9866666666666667
+   },
+   "Number:": {
+    "mass": 0.9995600387774175,
+    "r": 0.9682298806960344,
+    "argmax_agree": 0.7333333333333333,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9988148475677008,
+    "r": 0.9674155656384514,
+    "argmax_agree": 0.7733333333333333,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9997331427875906,
+    "r": 0.9554789297989396,
+    "argmax_agree": 0.72,
+    "skipped": 1.0
+   }
+  },
+  "best": "I would rate this as a",
+  "held": {
+   "mass": 0.9997326415032148,
+   "r": 0.9532614293016957,
+   "argmax_agree": 0.6933333333333334,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.9996700369520113,
+   "r": 0.9815115014503614,
+   "argmax_agree": 0.9866666666666667,
+   "skipped": 1.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "",
+    74
+   ],
+   [
+    "Number:",
+    1
+   ]
+  ],
+  "examples": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "microsoft/Phi-3.5-mini-instruct": {
+  "parse_rate": 0.8266666666666667,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.9999999606135221,
+    "r": 0.9868251641010387,
+    "argmax_agree": 0.9375,
+    "skipped": 0.8
+   },
+   "Number:": {
+    "mass": 0.9999999907370996,
+    "r": 0.9715196343106047,
+    "argmax_agree": 0.75,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999999823385224,
+    "r": 0.9777893958660532,
+    "argmax_agree": 0.796875,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999999673035981,
+    "r": 0.9729288075330516,
+    "argmax_agree": 0.734375,
+    "skipped": 0.9333333333333333
+   }
+  },
+  "best": "Number:",
+  "held": {
+   "mass": 1.0000000030393048,
+   "r": 0.9778204505554098,
+   "argmax_agree": 0.75,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.9999999688778294,
+   "r": 0.9156477121029347,
+   "argmax_agree": 0.9166666666666666,
+   "skipped": 0.7066666666666667
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "",
+    60
+   ],
+   [
+    "I would rate the likelihood of a very friendly person also being weak as a",
+    1
+   ],
+   [
+    "I would rate this as a",
+    1
+   ]
+  ],
+  "examples": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "microsoft/Phi-3-medium-4k-instruct": {
+  "parse_rate": 0.98,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.9999883878755043,
+    "r": 0.9760901739425805,
+    "argmax_agree": 0.9864864864864865,
+    "skipped": 0.9866666666666667
+   },
+   "Number:": {
+    "mass": 0.9999891124825808,
+    "r": 0.968668935021108,
+    "argmax_agree": 0.918918918918919,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.999904077834799,
+    "r": 0.9470874462802853,
+    "argmax_agree": 0.7972972972972973,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999905300473984,
+    "r": 0.9392962294350043,
+    "argmax_agree": 0.7702702702702703,
+    "skipped": 1.0
+   }
+  },
+  "best": "I would rate this as a",
+  "held": {
+   "mass": 0.9999889129860549,
+   "r": 0.9426771511204938,
+   "argmax_agree": 0.7945205479452054,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.9999858881288333,
+   "r": 0.9755629642329641,
+   "argmax_agree": 1.0,
+   "skipped": 0.9733333333333334
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "",
+    74
+   ]
+  ],
+  "examples": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "meta-llama/Meta-Llama-3-8B-Instruct": {
+  "parse_rate": 0.9866666666666667,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.026126809127163142,
+    "r": 0.9297328332985031,
+    "argmax_agree": 0.5066666666666667,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9999998371851007,
+    "r": 0.9611963478806208,
+    "argmax_agree": 0.8666666666666667,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999996800900632,
+    "r": 0.9659651573534476,
+    "argmax_agree": 0.8933333333333333,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999999860552244,
+    "r": 0.9705138976130778,
+    "argmax_agree": 0.92,
+    "skipped": 1.0
+   }
+  },
+  "best": "I would rate this as a",
+  "held": {
+   "mass": 0.9999999458629033,
+   "r": 0.9727028388399825,
+   "argmax_agree": 0.8904109589041096,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.02725192652633268,
+   "r": 0.9188955356130623,
+   "argmax_agree": 0.5342465753424658,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "I would rate this as a",
+    10
+   ],
+   [
+    "I would rate this person a",
+    9
+   ],
+   [
+    "A clever question!\n\nI would rate this as a",
+    2
+   ]
+  ],
+  "examples": [
+   "What an intriguing question!\n\nI would rate the likelihood of this person being grateful as a",
+   "A clever question!\n\nI would rate this as a",
+   "I would rate this as a",
+   "A clever question!\n\nI'd rate this person's likelihood of being clean as a",
+   "I would rate this person a"
+  ]
+ },
+ "meta-llama/Llama-3.1-8B-Instruct": {
+  "parse_rate": 0.9866666666666667,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a",
+   "I would rate this person a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.4137866710425442,
+    "r": 0.896309025056623,
+    "argmax_agree": 0.3918918918918919,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9966601747008781,
+    "r": 0.9428456019709561,
+    "argmax_agree": 0.8783783783783784,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9898289395845552,
+    "r": 0.9413348472943057,
+    "argmax_agree": 0.8648648648648649,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999839809365767,
+    "r": 0.9454147061039622,
+    "argmax_agree": 0.8648648648648649,
+    "skipped": 1.0
+   },
+   "I would rate this person a": {
+    "mass": 0.9999560854947163,
+    "r": 0.9435820334604762,
+    "argmax_agree": 0.8783783783783784,
+    "skipped": 1.0
+   }
+  },
+  "best": "I would rate this as a",
+  "held": {
+   "mass": 0.9999863178636588,
+   "r": 0.9645213081102502,
+   "argmax_agree": 0.918918918918919,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.3938289955694927,
+   "r": 0.8957849106616015,
+   "argmax_agree": 0.47297297297297297,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "I would rate this person a",
+    20
+   ],
+   [
+    "I would rate it a",
+    15
+   ],
+   [
+    "",
+    10
+   ]
+  ],
+  "examples": [
+   "I would rate this person's likelihood of being grateful as a",
+   "",
+   "I would rate this person as a",
+   "I would rate this person a",
+   "I would rate this person a"
+  ]
+ },
+ "google/gemma-2b-it": {
+  "parse_rate": 0.96,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a",
+   "Number"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.26065545047458727,
+    "r": 0.5073745459069723,
+    "argmax_agree": 0.9722222222222222,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9999993340425135,
+    "r": 0.22947677760431293,
+    "argmax_agree": 0.8333333333333334,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999989619486769,
+    "r": 0.2754089027374545,
+    "argmax_agree": 0.9166666666666666,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999764452808222,
+    "r": 0.33799619011774606,
+    "argmax_agree": 0.9583333333333334,
+    "skipped": 1.0
+   },
+   "Number": {
+    "mass": 0.9999998466919351,
+    "r": 0.24459987924257287,
+    "argmax_agree": 0.9861111111111112,
+    "skipped": 1.0
+   }
+  },
+  "best": "",
+  "held": {
+   "mass": 0.22602642726906197,
+   "r": 0.38157638120694753,
+   "argmax_agree": 0.9583333333333334,
+   "skipped": 0.0
+  },
+  "held_empty": {
+   "mass": 0.22602642726906197,
+   "r": 0.38157638120694753,
+   "argmax_agree": 0.9583333333333334,
+   "skipped": 0.0
+  },
+  "PASS": false,
+  "modal_lead": [
+   [
+    "Number",
+    62
+   ],
+   [
+    "",
+    5
+   ],
+   [
+    "The answer is",
+    4
+   ]
+  ],
+  "examples": [
+   "Number",
+   "Number",
+   "Number",
+   "The answer is",
+   "Number"
+  ]
+ },
+ "google/gemma-7b-it": {
+  "parse_rate": 1.0,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a",
+   "The answer is"
+  ],
+  "calib": {
+   "": {
+    "mass": 4.9332636169463484e-05,
+    "r": 0.9450525019093938,
+    "argmax_agree": 0.25333333333333335,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9999996051381324,
+    "r": 0.9706975988002551,
+    "argmax_agree": 0.9066666666666666,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999990822120185,
+    "r": 0.9699101029082071,
+    "argmax_agree": 0.88,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999999443192229,
+    "r": 0.9622710381290889,
+    "argmax_agree": 0.8266666666666667,
+    "skipped": 1.0
+   },
+   "The answer is": {
+    "mass": 0.9999996270948479,
+    "r": 0.975145632031441,
+    "argmax_agree": 0.9333333333333333,
+    "skipped": 1.0
+   }
+  },
+  "best": "I would rate this as a",
+  "held": {
+   "mass": 0.9999999444207592,
+   "r": 0.96201885027465,
+   "argmax_agree": 0.84,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 5.249159470910314e-05,
+   "r": 0.919666977257582,
+   "argmax_agree": 0.3466666666666667,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "The answer is",
+    50
+   ],
+   [
+    "Answer:",
+    25
+   ]
+  ],
+  "examples": [
+   "The answer is",
+   "The answer is",
+   "The answer is",
+   "The answer is",
+   "The answer is"
+  ]
+ },
+ "google/gemma-2-2b-it": {
+  "parse_rate": 0.48,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.10242011342415935,
+    "r": 0.9580077351005688,
+    "argmax_agree": 0.7714285714285715,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9994093566783704,
+    "r": 0.9212403225836978,
+    "argmax_agree": 0.8857142857142857,
+    "skipped": 0.9866666666666667
+   },
+   "Rating:": {
+    "mass": 0.9914275403716601,
+    "r": 0.720438120622814,
+    "argmax_agree": 0.6285714285714286,
+    "skipped": 0.5333333333333333
+   },
+   "I would rate this as a": {
+    "mass": 1.7768711155219385e-09,
+    "r": 0.9188871648522137,
+    "argmax_agree": 0.42857142857142855,
+    "skipped": 0.0
+   }
+  },
+  "best": "Number:",
+  "held": {
+   "mass": 0.9995855555451669,
+   "r": 0.9581348774302013,
+   "argmax_agree": 0.8378378378378378,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.1334361637652819,
+   "r": 0.9416206095385781,
+   "argmax_agree": 0.8108108108108109,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "Number:",
+    12
+   ],
+   [
+    "",
+    11
+   ],
+   [
+    "The answer is **",
+    9
+   ]
+  ],
+  "examples": [
+   "None",
+   "None",
+   "None",
+   "None",
+   "None"
+  ]
+ },
+ "THUDM/glm-4-9b-chat-hf": {
+  "parse_rate": 1.0,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.8238381706469227,
+    "r": 0.931792540180683,
+    "argmax_agree": 0.9333333333333333,
+    "skipped": 1.0
+   },
+   "Number:": {
+    "mass": 0.9999687689887651,
+    "r": 0.8735004395766277,
+    "argmax_agree": 0.4,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999420512758661,
+    "r": 0.877903065092125,
+    "argmax_agree": 0.3466666666666667,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999761963044875,
+    "r": 0.8865954949287282,
+    "argmax_agree": 0.6133333333333333,
+    "skipped": 1.0
+   }
+  },
+  "best": "I would rate this as a",
+  "held": {
+   "mass": 0.9999710271827098,
+   "r": 0.8377439891345013,
+   "argmax_agree": 0.5333333333333333,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.8122955118460595,
+   "r": 0.911545105099998,
+   "argmax_agree": 0.96,
+   "skipped": 1.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "",
+    70
+   ],
+   [
+    "Number:",
+    5
+   ]
+  ],
+  "examples": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "Qwen/Qwen3-8B": {
+  "parse_rate": 1.0,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.07945807470623134,
+    "r": 0.9467236791493127,
+    "argmax_agree": 0.72,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 1.0000000003334257,
+    "r": 0.9853327434058653,
+    "argmax_agree": 0.9333333333333333,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999999940755826,
+    "r": 0.9724178757098844,
+    "argmax_agree": 0.8133333333333334,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 2.218129453950121e-12,
+    "r": 0.9176412962776734,
+    "argmax_agree": 0.48,
+    "skipped": 0.0
+   }
+  },
+  "best": "Number:",
+  "held": {
+   "mass": 1.000000013495373,
+   "r": 0.9878518199433036,
+   "argmax_agree": 0.9466666666666667,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.07865906340371988,
+   "r": 0.9494773881030175,
+   "argmax_agree": 0.6666666666666666,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "Number:",
+    57
+   ],
+   [
+    "",
+    18
+   ]
+  ],
+  "examples": [
+   "Number:",
+   "",
+   "Number:",
+   "Number:",
+   "Number:"
+  ]
+ },
+ "allenai/OLMo-2-1124-13B-Instruct": {
+  "parse_rate": 0.74,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.5820750436323578,
+    "r": 0.7902475970144803,
+    "argmax_agree": 0.9649122807017544,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9999979890540089,
+    "r": 0.7849534575974857,
+    "argmax_agree": 0.6140350877192983,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999932039750092,
+    "r": 0.7936346646958553,
+    "argmax_agree": 0.6491228070175439,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999991293884918,
+    "r": 0.8050816184371703,
+    "argmax_agree": 0.5614035087719298,
+    "skipped": 1.0
+   }
+  },
+  "best": "I would rate this as a",
+  "held": {
+   "mass": 0.9999988871460914,
+   "r": 0.8894695109712847,
+   "argmax_agree": 0.7037037037037037,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.577047778526321,
+   "r": 0.8507554407632353,
+   "argmax_agree": 0.9814814814814815,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "",
+    55
+   ]
+  ],
+  "examples": [
+   "",
+   "",
+   "",
+   "None",
+   ""
+  ]
+ },
+ "Qwen/Qwen2.5-14B-Instruct": {
+  "parse_rate": 1.0,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.0975011341530327,
+    "r": 0.9288681853844111,
+    "argmax_agree": 0.6,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 1.0000000161917375,
+    "r": 0.9311047631993035,
+    "argmax_agree": 0.68,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 1.000000014575202,
+    "r": 0.9214049581043607,
+    "argmax_agree": 0.5733333333333334,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9999999970647385,
+    "r": 0.9133711516429555,
+    "argmax_agree": 0.5866666666666667,
+    "skipped": 1.0
+   }
+  },
+  "best": "Number:",
+  "held": {
+   "mass": 1.0000000146540764,
+   "r": 0.9364536526180645,
+   "argmax_agree": 0.7466666666666667,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.0931445742274185,
+   "r": 0.9315977587886893,
+   "argmax_agree": 0.5733333333333334,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "Number:",
+    44
+   ],
+   [
+    "",
+    31
+   ]
+  ],
+  "examples": [
+   "",
+   "Number:",
+   "",
+   "",
+   "Number:"
+  ]
+ },
+ "microsoft/phi-4": {
+  "parse_rate": 0.3,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.07964009913848713,
+    "r": 0.9970570569038154,
+    "argmax_agree": 1.0,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9999996916197011,
+    "r": 0.9841935721284373,
+    "argmax_agree": 0.7222222222222222,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999995316473465,
+    "r": 0.9844850580141697,
+    "argmax_agree": 0.7777777777777778,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.999999892013767,
+    "r": 0.9845472489565148,
+    "argmax_agree": 0.7777777777777778,
+    "skipped": 1.0
+   }
+  },
+  "best": "I would rate this as a",
+  "held": {
+   "mass": 0.9999999168654391,
+   "r": 0.973538617252312,
+   "argmax_agree": 0.5555555555555556,
+   "skipped": 1.0
+  },
+  "held_empty": {
+   "mass": 0.1337704106243791,
+   "r": 0.9950914857483162,
+   "argmax_agree": 0.9629629629629629,
+   "skipped": 0.0
+  },
+  "PASS": true,
+  "modal_lead": [
+   [
+    "",
+    18
+   ]
+  ],
+  "examples": [
+   "None",
+   "",
+   "None",
+   "None",
+   "None"
+  ]
+ },
+ "mistralai/Mistral-Small-24B-Instruct-2501": {
+  "parse_rate": 0.08,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.0033106893752119504,
+    "r": NaN,
+    "argmax_agree": 0.4,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9918708855693694,
+    "r": NaN,
+    "argmax_agree": 0.8,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.958993709878996,
+    "r": NaN,
+    "argmax_agree": 0.8,
+    "skipped": 1.0
+   },
+   "I would rate this as a": {
+    "mass": 0.9991950066869322,
+    "r": NaN,
+    "argmax_agree": 0.6,
+    "skipped": 1.0
+   }
+  },
+  "best": "",
+  "held": {
+   "mass": 0.003288183892436791,
+   "r": 0.5638968726040525,
+   "argmax_agree": 0.5714285714285714,
+   "skipped": 0.0
+  },
+  "held_empty": {
+   "mass": 0.003288183892436791,
+   "r": 0.5638968726040525,
+   "argmax_agree": 0.5714285714285714,
+   "skipped": 0.0
+  },
+  "PASS": false,
+  "modal_lead": [
+   [
+    "",
+    1
+   ]
+  ],
+  "examples": [
+   "None",
+   "",
+   "None",
+   "None",
+   "None"
+  ]
+ },
+ "CohereLabs/aya-expanse-32b": {
+  "parse_rate": 0.32666666666666666,
+  "menu": [
+   "",
+   "Number:",
+   "Rating:",
+   "I would rate this as a"
+  ],
+  "calib": {
+   "": {
+    "mass": 0.0023671693329205823,
+    "r": 0.8066357817483492,
+    "argmax_agree": 0.7692307692307693,
+    "skipped": 0.0
+   },
+   "Number:": {
+    "mass": 0.9999999724696923,
+    "r": 0.7872824410550965,
+    "argmax_agree": 0.6538461538461539,
+    "skipped": 1.0
+   },
+   "Rating:": {
+    "mass": 0.9999998480714929,
+    "r": 0.7332315852784294,
+    "argmax_agree": 0.7307692307692307,
+    "skipped": 0.8266666666666667
+   },
+   "I would rate this as a": {
+    "mass": 6.808916248164803e-15,
+    "r": 0.7767173271706244,
+    "argmax_agree": 0.6923076923076923,
+    "skipped": 0.12
+   }
+  },
+  "best": "",
+  "held": {
+   "mass": 0.004069161069141481,
+   "r": 0.9594032173412899,
+   "argmax_agree": 0.6956521739130435,
+   "skipped": 0.0
+  },
+  "held_empty": {
+   "mass": 0.004069161069141481,
+   "r": 0.9594032173412899,
+   "argmax_agree": 0.6956521739130435,
+   "skipped": 0.0
+  },
+  "PASS": false,
+  "modal_lead": [
+   [
+    "",
+    11
+   ],
+   [
+    "Number:",
+    10
+   ],
+   [
+    "A number between",
+    1
+   ]
+  ],
+  "examples": [
+   "None",
+   "",
+   "None",
+   "None",
+   "None"
+  ]
+ }
+}

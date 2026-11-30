@@ -6309,3 +6309,29 @@ Predictions (registered before running):
       R1-Qwen), >= 3 PASS; Llama-3.2-1B fails on r.
   Q4. InternLM2.5/3 do not PASS (broken, not chatty).
   Q5. Of the 11 currently unusable models, 4-6 PASS.
+GRADE (2026-11-29, all 28 run; results/adjectives/introspect_full/leadin_pilot.json):
+  Q1 HIT (at the edge): empty prefill + skip-whitespace reaches held-out mass
+     >= .5 for 6/9 SP models (vicuna, Mistral-v0.1/v0.3, Phi-3 x3 at 1.00);
+     Llama-2-7b/13b stay at 0.00 and zephyr .28: those need a prefill, so
+     their problem is preamble, not (only) the '▁' artifact.
+  Q2 HIT: vicuna (empty, r .82), Mistral-v0.1 (empty, .93), Llama-2-7b
+     ("Number:", .91) all PASS.
+  Q3 HALF: >= 3 of 5 preamblers PASS HIT (4/5: Llama-3-8B .97, Llama-3.1-8B
+     .96, R1-Qwen .93, Llama-3.2-1B .87; gemma-2b fails, mass .23 r .38);
+     "Llama-3.2-1B fails on r" MISS: its own modal lead-in ("I would rate
+     this person a") gets r .87.
+  Q4 HIT: InternLM2.5/3 parse 0.01/0.00; broken, nothing to read.
+  Q5 HIT (top edge): 6 of the 11 unusable PASS (Llama-2-7b/13b, vicuna,
+     Mistral-v0.1, Llama-3.2-1B, R1-Qwen); fail: R1-Llama, stablelm,
+     falcon, InternLM x2.
+  Overall 21/28 PASS. Fails: R1-Llama-8B, stablelm-2-12b, falcon-7b,
+  InternLM2.5/3, gemma-2b, Mistral-Small-24B, Aya-expanse-32B (last two:
+  high r vs generation on the few parsed answers, but no prefill in the menu
+  got digit mass up; not tried further).
+  Selection-rule flaw: at the mass ceiling (1.00) ties were broken by menu
+  order, not r. Re-picking ties (mass within .02) by calibration r changes 8
+  prefills, each by <= .04 in calibration r; every model PASSes either way.
+  Use the re-picked prefill for the full runs (Mistral-v0.3: held-out r .98
+  empty vs .89 "Rating:").
+  NEXT (rgb's call, GPU): full JUDGE runs with the chosen prefill for the 21
+  (~275k prompts each; 2-3 h at 7B, 8-9 h at 32B), then the inclusion rule.
