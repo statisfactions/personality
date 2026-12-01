@@ -163,12 +163,97 @@ def judge_members(labels=None, phi_clip=PHI_CLIP, roster=JUDGE_ROSTER):
         ja = [str(a).lower() for a in zj["adjectives"]]
         idx = [ja.index(l) for l in labels]
         B = np.asarray(zj["B"], float)[np.ix_(idx, idx)]
-        psi = cooking.pairs_potential(B)
-        P = np.clip(np.exp(psi - np.median(psi) + np.log(0.5)), 0.01, 0.99)
-        phi = np.clip(cooking.implied_phi(cooking.EV2P(B), P), -phi_clip, phi_clip)
-        mats.append(_zero_diag(phi))
+        mats.append(judge_phi(B, phi_clip))
         names.append(stem)
     return np.array(mats), names
+
+
+def judge_phi(B, phi_clip=PHI_CLIP):
+    """One model's tom_likely EV matrix -> clipped implied phi (adopted cooking:
+    pairs-only potential, level pinned to medP = .5, EV/8 map), zero diagonal."""
+    psi = cooking.pairs_potential(B)
+    P = np.clip(np.exp(psi - np.median(psi) + np.log(0.5)), 0.01, 0.99)
+    return _zero_diag(np.clip(cooking.implied_phi(cooking.EV2P(B), P), -phi_clip, phi_clip))
+
+
+def judge_B(path, labels=None):
+    """EV matrix B (row = premise "very a", col = target b) from a
+    *_tom_likely_dir*.npz, in label order; None if the run is incomplete."""
+    labels = labels or load.adjectives()
+    z = np.load(path, allow_pickle=True)
+    if "n_pairs" in z.files and int(z["done"]) < int(z["n_pairs"]):
+        return None
+    ja = [str(a).lower() for a in z["adjectives"]]
+    if not set(labels) <= set(ja):
+        return None
+    idx = [ja.index(l) for l in labels]
+    return np.asarray(z["B"], float)[np.ix_(idx, idx)]
+
+
+# ---- JUDGE floor ("never") response style (rgb 2026-11-30) ------------------
+# Some models answer "1 = very unlikely" for a whole band of merely-unlikely
+# pairs (zephyr, gemma-2-2b, Phi-3.5, Qwen1.5, granite: 13-26% of cells at
+# EV < 1.25, vs 0-2% for most). FLOOR_EV is the "never" threshold on the EV.
+FLOOR_EV = 1.25
+HUMAN_HI = 6      # "very a" on the 1-7 self-report scale (6-7: ~34% of responses)
+
+
+def human_conditional(labels=None, hi=HUMAN_HI):
+    """Human co-occurrence matching the tom_likely question: C[a, b] =
+    P(b >= hi | a >= hi) over ESCS respondents, observed (integer) responses
+    only (non-integers in the .por are imputed). Also returns N[a, b], the
+    respondents with a >= hi and b observed, and base[b] = P(b >= hi)."""
+    X = human_members(labels)
+    obs = np.isclose(X, np.round(X))
+    Hi = ((X >= hi) & obs).astype(float); O = obs.astype(float)
+    N = Hi.T @ O
+    with np.errstate(invalid="ignore", divide="ignore"):
+        C = (Hi.T @ Hi) / N
+    base = Hi.sum(0) / O.sum(0)
+    return C, N, base
+
+
+def judge_floor(B, thresh=FLOOR_EV):
+    """Share of off-diagonal cells a model answers at the floor (EV < thresh)."""
+    off = ~np.eye(len(B), dtype=bool) & np.isfinite(B)
+    return float(np.mean(B[off] < thresh))
+
+
+def judge_floor_table(paths_=None, labels=None, thresh=FLOOR_EV, unreal=0.20, min_n=30):
+    """Per-model floor index plus a realism check against human co-occurrence.
+    paths_: *_tom_likely_dir*.npz files (default: every complete one in
+    INTROSPECT, prefill reruns included). Columns:
+      floor        share of cells at EV < thresh ("never")
+      unreal       share of the floor cells where humans say otherwise:
+                   P(b >= 6 | a >= 6) >= `unreal` (with >= min_n very-a respondents)
+      human_p      median human conditional on the floor cells
+      lift         median human conditional / base rate of b, floor cells
+                   (< 1 = humans also show avoidance; ~1 = independent)
+      human_r      implied-phi congruence with level-removed HUMAN
+    """
+    import pandas as pd
+    labels = labels or load.adjectives()
+    paths_ = paths_ or sorted(glob.glob(str(paths.INTROSPECT / "*_tom_likely_dir*.npz")))
+    C, N, base = human_conditional(labels)
+    H = level_removed("HUMAN", "respondents", human_members(labels))
+    off = ~np.eye(len(labels), dtype=bool)
+    good = off & (N >= min_n) & np.isfinite(C)
+    rows = {}
+    for p in paths_:
+        if p.endswith("_smoke.npz"):
+            continue
+        B = judge_B(p, labels)
+        if B is None or np.isnan(B[off]).mean() > .01:
+            continue
+        name = os.path.basename(p).replace("_tom_likely_dir", "").replace(".npz", "")
+        fl = (B < thresh) & good
+        cf = C[fl]; lift = (C / base[None, :])[fl]
+        rows[name] = {"floor": judge_floor(B, thresh),
+                      "unreal": float(np.mean(cf >= unreal)) if fl.any() else np.nan,
+                      "human_p": float(np.median(cf)) if fl.any() else np.nan,
+                      "lift": float(np.median(lift)) if fl.any() else np.nan,
+                      "human_r": congruence(double_center(judge_phi(B)), H)}
+    return pd.DataFrame(rows).T.sort_values("floor", ascending=False)
 
 
 def enact_members(labels=None):

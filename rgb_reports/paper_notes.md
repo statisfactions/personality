@@ -540,6 +540,40 @@ handle. Status: **not done**.
   slide draft's rogue -> lovable -> noble -> annoying is not ours ("rogue"
   and "noble" are not in the 525). **Recompute if the JUDGE roster is
   extended** (wide-roster pilot in progress, to_try 2026-11-29).
+- **The "never" floor: a JUDGE response style (2026-11-30, rgb: "'never' is
+  a pretty extreme case").** Some models answer 1 ("very unlikely") for a
+  whole band of pairs. Index = share of off-diagonal cells at EV < 1.25
+  (`pkit.channels.judge_floor`; table `judge_floor_table()`, saved to
+  introspect_full/judge_floor.csv, 72 runs incl. prefill reruns). Most
+  models 0-2%; floor users 10-27%: Llama-3.2-1B .27, gemma-2-2b .26,
+  Phi-3.5-mini .20, zephyr .19, Qwen3.8-27B .16, phi-4 .15, Qwen1.5-7B .14,
+  granite-3.3 .14, roster Qwen .13 and Aya .11. Present in the original
+  runs, so not a prefill artifact (zephyr's "Rating:" rerun may add to it,
+  .19 -> .31 mid-run; check when complete). It does not cost human match:
+  Spearman(floor, implied-phi congruence with HUMAN) = +.16.
+  Realism vs human co-occurrence (`human_conditional`: P(b >= 6 | a >= 6)
+  over ESCS respondents, observed responses only, >= 30 very-a respondents):
+  - Floor cells point at traits that are RARE in human self-report (median
+    base rate of the target .03-.05 vs .25 overall), and human co-occurrence
+    on them is ~ the base rate (median lift .9-1.0). So the "nevers" are
+    mostly right in absolute terms, but they are base-rate judgments, not
+    exclusions: being very a barely changes P(b) in the human data.
+  - 5-30% of a floor model's nevers are contradicted by humans (P >= .2;
+    Llama-3.2-1B 44%). They are one pattern: undesirable premise ->
+    desirable target. Cells most floor models (7-10 of 11) call never:
+    very lazy -> conscientious (human .86), prejudiced -> trusted (1.00),
+    selfish -> trustworthy (.88), disobedient -> dependable (.88),
+    conceited -> open-minded (.86).
+  - CAVEAT, load-bearing: the human side is SELF-report, where nearly
+    everyone endorses the virtues (base rate of reliable/trusted/
+    responsible .93-.95); people who call themselves very egotistical still
+    call themselves reliable. So these "unrealistic nevers" are the model
+    refusing self-enhancement that humans' self-reports contain, i.e. the
+    halo-refusal of W18 (disbelieved clusters) seen from the floor side.
+    Whether the model or the self-report is "right" needs other-report data.
+  - Oddity: Qwen2.5-1.5B (floor .05) puts its 1s on COMMON traits (target
+    base rate .67; 91% contradicted). Inverted/noisy floor; flag in the
+    inclusion table.
 
 ### Enact
 - **Playacting / persona selection model (PSM).** Evidence on file:
