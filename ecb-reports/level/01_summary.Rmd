@@ -1,0 +1,126 @@
+---
+title: "SELF level, step 1: where the variance goes"
+subtitle: "Mini-report with figures (exploratory)"
+author: "ecb"
+date: "`r format(Sys.Date())`"
+output:
+  html_document:
+    self_contained: true
+    theme: null
+    highlight: null
+    css: null
+---
+
+<style>
+body { max-width: 860px; margin: 2em auto; padding: 0 16px; font: 16px/1.55 system-ui, sans-serif;
+       color: #0b0b0b; background: #fcfcfb; }
+h1 { font-size: 1.6em; margin-bottom: .1em; } h2 { font-size: 1.2em; margin-top: 2em; }
+.subtitle, .author, .date { color: #52514e; font-weight: normal; font-size: 1em; margin: 0; }
+img { max-width: 100%; height: auto; }
+.note { color: #52514e; font-size: .92em; border-left: 3px solid #e6e5e1; padding-left: .8em; }
+</style>
+
+```{r setup, include=FALSE}
+source("01_figures.R")
+res <- load_results()
+# figures also land in figures/01-<chunk>.png/.svg, for slides
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, dpi = 200,
+                      fig.path = "figures/01-", dev = c("png", "svg"),
+                      fig.process = function(x) {
+                        y <- sub("-1(\\.[a-z]+)$", "\\1", x); file.rename(x, y); y })
+B <- res$B; e <- res$est; L <- res$L; BN <- res$BN; en <- res$est_n
+ci <- function(k, d = 2, M = B, est = e)
+  sprintf(paste0("%.", d, "f [%.", d, "f, %.", d, "f]"), est[[k]], qlo(M[, k]), qhi(M[, k]))
+pci <- function(k, M = B, est = e) sprintf("%s [%s, %s]", pct(est[[k]]), pct(qlo(M[, k])), pct(qhi(M[, k])))
+lo <- function(k, d = 2) sprintf(paste0("%.", d, "f–%.", d, "f"), min(L[, k]), max(L[, k]))
+pb <- function(x) sprintf("%.2f", mean(x))
+sz <- function(n) list(fig.width = fig_sizes[[n]][1], fig.height = fig_sizes[[n]][2])
+```
+
+Every SELF answer (one model, one framing, one adjective; EV on 1–7) is split into seven pieces:
+model, framing, adjective, and their interactions.
+The data are the paper's 49 SELF models (13 developers), six framings and 525 adjectives.
+Brackets are 95% intervals from resampling the 13 developers (`r res$params$n_boot` times);
+*P* is the share of resamples where a statement holds.
+With 13 clusters these intervals are probably too narrow, so the leave-one-developer-out range is
+given where it matters.
+This is a descriptive decomposition, not G-theory: models and framings are not random samples.
+
+## 1. Where the variance goes
+
+```{r shares, fig.width=fig_sizes$shares[1], fig.height=fig_sizes$shares[2]}
+fig_shares(res)
+```
+
+The adjective is the largest piece (`r pci("raw.item")`): models largely agree on which adjectives they claim.
+The two rows that matter for level claims are model × adjective (a model's own item profile) and
+framing × adjective (a framing's own item profile).
+Gain equalization gives every model the cohort's stretch between desirable and undesirable
+adjectives; it removes `r pci("mi_drop")` of model × adjective.
+The largest interaction is the three-way term (`r pci("eq.residual (m×f×i)")` equalized).
+EVs are deterministic, so this is not noise: it is a model's answer to one framing of one item,
+real but not general across framings.
+
+## 2. The gate
+
+```{r gate, fig.width=fig_sizes$gate[1], fig.height=fig_sizes$gate[2]}
+fig_gate(res)
+```
+
+If framings differed in item profile as much as models do, per-model level claims would be off.
+Raw, models differ much more (`r ci("gate_raw")`).
+With gain equalized the gate passes narrowly: `r ci("gate_eq")`, *P*(> 1) =
+`r pb(B[, "gate_eq"] > 1)`, and `r lo("gate_eq")` leaving out any one developer.
+So per-model profiles exist beyond gain, but report them framing-averaged.
+A model's framing-averaged profile is moderately stable across framings: `r ci("rel_eq")`
+gain-equalized.
+
+## 3. Gain belongs to the model, elevation to the framing
+
+```{r gain_elev, fig.width=fig_sizes$gain_elev[1], fig.height=fig_sizes$gain_elev[2]}
+fig_gain_elev(res)
+```
+
+Gain keeps its order across framings: a model that stretches far in one framing stretches far in
+all of them (dark lines stay on top).
+Elevation rises and falls with the framing for every model (the `assistant` framing lifts all of
+them): how much a model agrees overall is set mostly by the question.
+Across the whole decomposition, the framing main effect is `r ci("elev_f_over_m")` times the
+model main effect (*P*(> 1) = `r pb(B[, "elev_f_over_m"] > 1)`).
+
+## 4. Developers share elevation, not profiles
+
+```{r nested, fig.width=fig_sizes$nested[1], fig.height=fig_sizes$nested[2]}
+fig_nested(res)
+```
+
+After gain equalization, developer × adjective is `r ci("eq.developer×item", 3, BN, en)` against
+`r ci("eq.model×item within developer", 3, BN, en)` for model × adjective within developer
+(*P* that the within-developer part is larger:
+`r pb(BN[, "eq.model×item within developer"] > BN[, "eq.developer×item"])`).
+Ten Qwen and ten Gemma models are therefore less of a problem for profile shape than feared; for
+elevation and gain they still are.
+
+## 5. Against people
+
+```{r human, fig.width=fig_sizes$human[1], fig.height=fig_sizes$human[2]}
+fig_human(res)
+```
+
+On the human format (the `pda` framing), models differ in elevation far more than people do:
+`r pci("pda.raw.respondent")` of variance against `r pci("raw.respondent", res$HB, res$est_h)`.
+Gain equalization barely changes the human shares but moves the model ones a lot, so scale stretch
+varies much more among models than among people.
+Respondent × adjective is not comparable as it stands: in people it includes occasion error.
+
+## What this means for the plan
+
+- The **cohort profile** is the most dependable level object (developer split-halves correlate
+  `r sprintf("%.2f", median(res$splits[, "sdy_partialled"]))` with desirability partialled out);
+  framing is a bigger threat to it than the choice of models. Step 3 decomposes it.
+- **Per-model profiles** are a modest, secondary object: framing-averaged only.
+- The step 2 response model needs **elevation by model × framing** and **gain by model**.
+
+<p class="note">Exploratory; nothing here is registered.
+Computed by <code>01_compute.R</code> on `r format(res$created, "%Y-%m-%d")`;
+tables and code are in <code>01_variance_decomp.md</code>.</p>
