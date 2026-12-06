@@ -13,6 +13,7 @@ rollouts per persona (seeded), 45 personas incl. default, 44 rated words:
 target_prompt; distributional EV over 1-7 + full-vocab digit mass.
 
 Usage: PYTHONPATH=scripts python scripts/observer_report_pilot.py --target <stem> --rater Qwen7
+           [--texts <pda texts> --tag _pda]   (extension 2026-12-06: gate models' own rollouts)
 Out:   results/adjectives/observer_pilot/<target>__<rater>.npz
        EV, Mass (45 personas, R, 44 rated), personas, rated, questions, texts_idx
 """
@@ -38,13 +39,16 @@ def main():
     ap.add_argument("--target", required=True)
     ap.add_argument("--rater", required=True)
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--texts", default=None, help="rollout file (default: the medoids15 arm); any "
+                    "adjective-keyed texts file with the 44 medoids + __default__ works, e.g. a pda run")
+    ap.add_argument("--tag", default="", help="suffix on the target stem in the output name")
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    out = f"{OUT}/{args.target}__{args.rater}.npz"
+    out = f"{OUT}/{args.target}{args.tag}__{args.rater}.npz"
     if os.path.exists(out):
         print(f"[skip] {out} exists"); return
     medoids = open("tmp/medoids44.txt").read().split()
-    texts = json.load(open(f"{MED}/{args.target}_medoids15_texts.json"))
+    texts = json.load(open(args.texts or f"{MED}/{args.target}_medoids15_texts.json"))
     keys = {k.lower(): k for k in texts}
     personas = medoids + ["__default__"]
     rng = np.random.default_rng(0)

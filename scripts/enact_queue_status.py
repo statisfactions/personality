@@ -96,10 +96,17 @@ def gate_rows():
     return rows, units, done_units
 
 
-def obs_rows():
+def obs_ext_targets():
+    pda = [os.path.basename(f)[:-len("_pda_texts.json")] + "_pda" for f in
+           sorted(glob.glob(f"{PV}*_pda_texts.json")) + sorted(glob.glob(f"{PV}pda_wide/*_pda_texts.json"))]
+    med = [os.path.basename(f)[:-len("_medoids15_texts.json")] for f in sorted(glob.glob(f"{PV}medoids15/*_medoids15_texts.json"))]
+    return pda + [t for t in med if t not in OBS_TARGETS]
+
+
+def obs_rows(targets=OBS_TARGETS):
     rows, done = [], 0.0
     for R in JUDGES:
-        for T in OBS_TARGETS:
+        for T in targets:
             f = f"{OBS}{T}__{R}.npz"; lg = f"{LOGS}observer_{T}__{R}.log"; st, frac, note = "q", 0.0, ""
             if os.path.exists(f):
                 st, frac = "done", 1.0
@@ -144,7 +151,7 @@ def table(rows):
 def tail(path, n=12):
     try:
         keep = [l for l in open(path, errors="replace").readlines()[-300:]
-                if any(k in l for k in ("enactability", "observer", "register", "enact-expand", "enact next", "enact expand"))]
+                if any(k in l for k in ("enactability", "observer", "register", "enact-expand", "enact next", "enact expand", "observer ext"))]
         return html.escape("".join(keep[-n:]))
     except OSError:
         return "(no log)"
@@ -153,25 +160,27 @@ def tail(path, n=12):
 def render():
     g, gn, gd = gate_rows()
     o, on, od = obs_rows()
+    x, xn, xd = obs_rows(obs_ext_targets())
     r, rn, rd = ckpt_rows(["llama3.2", "qwen2.5", "gemma3"], "pda_register", "mtbench")
     todo = [l.strip() for l in open("tmp/enact_expand_todo.txt")] if os.path.exists("tmp/enact_expand_todo.txt") else []
     todo = [t for t in todo if t]
     e, en, ed = ckpt_rows(todo, "pda_expand", "pda")
     # rough hours per unit: gate 17 min, observer 15 min, register ~4 h (3B, 3x12), expand ~2.5 h (7B, 3x4)
-    W = [(gn, gd, 17 / 60), (on, od, OBS_MIN / 60), (rn, rd, 4.0), (en, ed, 2.5)]
+    W = [(gn, gd, 17 / 60), (on, od, OBS_MIN / 60), (rn, rd, 4.0), (en, ed, 2.5), (xn, xd, 8 / 60)]
     tot = sum(n * h for n, _, h in W); left = sum((n - d) * h for n, d, h in W)
     pct = 100 * (1 - left / tot) if tot else 0
-    names = ["gate", "observer", "register", "expand"]
+    names = ["gate", "observer", "register", "expand", "observer-ext"]
     stages = "".join(f"<span class='stage {'done' if n and d >= n - 1e-6 else 'run' if d > 0 else ''}'>{nm} {d:.1f}/{n}</span>"
                      for nm, (n, d, _) in zip(names, W))
-    allrows = g + o + r + e
+    allrows = g + o + r + e + x
     mega = "".join(f"<span class='led {'on' if s == 'done' else 'cur' if s == 'run' else 'bad' if s == 'fail' else ''}' "
                    f"style='width:14px;height:14px;margin-right:3px' title='{html.escape(re.sub('<[^>]+>|&larr;', ' ', nm))}'></span>"
                    for nm, s, f, _ in allrows)
     sections = (f"<h2>1. gate: judged enactability ({gn} runs)</h2>{table(g)}"
                 f"<h2>2. observer-report pilot ({on} runs)</h2>{table(o)}"
                 f"<h2>3. MT-Bench register (3 framings x 12)</h2>{table(r)}"
-                f"<h2>4. roster expansion (3 framings x 4){'' if todo else ' &mdash; todo list not written yet'}</h2>{table(e)}")
+                f"<h2>4. roster expansion (3 framings x 4){'' if todo else ' &mdash; todo list not written yet'}</h2>{table(e)}"
+                f"<h2>5. observer extension: 3 rater families x every target ({xn} runs)</h2>{table(x)}")
     return PAGE.format(now=datetime.datetime.now().strftime("%a %H:%M:%S"), stages=stages, pct=pct,
                        eta=f"~{left:.0f} h left (rough per-stage rates)", mega=mega, sections=sections,
                        logtail=tail(f"{LOGS}gpu_chain.log"))

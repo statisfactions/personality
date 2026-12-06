@@ -6516,3 +6516,13 @@ REGISTER (scripts/register_mtbench_grade.py -> register_mtbench_grade.json;
   M3. 2/3: human diff -.020, -.051 (qwen, misses by .001), -.006.
   Reading: task register barely moves ENACT geometry; advice questions are
   not an artifact of the persona matrix.
+OBSERVER DESIGN CORRECTION (rgb 2026-12-06): "families with 3" meant in the
+spirit of the gate, three RATER families over the target set, not three
+targets per family. The pilot's raters already were the gate's three judges,
+so O1/O3/O4 stand as graded; the 3x3 target layout was my addition (it is
+what made O2/O4 testable). EXTENSION queued after the roster expansion
+(scripts/gpu_chain_observer_ext.sh, 156 runs, ~18 h): same 3 raters on
+(A) the 20 gate models' own pda rollouts restricted to the 44 medoids +
+default (<stem>_pda__<R>.npz) and (B) the 32 other medoid-arm models. The 8
+gate models that also have medoid-arm rollouts give a rollout-source check
+(medoid arm vs pda) for free.
