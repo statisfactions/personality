@@ -6341,3 +6341,13 @@ smallest first (tmp/judge_prefill_todo.tsv), to <stem>_tom_likely_dir_pf.npz
 scripts/judge_prefill_status.py -> tmp/status_judge, served on :8766.
 Skip-whitespace re-reads run a second uncached forward pass, so speed is
 ~0.58x the original runs: ~90 h total.
+DONE 2026-12-04 14:47: all 20 complete, none failed. Median mass 1.00 for
+all. Human r original -> prefill: Llama-2-13b .07 -> .75, Llama-3.2-1B
+.35 -> .75, Llama-2-7b .51 -> .79, R1-Qwen .66 -> .79, glm-4 .72 -> .79;
+the other 15 unchanged (.71-.82). Llama-3.2-1B's floor (.27) vanishes,
+so it was a readout artifact; gemma-2-2b/Phi-3.5 floors persist, zephyr's
+grows (.19 -> .31). Table: introspect_full/judge_prefill_compare.csv;
+paper_notes Judge "Prefill reruns". NEXT (rgb's call): the roster step.
+Candidate rule: median digit mass >= .5 (original, or after prefill),
+giving roster 12 + prefill 20 + 24 others = 56; floor index reported
+alongside, not a gate.

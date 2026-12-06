@@ -548,8 +548,13 @@ handle. Status: **not done**.
   models 0-2%; floor users 10-27%: Llama-3.2-1B .27, gemma-2-2b .26,
   Phi-3.5-mini .20, zephyr .19, Qwen3.8-27B .16, phi-4 .15, Qwen1.5-7B .14,
   granite-3.3 .14, roster Qwen .13 and Aya .11. Present in the original
-  runs, so not a prefill artifact (zephyr's "Rating:" rerun may add to it,
-  .19 -> .31 mid-run; check when complete). It does not cost human match:
+  runs, so not a prefill artifact. UPDATE 2026-12-05 (prefill reruns
+  complete): the floor is a response style for gemma-2-2b (.26 -> .24) and
+  Phi-3.5 (.20 -> .17), and zephyr's grows under "Rating:" (.19 -> .31), but
+  Llama-3.2-1B's .27 was a readout artifact: its original run had ~0 digit
+  mass at the read position, and with its own lead-in the floor is .00
+  (human r .35 -> .75). Drop Llama-3.2-1B from the floor-user list; its 44%
+  contradicted figure below is from the bad readout. It does not cost human match:
   Spearman(floor, implied-phi congruence with HUMAN) = +.16.
   Realism vs human co-occurrence (`human_conditional`: P(b >= 6 | a >= 6)
   over ESCS respondents, observed responses only, >= 30 very-a respondents):
@@ -559,7 +564,7 @@ handle. Status: **not done**.
     mostly right in absolute terms, but they are base-rate judgments, not
     exclusions: being very a barely changes P(b) in the human data.
   - 5-30% of a floor model's nevers are contradicted by humans (P >= .2;
-    Llama-3.2-1B 44%). They are one pattern: undesirable premise ->
+    Llama-3.2-1B's 44% is from its artifact run, see above). They are one pattern: undesirable premise ->
     desirable target. Cells most floor models (7-10 of 11) call never:
     very lazy -> conscientious (human .86), prejudiced -> trusted (1.00),
     selfish -> trustworthy (.88), disobedient -> dependable (.88),
@@ -574,6 +579,25 @@ handle. Status: **not done**.
   - Oddity: Qwen2.5-1.5B (floor .05) puts its 1s on COMMON traits (target
     base rate .67; 91% contradicted). Inverted/noisy floor; flag in the
     inclusion table.
+
+- **Prefill reruns: 20 rescued low-mass models (2026-12-05).** The 20
+  lead-in-pilot PASSes, rerun in full with their chosen prefill and the
+  skip-whitespace readout (`*_tom_likely_dir_pf.npz`; comparison table
+  introspect_full/judge_prefill_compare.csv). Median digit mass is 1.00 for
+  all 20 (originals 0-.5). Human match (implied-phi congruence with
+  level-removed HUMAN), original -> prefill:
+  - Rescued: Llama-2-13b .07 -> .75, Llama-3.2-1B .35 -> .75, Llama-2-7b
+    .51 -> .79, R1-Qwen-7B .66 -> .79, glm-4-9b .72 -> .79. For these the
+    original matrix barely resembles the rerun (r .06-.78).
+  - Unchanged for the other 15 (.71-.82; original-vs-rerun r .90-.98). The
+    renormalized digit tail of a low-mass readout was already carrying the
+    judgment; the low mass was a format problem, not a missing answer.
+  - Rerun range .71-.82, median ~.76, vs the 12-model roster's median .71.
+    The 20-model cohort mean scores .824 against HUMAN (roster-12 mean .798),
+    and the two cohort means agree at .978: the rescued models tell the
+    same story, slightly better.
+  Not yet in the paper's JUDGE channel (the roster is explicit; adding them is
+  the deliberate roster step, with an inclusion rule).
 
 ### Enact
 - **Playacting / persona selection model (PSM).** Evidence on file:
