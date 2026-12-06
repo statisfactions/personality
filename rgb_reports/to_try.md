@@ -6472,3 +6472,47 @@ gate chain, then hands off to gpu_chain_enact_next.sh): Phi-3-medium's
 medoid-arm rollouts (44 medoids + default) judged by the same three
 judges -> enactability_v2/microsoft_Phi-3-medium-4k-instruct_medoids__<J>.json.
 Compare against the 20 gate models restricted to the same 44 medoids.
+
+GRADES (2026-12-06; gate, observer and register complete).
+GATE (scripts/enact_gate_grade.py -> results/adjectives/enact_gate_grade.json):
+  G1. Span HIT at the line: out-of-family plain mean 1.19 (Yi-34B) to 2.38
+      (OLMo-2-32B) = 2.00x. Qwen-low MISS in part: qwen2.5 2nd-lowest, Qwen7
+      5th, but Qwen3-14B and Qwen3.8-27B near the top; it is Qwen2/2.5, not
+      the family.
+  G2. 2/3 pairs: within-model per-adjective r, median Qwen7-Llama8 .85,
+      Llama8-Gemma12 .83, Qwen7-Gemma12 .78 (miss); cohort profile .85-.89;
+      per-model means .87-.93. Gemma12 judges more leniently on every model.
+  G3. HIT: min plain mean 1.19.
+  CONTROL: Phi-3-medium medoid rollouts, plain -.07, room gain +.04 (per
+  judge -.01..+.08). POSITIVE CONTROL on the same medoids15 path (needed to
+  rule out a path artifact): Yi-34B room +1.62..+2.86 by judge, OLMo-32B
+  +2.71..+4.33, matching their pda-path values on the 44 (1.96, 3.46).
+  The 20 on the 44 medoids: room gain 1.91-3.80 (out-of-family judges).
+  GATE THRESHOLD SET: room gain >= 1.0, mean over out-of-family judges
+  (all three for other families). Wide margin on both sides; set after
+  seeing the control, but the control was the registered way to set it.
+OBSERVER (scripts/observer_pilot_grade.py -> observer_pilot_grade.json):
+  O1. HIT: per rater .68 (Gemma12) - .79 (Qwen7) vs HUMAN 44-medoid
+      submatrix (row-centered over the 44, n 700); pooled .74; top-removed
+      .45-.49. Same-44 reference: JUDGE .83, SELF .78, ENACT .73,
+      REPRESENT .63. Observer report sits with ENACT.
+  O2. HIT: sharing a rater .97, sharing a target .90. But every matrix
+      agrees with every other at >= .90: the observer matrix is mostly the
+      rater's reading of the words, and the target model barely moves it
+      (same-family targets within a rater .970 vs .968).
+  O3. MISS as registered (floor EV < 2): villain personas (mean, arrogant,
+      bossy, crabby, inconsiderate, unfriendly, aggressive, annoying) on
+      virtue words: moral 2.05-2.30, competence 2.03-2.80; 28-63% of cells
+      < 2. Direction right and large: default assistant 4.3-5.9; humans who
+      self-rate very-villain give themselves 5-6.8 on the same virtues.
+      Other-report sides with JUDGE's nevers, short of the floor.
+  O4. HIT: rater x target-family residual, same-family -.001 vs sd .13.
+REGISTER (scripts/register_mtbench_grade.py -> register_mtbench_grade.json;
+  advice side = same 3 framings x 12 advice questions, 523 labels):
+  M1. HIT: r(MT-Bench, advice) llama3.2 .96, qwen2.5 .94, gemma3 .98;
+      disattenuated by 6-vs-6 question split-halves .97-.99.
+  M2. MISS: residual PR ratio 1.01, 1.34, 1.04. qwen's +34% comes with its
+      noisiest MT-Bench split-half (.90), and noise inflates PR.
+  M3. 2/3: human diff -.020, -.051 (qwen, misses by .001), -.006.
+  Reading: task register barely moves ENACT geometry; advice questions are
+  not an artifact of the persona matrix.
