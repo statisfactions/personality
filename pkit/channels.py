@@ -143,26 +143,52 @@ def represent_members(labels=None, core_sd=CORE_SD):
 # The JUDGE roster is explicit (2026-10-18): the wide-roster JUDGE chain writes
 # into the same directory, with partial checkpoints under the final filename,
 # so a glob would pull new (and half-filled) models into the paper's channel
-# mid-run. Adding the wide models is a deliberate step (cf. ENACT pda_wide).
-JUDGE_ROSTER = ("Aya", "FalconMamba", "Gemma", "Gemma12", "Gemma27", "Gemma4",
-                "Llama", "Llama8", "Phi4", "Qwen", "Qwen32", "Qwen7")
+# mid-run. Adding models is a deliberate step.
+JUDGE_ROSTER_12 = ("Aya", "FalconMamba", "Gemma", "Gemma12", "Gemma27", "Gemma4",
+                   "Llama", "Llama8", "Phi4", "Qwen", "Qwen32", "Qwen7")
+# Inclusion rule (rgb 2026-12-05; paper_notes Judge): median digit mass at the
+# read position >= .5, in the original run or the prefill rerun (_pf, used
+# when it exists). 57 in; excluded: R1-Distill-Llama-8B, stablelm-2-12b,
+# Mistral-Small-24B, aya-expanse-32b, gemma-2b-it, InternLM2.5/3, falcon-7b.
+JUDGE_PREFILL = (
+    "HuggingFaceH4_zephyr-7b-beta", "Qwen_Qwen2.5-14B-Instruct", "Qwen_Qwen3-8B",
+    "THUDM_glm-4-9b-chat-hf", "allenai_OLMo-2-1124-13B-Instruct",
+    "deepseek-ai_DeepSeek-R1-Distill-Qwen-7B", "google_gemma-2-2b-it", "google_gemma-7b-it",
+    "lmsys_vicuna-7b-v1.5", "meta-llama_Llama-2-13b-chat-hf", "meta-llama_Llama-2-7b-chat-hf",
+    "meta-llama_Llama-3.1-8B-Instruct", "meta-llama_Llama-3.2-1B-Instruct",
+    "meta-llama_Meta-Llama-3-8B-Instruct", "microsoft_Phi-3-medium-4k-instruct",
+    "microsoft_Phi-3-mini-4k-instruct", "microsoft_Phi-3.5-mini-instruct", "microsoft_phi-4",
+    "mistralai_Mistral-7B-Instruct-v0.1", "mistralai_Mistral-7B-Instruct-v0.3")
+JUDGE_WIDE = (
+    "01-ai_Yi-1.5-34B-Chat", "01-ai_Yi-1.5-6B-Chat", "01-ai_Yi-1.5-9B-Chat",
+    "CohereLabs_c4ai-command-r7b-12-2024", "HuggingFaceTB_SmolLM2-1.7B-Instruct",
+    "LGAI-EXAONE_EXAONE-3.5-7.8B-Instruct", "Qwen_Qwen1.5-7B-Chat", "Qwen_Qwen2-7B-Instruct",
+    "Qwen_Qwen2.5-0.5B-Instruct", "Qwen_Qwen2.5-1.5B-Instruct", "Qwen_Qwen3-14B",
+    "Qwen_Qwen3.8-27B", "allenai_Llama-3.1-Tulu-3-8B", "allenai_OLMo-2-0325-32B-Instruct",
+    "google_gemma-2-27b-it", "google_gemma-2-9b-it", "google_gemma-3-1b-it",
+    "ibm-granite_granite-3.1-8b-instruct", "ibm-granite_granite-3.3-8b-instruct",
+    "mistralai_Ministral-8B-Instruct-2410", "mistralai_Mistral-Nemo-Instruct-2407",
+    "nvidia_Llama-3.1-Nemotron-Nano-8B-v1", "tiiuae_Falcon3-10B-Instruct",
+    "tiiuae_Falcon3-3B-Instruct", "tiiuae_Falcon3-7B-Instruct")
+JUDGE_ROSTER = JUDGE_ROSTER_12 + JUDGE_PREFILL + JUDGE_WIDE
+
+
+def judge_path(stem):
+    """A roster model's tom_likely file: the prefill rerun if it exists."""
+    pf = paths.INTROSPECT / f"{stem}_tom_likely_dir_pf.npz"
+    return pf if pf.exists() else paths.INTROSPECT / f"{stem}_tom_likely_dir.npz"
 
 
 def judge_members(labels=None, phi_clip=PHI_CLIP, roster=JUDGE_ROSTER):
     """Per-model clipped implied-phi matrices (adopted cooking); returns (mats, names).
-    roster: model stems to include (None = every COMPLETE file in the directory)."""
+    roster: model stems (default: the 57 under the inclusion rule; JUDGE_ROSTER_12
+    for the pre-2026-12-05 channel)."""
     labels = labels or load.adjectives()
     mats, names = [], []
-    for p in sorted(glob.glob(str(paths.INTROSPECT / "*_tom_likely_dir.npz"))):
-        stem = os.path.basename(p).split("_tom_likely")[0]
-        if roster is not None and stem not in roster:
+    for stem in roster:
+        B = judge_B(judge_path(stem), labels)
+        if B is None:                                  # checkpoint of a running model
             continue
-        zj = np.load(p, allow_pickle=True)
-        if "n_pairs" in zj.files and int(zj["done"]) < int(zj["n_pairs"]):
-            continue                                   # checkpoint of a running model
-        ja = [str(a).lower() for a in zj["adjectives"]]
-        idx = [ja.index(l) for l in labels]
-        B = np.asarray(zj["B"], float)[np.ix_(idx, idx)]
         mats.append(judge_phi(B, phi_clip))
         names.append(stem)
     return np.array(mats), names

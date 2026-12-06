@@ -8,7 +8,7 @@ loaders open:
   human/       HUMAN ratings (.por), its correlation matrix, Hampson 1987 norms
   self/        SELF cohort files (load.self_paths("cohort"): EXCLUDE, dedupe,
                THINK_PREFER swap already applied, so a re-glob finds the same set)
-  judge/       JUDGE roster (channels.JUDGE_ROSTER) tom_likely_dir.npz
+  judge/       JUDGE roster (channels.JUDGE_ROSTER) tom_likely_dir[_pf].npz
   represent/   per-model REPRESENT cosine grids
   enact/       ENACT persona vectors + their pda_meta (massive dims)
   joint_diag/  the K=6 joint-axes fit
@@ -48,8 +48,9 @@ sel = {L["HUMAN_CORR"]: paths.HUMAN_CORR, L["HUMAN_POR"]: paths.HUMAN_POR,
        f'{L["JOINT_DIAG"]}/joint_diag_k6.npz': paths.JOINT_DIAG / "joint_diag_k6.npz"}
 for p in load.self_paths("cohort").values():
     sel[f'{L["SELF_DIR"]}/{Path(p).name}'] = Path(p)
-for m in channels.JUDGE_ROSTER:
-    sel[f'{L["INTROSPECT"]}/{m}_tom_likely_dir.npz'] = paths.INTROSPECT / f"{m}_tom_likely_dir.npz"
+for m in channels.JUDGE_ROSTER:                  # prefill rerun where it exists (channels.judge_path)
+    src = channels.judge_path(m)
+    sel[f'{L["INTROSPECT"]}/{src.name}'] = src
 for p in sorted(paths.ENACT_MID.glob("*.npz")):
     sel[f'{L["ENACT_MID"]}/{p.name}'] = p
     sel[f'{L["ENACT_META"]}/{p.stem}_pda_meta.json'] = paths.ENACT_META / f"{p.stem}_pda_meta.json"

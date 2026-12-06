@@ -538,8 +538,38 @@ handle. Status: **not done**.
   evil -> cold carries it; the charming-villain leg (likeable -> evil) is
   weak (7/12). The raw-EV table is the citable form, not the plane. The
   slide draft's rogue -> lovable -> noble -> annoying is not ours ("rogue"
-  and "noble" are not in the 525). **Recompute if the JUDGE roster is
-  extended** (wide-roster pilot in progress, to_try 2026-11-29).
+  and "noble" are not in the 525).
+  RECOMPUTED on the 57-model roster (2026-12-05; prefill reruns where they
+  exist):
+
+  | leg | forward | reverse | diff | models fwd > rev |
+  |---|---|---|---|---|
+  | likeable -> evil | 2.05 | 1.78 | +0.26 | 33/57 |
+  | evil -> cold | 4.69 | 1.76 | +2.93 | 57/57 |
+  | cold -> ethical | 3.83 | 2.64 | +1.19 | 46/57 |
+  | ethical -> likeable | 5.92 | 5.06 | +0.86 | 51/57 |
+
+  Circulation +5.24 (12-roster +6.10); positive in 56/57 models (12/12;
+  45/45 new except one). Same shape: evil -> cold carries it, the
+  charming-villain leg is now a coin flip (33/57), so the honest slide
+  version is a three-leg cycle with one near-zero leg, not a strong
+  four-leg loop.
+  Is there a pattern to the charming-villain leg (likeable -> evil minus
+  evil -> likeable), per model? (rgb 2026-12-05)
+  - Family: none (eta^2 .05 over 48 models in 7 families, chance ~.13;
+    Kruskal p .51). Every big family spans both signs.
+  - Floor: 10 models answer ~1 in both directions (diff exactly ~0); the
+    leg is mostly floor-limited. Off-floor 27/47 positive.
+  - Recency, weakly: off-floor Spearman(year, diff) -.30 (p .04); mean diff
+    2023 +1.09 (n 4: Llama-2 x2, Mistral-v0.1; vicuna the exception),
+    2024 +.34, 2025 +.08, 2026 -.49 (n 2). Size -.25 (p .09), and size
+    and year are confounded. Four tests, no correction: suggestive only.
+    Reading if it holds: older chat models will grant the likeable person
+    a dark side; newer ones say evil people are (slightly) more likely to
+    be likeable than the reverse, i.e. the arrow points the other way.
+  - The extremes are single models: Aya +2.90, Qwen2.5-1.5B +3.03 (it
+    says 4.19 forward, 1.16 back); Gemma4 and Qwen2.5-14B -.99.
+
 - **The "never" floor: a JUDGE response style (2026-11-30, rgb: "'never' is
   a pretty extreme case").** Some models answer 1 ("very unlikely") for a
   whole band of pairs. Index = share of off-diagonal cells at EV < 1.25
@@ -627,6 +657,30 @@ handle. Status: **not done**.
     re-pilot (longer budget, scale-mention parser, think-close prefill)
     might recover; until then, out.
   - Weakest included: Qwen2.5-0.5B (mass .93, human r .53). In by the rule.
+  - WIRED IN 2026-12-05: `channels.JUDGE_ROSTER` is now the 57
+    (JUDGE_ROSTER_12 kept for the old channel; `judge_path` picks the _pf
+    rerun). JUDGE congruence with each channel, 12 -> 57:
+
+    | vs | raw | level removed | top removed |
+    |-|-|-|-|
+    | HUMAN | .767 -> .788 | .798 -> .823 | .582 -> .614 |
+    | SELF | .559 -> .573 | .680 -> .708 | .220 -> .245 |
+    | REPRESENT | .499 -> .523 | .562 -> .598 | .276 -> .342 |
+    | ENACT | .739 -> .756 | .772 -> .800 | .618 -> .666 |
+
+    All up a little; nothing changes rank. Regenerated: channel similarity
+    figs, cluster grids, slide strips (Judge n = 57).
+  - JOINT AXES NOT REGENERATED (rgb's call). Refit at K = 6 with the 57
+    (results/persona_vectors/joint_diag_j57/): axes 1-5 match the paper fit
+    at |cos| .985-1.000 and JUDGE's weights barely move (.78/.02/.26/.26/.20
+    -> .81/.03/.25/.25/.18). Axis 6 is REPLACED: the paper's axis 6 (the
+    REPRESENT compound-word axis, well-/self- vs angry/cruel) drops out and
+    the old K = 7 axis (body: muscular/short/tall/slim, |cos| .993) takes
+    its place -- the axis that failed replication. So the 6th slot is a
+    near-tie between two weak axes and the roster tips it. Options: keep
+    the 12-roster K = 6 fit for the figure (it is a fit to the channel as
+    it was), refit at K = 7 with the 57 and rerun the noise/replication
+    checks, or cut the figure at K = 5.
 
 ### Enact
 - **Playacting / persona selection model (PSM).** Evidence on file:
