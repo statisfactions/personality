@@ -598,6 +598,35 @@ handle. Status: **not done**.
     same story, slightly better.
   Not yet in the paper's JUDGE channel (the roster is explicit; adding them is
   the deliberate roster step, with an inclusion rule).
+- **JUDGE inclusion rule (adopted 2026-12-05, rgb).** A model is in if its
+  median digit mass at the read position (share of next-token probability
+  on 1-7) is >= .5, in its original run or in its prefill rerun (the
+  rerun is used when it exists). Mass is the requirement because the EV is
+  a renormalized digit distribution: below .5 most of the model's
+  probability is on something other than an answer, and for 5 of the 20
+  rescued models the low-mass readout was not the model's judgment (see
+  above). Human match is NOT a criterion (no selecting on the outcome);
+  the floor index is reported alongside, not a gate.
+  - In: 57 models = 12-model roster + 20 prefill reruns + 25 wide models
+    with mass >= .5 already. The 13 runs that predate the saved Mass field
+    (the 12-model roster + Qwen3-14B): the roster was checked digit-mass
+    faithful in W16; Qwen3-14B spot-checked 2026-12-05 (first 30 adjectives, 870 pairs: median mass 1.00, none < .5; reproduces the stored EVs at r .9997).
+  - Excluded (8), all low mass with no prefill that rescued them in the
+    lead-in pilot:
+    | model | median mass | why |
+    |-|-|-|
+    | R1-Distill-Llama-8B | .00 | thinks first; needs a think-close prefill |
+    | stablelm-2-12b | .00 | parser read the "1" of "1 to 7"; real answers unknown |
+    | Mistral-Small-24B | .00 | parse rate .06 at a 48-token budget |
+    | aya-expanse-32B | .00 | no prefill raised mass (r vs generation .79) |
+    | gemma-2b-it | .24 | constant responder (97% "5") |
+    | InternLM2.5-7B | .05 | broken: no parseable answers |
+    | InternLM3-8B | .04 | broken: r vs generation -.07 |
+    | falcon-7b-instruct | .00 | broken: r vs generation .16 |
+    Mistral-Small, aya-expanse and R1-Llama are validation-side failures a
+    re-pilot (longer budget, scale-mention parser, think-close prefill)
+    might recover; until then, out.
+  - Weakest included: Qwen2.5-0.5B (mass .93, human r .53). In by the rule.
 
 ### Enact
 - **Playacting / persona selection model (PSM).** Evidence on file:

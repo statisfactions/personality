@@ -6351,3 +6351,33 @@ paper_notes Judge "Prefill reruns". NEXT (rgb's call): the roster step.
 Candidate rule: median digit mass >= .5 (original, or after prefill),
 giving roster 12 + prefill 20 + 24 others = 56; floor index reported
 alongside, not a gate.
+
+## JUDGE EV histograms tend to family (2026-12-05, rgb; note, not paper)
+rgb, watching the status page: the histograms are pretty different but tend
+to family (Qwen clumpy, Llama smooth); some are single-peaked, some bimodal.
+scripts/judge_hist_shape.py over the 57 included models:
+- Clumpiness (share of EVs within .1 of an integer, i.e. the model commits
+  to one digit) is family-heavy: eta^2 = .48 over 47 models in 7 families
+  with >= 3 members (chance ~ .13). Gemma .63 (all 9 clumpy, .38-.86);
+  Llama .24 (smooth; Llama-2-13b .41 the exception). Qwen splits by
+  generation: Qwen2.5-14B, Qwen3-8B/14B and Qwen32 clumpy (.55-.76), small
+  and older Qwen smooth (.18-.40), so "Qwen clumpy" is recent Qwen.
+- Single vs bimodal does NOT follow family: Sarle bimodality eta^2 = .17,
+  about chance. Bimodal ones (BC > .555): roster Aya, Gemma, gemma-7b, Phi4,
+  Phi-3.5, zephyr, Qwen1.5, Qwen3.8-27B, EXAONE, Mistral-Nemo, OLMo-32B;
+  several of these are the floor users, whose second mode is the 1s.
+- Ties to W18 §4 (phi4 commit-vs-hedge bimodality): clumpiness is the
+  commit side of that.
+- Clumpier models match humans WORSE: Spearman(clumpiness, implied-phi r
+  with HUMAN) = -.49 (n 57, p .0001); within family -.34 (n 47, p .02);
+  without Gemma -.31 (p .06). Reading: a committed single-digit answer
+  quantizes the cell, while a hedged distribution's EV keeps graded
+  information. That is the house argument for EV over argmax, now visible
+  BETWEEN models. Candidate paper sentence if it survives a control for
+  floor share.
+JUDGE inclusion rule ADOPTED 2026-12-05 (rgb: ".5 seems like a reasonable
+cutoff"): median digit mass >= .5, original or prefill run; 57 in, 8 out.
+Written up in paper_notes (Judge, "JUDGE inclusion rule"). Earlier counts
+of "56" and "24 others" were a miscount: 25 wide models pass. NEXT: wire it
+into pkit (JUDGE_ROSTER -> 57, prefer _pf.npz), then recompute the cycle
+table and the slide's Judge numbers.
