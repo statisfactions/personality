@@ -63,6 +63,14 @@ def wide_models():
     return sorted(os.path.basename(p)[:-len("_pda_texts.json")] for p in glob.glob(f"{PV}pda_wide/*_pda_texts.json"))
 
 
+def room_gain(sc):
+    """Gate statistic: persona - default judged EV on adjectives where the
+    default rollout rates <= 4 (room to move); the plain mean is ceiling-bound."""
+    pe = np.array([v["persona_ev"] for v in sc.values()]); be = np.array([v["baseline_ev"] for v in sc.values()])
+    r = be <= 4
+    return f"gain with room {np.mean(pe[r] - be[r]):+.2f} (n {r.sum()}) &middot; plain mean {np.mean(pe - be):+.2f}"
+
+
 def gate_rows():
     rows, units, done_units, cur = [], 0, 0.0, None
     for J in JUDGES:
@@ -71,20 +79,20 @@ def gate_rows():
             if os.path.exists(f):
                 st, frac = "done", 1.0
                 try:
-                    sc = json.load(open(f))["scores"]; ena = f"{np.mean([v['enactability'] for v in sc.values()]):.2f}"
+                    sc = json.load(open(f))["scores"]; ena = room_gain(sc)
                 except Exception:
                     pass
             elif os.path.exists(part):
                 try:
                     sc = json.load(open(part))["scores"]; frac = len(sc) / N_ADJ; st = "run"
-                    ena = f"{np.mean([v['enactability'] for v in sc.values()]):.2f}"
+                    ena = room_gain(sc)
                     cur = (M, J)
                 except Exception:
                     st = "run"
             elif os.path.exists(f"{LOGS}enactability_{M}__{J}.log") and cur is None:
                 st = "run"; cur = (M, J)
             units += 1; done_units += frac
-            rows.append((f"{M} &larr; {J}", st, frac, f"mean enactability {ena}" if ena else ""))
+            rows.append((f"{M} &larr; {J}", st, frac, ena))
     return rows, units, done_units
 
 

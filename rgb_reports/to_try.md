@@ -6457,3 +6457,13 @@ tmp/enact_expand_todo.txt at 3x4 (pda_expand/).
    4 questions, what the extractor runs): r with the full matrix .983-.987
    on the first four models checked, human match within .02.
 STATUS PAGE: scripts/enact_queue_status.py -> tmp/status_enact, :8767.
+GATE STATISTIC REVISED (2026-12-05, after seeing Aya/Gemma12/Gemma27 v2,
+rgb: "enactability is out of 7? not looking good"): enactability = persona
+EV - default EV (range -6..+6), and it is ceiling-bound: corr(default EV,
+enactability) -.68 to -.84; adjectives the default assistant already shows
+(default EV > 5, ~40%) move ~0. Gate statistic is now the gain on
+adjectives with room (default EV <= 4): +1.6 to +2.5 on the v1 cohort-10
+(qwen2.5 +1.22 lowest). CHOSEN AFTER SEEING DATA: G1/G3 stay graded on the
+plain mean as registered; the room-conditioned gate is post hoc, its
+threshold to be set by Phi-3-medium (known non-enactor) vs the rest.
+v2 reproduces v1 (Aya room gain 1.91 vs 1.93).
