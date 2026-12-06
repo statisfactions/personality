@@ -16,7 +16,11 @@ frozen at the 2026-07-04 10-model snapshot in git; regenerate it only with
 full-size blob (GitHub soft limit 50 MB).
 
 Re-run as cohort models complete; globs whatever *_pda.pt exist.
+--src pda_wide --out enact_mid_wide packages the wide full-ENACT chain
+(2026-12-05) into its own directory, so the paper's ENACT channel (which
+reads an explicit roster, pkit.channels.ENACT_ROSTER) is not changed by it.
 Usage:  PYTHONPATH=scripts .venv/bin/python scripts/package_vectors.py [--combined]
+        [--src pda_wide --out enact_mid_wide]
 """
 import json
 from pathlib import Path
@@ -33,9 +37,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--combined", action="store_true",
                     help="also regenerate the legacy combined npz (large blob)")
+    ap.add_argument("--src", default="", help="subdirectory of results/persona_vectors holding *_pda.pt")
+    ap.add_argument("--out", default="enact_mid", help="output subdirectory for the per-model npz")
     args = ap.parse_args()
-    (PV / "enact_mid").mkdir(exist_ok=True)
-    pts = sorted(PV.glob("*_pda.pt"))
+    (PV / args.out).mkdir(exist_ok=True)
+    pts = sorted((PV / args.src).glob("*_pda.pt"))
     arrays, axes, grands, ref_adj = {}, {}, {}, None
     for p in pts:
         model = p.stem.replace("_pda", "")
@@ -57,7 +63,7 @@ def main():
 
     assert ref_adj is not None, "no *_pda.pt files found"
     for m in arrays:
-        mp = PV / "enact_mid" / f"{m}.npz"
+        mp = PV / args.out / f"{m}.npz"
         np.savez_compressed(mp, allow_pickle=False,
                             dir=arrays[m], axis=axes[m], grand=grands[m],
                             adjectives=np.array(ref_adj))

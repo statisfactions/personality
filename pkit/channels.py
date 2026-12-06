@@ -282,13 +282,32 @@ def judge_floor_table(paths_=None, labels=None, thresh=FLOOR_EV, unreal=0.20, mi
     return pd.DataFrame(rows).T.sort_values("floor", ascending=False)
 
 
-def enact_members(labels=None):
-    """Per-model persona-vector cosine matrices; returns (mats, names)."""
+# ENACT roster (2026-12-05): explicit, like JUDGE. The cohort-10 live in
+# enact_mid/; the wide full-recipe chain (pda_wide, 14-34B) is packaged to
+# enact_mid_wide/ by package_vectors.py --src pda_wide --out enact_mid_wide.
+# The paper channel stays the 10 until the n = 10 vs 20 check is decided.
+ENACT_ROSTER_10 = ("Aya", "Gemma12", "Gemma27", "gemma3", "llama3.2", "Llama8",
+                   "phi4", "qwen2.5", "Qwen32", "Qwen7")
+ENACT_WIDE = ("01-ai_Yi-1.5-34B-Chat", "allenai_OLMo-2-0325-32B-Instruct",
+              "CohereLabs_aya-expanse-32b", "google_gemma-2-27b-it", "google_gemma-4-31B-it",
+              "microsoft_phi-4", "mistralai_Mistral-Small-24B-Instruct-2501",
+              "Qwen_Qwen2.5-14B-Instruct", "Qwen_Qwen3-14B", "Qwen_Qwen3.8-27B")
+ENACT_ROSTER = ENACT_ROSTER_10
+
+
+def enact_path(stem):
+    """A roster model's packaged mid-layer persona vectors."""
+    p = paths.ENACT_MID / f"{stem}.npz"
+    return p if p.exists() else paths.ENACT_MID.parent / "enact_mid_wide" / f"{stem}.npz"
+
+
+def enact_members(labels=None, roster=None):
+    """Per-model persona-vector cosine matrices; returns (mats, names).
+    roster: model stems (default ENACT_ROSTER; ENACT_ROSTER_10 + ENACT_WIDE for n = 20)."""
     labels = labels or load.adjectives()
     mats, names = [], []
-    for p in sorted(glob.glob(str(paths.ENACT_MID / "*.npz"))):
-        m = os.path.basename(p).replace(".npz", "")
-        ze = np.load(p, allow_pickle=True)
+    for m in (roster or ENACT_ROSTER):
+        ze = np.load(enact_path(m), allow_pickle=True)
         ea = [str(a).lower() for a in ze["adjectives"]]
         E = np.asarray(ze["dir"], np.float64)[[ea.index(l) for l in labels]]
         meta = json.load(open(paths.ENACT_META / f"{m}_pda_meta.json"))

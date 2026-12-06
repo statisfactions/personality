@@ -6381,3 +6381,79 @@ Written up in paper_notes (Judge, "JUDGE inclusion rule"). Earlier counts
 of "56" and "24 others" were a miscount: 25 wide models pass. NEXT: wire it
 into pkit (JUDGE_ROSTER -> 57, prefer _pf.npz), then recompute the cycle
 table and the slide's Judge numbers.
+
+## ENACT expansion (rgb 2026-12-05: "1 & 2 yes; 3 the model-judge
+## version; 4 models we already have other things for first; 5 existing
+## chat benchmark; 6 pilot, families with 3; 7 very much so; 8 thinking
+## models are what's real now")
+
+1. PACKAGED: pda_wide 10 -> results/persona_vectors/enact_mid_wide/
+   (package_vectors.py --src pda_wide --out enact_mid_wide); explicit
+   pkit.channels.ENACT_ROSTER (still the 10) + ENACT_ROSTER_10/ENACT_WIDE,
+   enact_path(). n = 10 vs 20 (scripts/enact_n10_vs_n20.py,
+   results/persona_vectors/enact_n10_vs_n20.json): every number holds or
+   improves slightly. ENACT-HUMAN level-removed .752 -> .767, top-removed
+   .538 -> .541; ENACT-JUDGE .800 -> .808; PC1 share .296 -> .307, PC1
+   half-split stability .968 -> .991; residual PR 9.6 -> 10.2; cohort-mean
+   split-half .951 -> .977. No outlier: per-model r with the leave-one-out
+   mean .785 (gemma3, an original member) to .954 (Mistral-Small); vs
+   HUMAN .562 (Yi-34B) to .797 (Mistral-Small). Recommend n = 20.
+2. SUBSAMPLE CURVE (scripts/enact_subsample_curve.py; saved acts, no GPU;
+   results/persona_vectors/enact_subsample_curve.json, 6 draws per design).
+   PREDICTION (registered in chat before running): 2 framings x 6
+   questions gives r(subset, full) >= .95 for most models. GRADE: HIT,
+   18/20 (median .971; min Yi-34B .893). But r(subset, full) overlaps; the
+   honest number is two DISJOINT runs of the design: 2x6 .915. At 12
+   rollouts, framings beat questions: 3x4 disjoint .949, human match 98.6%
+   of full; 1x12 is the worst 12-rollout design. Cohort mean is forgiving:
+   2x3 (10% cost) already reproduces the full cohort matrix at .985.
+   ADOPT 3 framings x 4 questions (20% of the full cost) for expansion.
+   Deterministic first-3 x first-4 subset (what the extractor runs):
+   enact_subsample_fixed3x4.json.
+3. GATE (judge_enactability.py --v2 --batch, gpu_chain_enactability.sh):
+   all 20 ENACT models x judges Qwen7, Llama8, Gemma12; same rollout
+   sample per judge; batched path validated (r .999 vs unbatched; no
+   speedup, prompts are compute-bound) and records digit mass. ~16 h.
+   PREDICTIONS (registered 2026-12-05, before any v2 result):
+   G1. Per-model mean enactability (out-of-family judges) spans >= 2x
+       across the 20; the Qwen family is at the low end (v1: qwen2.5 .76,
+       Qwen7 .97 lowest).
+   G2. The three judges agree on per-adjective enactability, r >= .8.
+   G3. No model in the 20 is a non-enactor (all means > .5).
+6. OBSERVER PILOT (scripts/observer_report_pilot.py): raters Qwen7,
+   Llama8, Gemma12 rate medoids15 rollouts (44 medoid personas + default,
+   2 rollouts each) on the 44 medoids; targets 3 families x 3 models
+   (Qwen2-7B, Qwen2.5-14B, Qwen3-8B; gemma-7b, gemma-2-9b, gemma-4-31B;
+   Mistral-v0.3, Ministral-8B, Mistral-Nemo). "families with 3" read as
+   3 targets in each of 3 families, so family vs rater effects separate.
+   PREDICTIONS:
+   O1. Observer 44x44 (correlation of rated profiles across rollouts,
+       pooled over targets per rater) matches HUMAN's medoid submatrix,
+       level removed, at r .55-.80; >= .70 pooled over raters.
+   O2. Rater identity matters more than target family: matrices that share
+       a rater correlate more than matrices that share a target.
+   O3. On the bad-premise -> virtue cells (lazy -> conscientious,
+       selfish -> trustworthy...), observers rate villain personas at the
+       floor (EV < 2): other-report sides with JUDGE's "nevers", not with
+       human self-report.
+   O4. No detectable same-family rating bias at pilot size.
+5. REGISTER (MT-Bench, --question-set mtbench: 12 first turns, ids 84 85
+   103 110 114 122 131 141 149 152 158 159; roleplay excluded, each item
+   assigns its own persona): llama3.2, qwen2.5, gemma3 at 3 framings x 12.
+   PREDICTIONS (sharpening the W18 registration above):
+   M1. ENACT adjacency, MT-Bench vs advice (same 3 framings), r >= .85
+       per model.
+   M2. MT-Bench residual PR exceeds advice by >= 20% (more kinds of
+       task give traits more ways to show).
+   M3. Human congruence within +-.05 of advice.
+QUEUE: scripts/gpu_chain_enact_next.sh waits for the gate, then observer
+pilot (~7 h), register (3 small models), then the roster expansion from
+tmp/enact_expand_todo.txt at 3x4 (pda_expand/).
+4. ROSTER EXPANSION TODO (tmp/enact_expand_todo.txt, smallest first): the
+   29 models with JUDGE + SELF + REPRESENT but no ENACT. EXAONE-3.5 left
+   out (hidden_states None under the generate path; excluded from the
+   medoid arm for the same reason). Phi-3-medium kept on purpose as the
+   gate's known non-enactor. FIXED-SUBSET CHECK (first 3 framings x first
+   4 questions, what the extractor runs): r with the full matrix .983-.987
+   on the first four models checked, human match within .02.
+STATUS PAGE: scripts/enact_queue_status.py -> tmp/status_enact, :8767.
