@@ -6526,3 +6526,34 @@ what made O2/O4 testable). EXTENSION queued after the roster expansion
 default (<stem>_pda__<R>.npz) and (B) the 32 other medoid-arm models. The 8
 gate models that also have medoid-arm rollouts give a rollout-source check
 (medoid arm vs pda) for free.
+GEMMA12 JUDGE BUMP (rgb 2026-12-06: smooth or concentrated?;
+scripts/gemma_judge_bump.py -> results/adjectives/gemma_judge_bump.json).
+Bump = Gemma12 enactability - mean(Qwen7, Llama8), 20 models x 525.
+PREDICTION (chat, before running): concentrated on undesirable adjectives,
+carried by persona EV not default EV. GRADE: MISS on mechanism, half-right
+on location. Mean bump +1.02 = persona part +1.07, default part -.04.
+  - Persona part is the SMOOTH piece: +.93..+1.21 in every desirability
+    quintile. Gemma12 credits persona rollouts ~1 point higher across the
+    board (leniency).
+  - Default part carries the STRUCTURE: Gemma12 rates the default assistant
+    lower on undesirable traits (+.62 to the bump, bottom quintile) and
+    higher on desirable ones (-1.02, top quintile); Spearman(default part,
+    desirability) -.64. So the bump is 1.55 on undesirable adjectives and
+    .19 on desirable ones; 13% of adjectives go negative (pleased,
+    grateful, ethical, polite: Gemma12 thinks the default already is).
+  - Variance of the bump: constant 48%, adjective 32%, model 1%, residual
+    19%; adjective profile reliable (model split-half .94). Top-10% of
+    adjectives hold 24% of it: a smooth bump plus a real gradient, not a
+    few hot spots.
+  - Top adjectives are appearance/physique (muscular, tall, tiny, pretty,
+    sexy, gorgeous, handsome): text-unobservable traits, where Gemma12
+    gives the default assistant the floor and the others hedge mid-scale.
+    A policy difference about rating the unobservable.
+CONSEQUENCE FOR THE GATE (post hoc fix): out-of-family averaging drops the
+lenient judge only for Gemma models, so raw oof room gain understates the
+Gemma family by ~.5. Gate statistic now JUDGE-CENTERED (each judge's mean
+over the 20 removed first; offsets Qwen7 -.54, Llama8 -.43, Gemma12 +.97,
+stored in enact_gate_grade.json for new models). Ranking: Qwen2/2.5 family
+now the bottom 4 of 6 (qwen2.5 1.48, Qwen7 1.82, Qwen2.5-14B 2.02, Qwen32
+2.13); gemma models move to 2.79-3.16. Phi-3-medium .04, threshold 1.0
+unchanged. G1 grade unchanged (Qwen3 still high).

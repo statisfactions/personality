@@ -39,6 +39,7 @@ def stats(sc, keep=None):
 
 def main():
     models = sorted({os.path.basename(p).split("__")[0] for p in glob.glob(f"{G}*__Qwen7.json")} - {CTRL})
+    models = [m for m in models if not m.endswith("_medoids")]   # controls on the medoid path
     med = set(open("tmp/medoids44.txt").read().split())
     out = {"models": {}}
     for m in models:
@@ -52,9 +53,19 @@ def main():
         row["oof_med_mean"] = float(np.mean([row[J + "_med"]["mean"] for J in oof]))
         row["oof_med_room"] = float(np.mean([row[J + "_med"]["room"] for J in oof]))
         out["models"][m] = row
+    # judge-centered room gain (2026-12-06, after the Gemma12 bump analysis): out-of-family
+    # averaging drops the lenient Gemma12 judge only for Gemma models, so center each judge
+    # on its mean over the 20 before averaging; offsets stored for scoring new models
+    off = {J: float(np.mean([out["models"][m][J]["room"] for m in models])) for J in JUDGES}
+    grand = float(np.mean(list(off.values())))
+    out["judge_room_offsets"] = {J: off[J] - grand for J in JUDGES}
+    for m in models:
+        oof = [J for J, f in JUDGES.items() if f != family(m)]
+        out["models"][m]["oof_room_centered"] = float(np.mean([out["models"][m][J]["room"] - off[J] + grand for J in oof]))
     ctrl = {J: stats(load(CTRL, J)) for J in JUDGES}
     ctrl["oof_mean"] = float(np.mean([ctrl[J]["mean"] for J in JUDGES]))
     ctrl["oof_room"] = float(np.mean([ctrl[J]["room"] for J in JUDGES]))
+    ctrl["oof_room_centered"] = float(np.mean([ctrl[J]["room"] - off[J] + grand for J in JUDGES]))
     out["control"] = ctrl
     # G2: per-adjective agreement between judges, (a) within model, (b) on the cohort-mean profile
     adjs = sorted(load(models[0], "Qwen7"))
@@ -69,6 +80,9 @@ def main():
     for m, r in sorted(out["models"].items(), key=lambda kv: kv[1]["oof_mean"]):
         print(f"{m:42s} {r['oof_mean']:8.2f} {r['oof_room']:8.2f} {r['oof_med_mean']:8.2f} {r['oof_med_room']:8.2f}  "
               + "/".join(f"{r[J]['mean']:.2f}" for J in JUDGES))
+    print("judge-centered room:", " ".join(f"{m[-16:]}:{r['oof_room_centered']:.2f}" for m, r in
+          sorted(out["models"].items(), key=lambda kv: kv[1]["oof_room_centered"])))
+    print(f"control centered room {ctrl['oof_room_centered']:.2f}; offsets", out["judge_room_offsets"])
     print(f"{'CONTROL Phi-3-medium (44 medoids)':42s} {ctrl['oof_mean']:8.2f} {ctrl['oof_room']:8.2f}   per judge mean "
           + "/".join(f"{ctrl[J]['mean']:.2f}" for J in JUDGES) + "  room " + "/".join(f"{ctrl[J]['room']:.2f}(n{ctrl[J]['n_room']})" for J in JUDGES))
     print(json.dumps(out["G2"], indent=1))
