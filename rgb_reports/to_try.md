@@ -6467,3 +6467,8 @@ adjectives with room (default EV <= 4): +1.6 to +2.5 on the v1 cohort-10
 plain mean as registered; the room-conditioned gate is post hoc, its
 threshold to be set by Phi-3-medium (known non-enactor) vs the rest.
 v2 reproduces v1 (Aya room gain 1.91 vs 1.93).
+GATE CONTROL queued (scripts/gpu_chain_enact_control.sh, runs after the
+gate chain, then hands off to gpu_chain_enact_next.sh): Phi-3-medium's
+medoid-arm rollouts (44 medoids + default) judged by the same three
+judges -> enactability_v2/microsoft_Phi-3-medium-4k-instruct_medoids__<J>.json.
+Compare against the 20 gate models restricted to the same 44 medoids.
