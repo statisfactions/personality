@@ -6557,3 +6557,18 @@ stored in enact_gate_grade.json for new models). Ranking: Qwen2/2.5 family
 now the bottom 4 of 6 (qwen2.5 1.48, Qwen7 1.82, Qwen2.5-14B 2.02, Qwen32
 2.13); gemma models move to 2.79-3.16. Phi-3-medium .04, threshold 1.0
 unchanged. G1 grade unchanged (Qwen3 still high).
+DIAGONAL AUDIT (rgb 2026-12-06, "zeroing the diagonal is counterintuitive"):
+the M2 grade and the n10-vs-n20 "residual PR" used the positive part of the
+ZERO-diagonal spectrum, the convention retired for shares on 2026-10-11.
+Unit-diagonal PR (eigenvalues + 1) for M2: llama3.2 16.8 -> 17.6 (1.05),
+qwen2.5 12.7 -> 24.1 (1.89), gemma3 10.8 -> 11.2 (1.05). Grade unchanged
+(1/3, MISS); the qwen jump grows, which fits noise (unit-diagonal PR counts
+the flat noise floor). register_mtbench_grade.py now reports both. Neither
+PR is a clean dimensionality measure; a noise-floor-corrected count (Horn,
+or split-half-anchored) is the honest one if M2-type claims matter.
+Per channel: level-removed HUMAN/SELF/REPRESENT/ENACT had unit diagonals
+(zeroing = minus I: eigenvectors identical, eigenvalues -1; PSD back on
+adding I; SELF has 234 zero eigenvalues from n=64). JUDGE is the exception:
+the double-centered phi diagonal is .70-1.48 (sd .17), so zeroing is not a
+uniform shift, and with a unit diagonal it still has 83 negative
+eigenvalues (min -4.1). Top component is a positive eigenvalue in all five.

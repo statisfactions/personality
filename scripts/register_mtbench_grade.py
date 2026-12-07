@@ -25,7 +25,16 @@ PV = "results/persona_vectors"
 
 
 def pr(M):
+    """Participation ratio of the positive part of the ZERO-diagonal spectrum
+    (what the M2 grade used; not a variance share, see pr_unit)."""
     w = np.linalg.eigvalsh(M); w = w[w > 0]
+    return float(w.sum() ** 2 / (w ** 2).sum())
+
+
+def pr_unit(M):
+    """Participation ratio with the unit diagonal restored (eigenvalues + 1),
+    the spectrum_share(diag="ones") convention; counts the noise floor."""
+    w = np.linalg.eigvalsh(M) + 1.0
     return float(w.sum() ** 2 / (w ** 2).sum())
 
 
@@ -56,7 +65,8 @@ def main():
             h1 = matrix(A, keep[q[keep] % 2 == 0], massive); h2 = matrix(A, keep[q[keep] % 2 == 1], massive)
             sb = 2 * offr(h1, h2) / (1 + offr(h1, h2))
             mats[reg] = full
-            res[reg] = {"rows": int(len(keep)), "pr_top_removed": pr(C.top_removed(full)), "human": C.congruence(full, H),
+            res[reg] = {"rows": int(len(keep)), "pr_top_removed": pr(C.top_removed(full)),
+                        "pr_top_removed_unitdiag": pr_unit(C.top_removed(full)), "human": C.congruence(full, H),
                         "human_top": C.congruence(C.top_removed(full), C.top_removed(H)),
                         "split_half_q": offr(h1, h2), "spearman_brown": sb}
             del A
