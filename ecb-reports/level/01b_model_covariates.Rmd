@@ -1,0 +1,383 @@
+---
+title: "SELF level, step 1b: do size and release date explain the model terms?"
+subtitle: "Quick exploratory look (metadata not hand-checked)"
+author: "ecb"
+date: "`r format(Sys.Date())`"
+output:
+  html_document:
+    self_contained: true
+    theme: null
+    highlight: null
+    css: null
+params:
+  n_boot: 1000
+  n_cores: 40
+---
+
+<style>
+body { max-width: 900px; margin: 2em auto; padding: 0 16px; font: 16px/1.55 system-ui, sans-serif;
+       color: #0b0b0b; background: #fcfcfb; }
+h1 { font-size: 1.6em; margin-bottom: .1em; } h2 { font-size: 1.2em; margin-top: 2em; }
+.subtitle, .author, .date { color: #52514e; font-weight: normal; font-size: 1em; margin: 0; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; margin: 1em 0; font-size: .92em; }
+th, td { padding: 4px 10px; border-bottom: 1px solid #e6e5e1; text-align: left; }
+.note { color: #52514e; font-size: .92em; border-left: 3px solid #e6e5e1; padding-left: .8em; }
+</style>
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, dpi = 200,
+                      fig.path = "figures/01b-", dev = c("png", "svg"),
+                      fig.process = function(x) {
+                        y <- sub("-1(\\.[a-z]+)$", "\\1", x); file.rename(x, y); y })
+source("01_figures.R")
+suppressPackageStartupMessages({ library(lme4); library(parallel); library(dplyr) })
+res <- load_results()
+meta <- read.csv("model_meta.csv")
+set.seed(20261207)
+```
+
+```{r data}
+ym <- function(s) as.numeric(substr(s, 1, 4)) + (as.numeric(substr(s, 6, 7)) - 1) / 12
+d <- res$cells |>
+  left_join(meta, by = "model") |>
+  mutate(lsize = log2(params_b), year = ym(release),
+         framing = factor(framing, res$framings))
+# Mundlak split: family mean (between) and deviation from it (within)
+d <- d |> group_by(family) |>
+  mutate(lsize_b = mean(lsize), lsize_w = lsize - lsize_b,
+         year_b = mean(year), year_w = year - year_b) |> ungroup()
+mod <- d |> group_by(model, family) |>
+  summarise(lsize = first(lsize), year = first(year), params_b = first(params_b),
+            gain = mean(gain), elevation = mean(elevation), .groups = "drop")
+```
+
+## The question and the design
+
+rgb asked whether the model terms in the decomposition split into family, size and year.
+Size and year are properties of each model, not crossed factors, so they go in as model-level
+covariates. The data are each model × framing cell's **gain** (slope on the cohort profile) and
+**elevation** (mean EV over the 525 adjectives), from the step 1 results; framing is a fixed effect.
+
+```
+y ~ framing + log2(size) + year + (1 | family) + (1 | family:model)     residual = model × framing
+```
+
+Family is base lineage (whose pretrained line: Tulu counts as Llama, zephyr as Mistral). The question is how much of the **family** and **model-within-family**
+variance size and year absorb.
+Because size and year are confounded with family (big Gemmas are also new Gemmas),
+each enters twice (Mundlak): the family's mean (*between*) and the model's deviation from it
+(*within*). Only the within slopes compare models from the same family, and those are the ones
+to read. Intervals: `r params$n_boot` family-bootstrap resamples, as in step 1.
+
+Metadata (`model_meta.csv`): parameter counts from Hugging Face safetensors; release month from
+recall, cross-checked against the HF repo creation month (they agree for all but three, noted in
+the file). **Not hand-checked.** Sizes span `r sprintf("%.1f–%.0fB", min(meta$params_b), max(meta$params_b))`,
+releases `r min(meta$release)` to `r max(meta$release)`.
+
+```{r design}
+dev_tab <- mod |> group_by(family) |>
+  summarise(models = n(), sizes = n_distinct(round(lsize, 1)), dates = n_distinct(year),
+            `size range (B)` = sprintf("%.1f–%.1f", min(2^lsize), max(2^lsize)),
+            `date range` = sprintf("%.1f–%.1f", min(year), max(year)),
+            `r(size, date) within` = if (n() >= 3 && sd(lsize) > 0 && sd(year) > 0)
+              sprintf("%.2f", cor(lsize, year)) else "",
+            .groups = "drop") |> arrange(desc(models))
+knitr::kable(dev_tab, caption = "Where size and date vary within a family (the identifying variation)")
+```
+
+## Figure
+
+```{r covariates, fig.width=10, fig.height=7.5}
+hl <- c(Qwen = "#2a78d6", Gemma = "#eb6834", Mistral = "#1baf7a")
+mod$grp <- ifelse(mod$family %in% names(hl), mod$family, "other")
+mod$grp <- factor(mod$grp, c(names(hl), "other"))
+cols <- c(hl, other = "#b5b4ae")
+panel <- function(x, y, xlab, ylab, xlog = FALSE) {
+  p <- ggplot(mod, aes(.data[[x]], .data[[y]], colour = grp)) +
+    geom_line(aes(group = family), alpha = .55, linewidth = .5,
+              data = mod |> group_by(family) |> filter(n() >= 2) |> arrange(.data[[x]])) +
+    geom_point(size = 2.2, alpha = .9) +
+    scale_colour_manual(values = cols, name = NULL) +
+    labs(x = xlab, y = ylab) + theme_lv(10) +
+    theme(panel.grid.major.y = element_line(colour = grid_col, linewidth = .4))
+  if (xlog) p <- p + scale_x_continuous(breaks = log2(c(.5, 1, 2, 4, 8, 16, 32)),
+                                        labels = c(.5, 1, 2, 4, 8, 16, 32))
+  p
+}
+((panel("lsize", "gain", "parameters (B, log scale)", "gain (framing-averaged)", TRUE) |
+    panel("year", "gain", "release", NULL)) /
+   (panel("lsize", "elevation", "parameters (B, log scale)", "elevation (framing-averaged)", TRUE) |
+      panel("year", "elevation", "release", NULL))) +
+  plot_layout(guides = "collect") +
+  plot_annotation(title = "Gain and elevation against size and release date",
+                  subtitle = "One point per model (averaged over framings); lines join models from the same family",
+                  caption = "Coloured: the three families with the longest series. Grey: the other ten.",
+                  theme = theme_lv())
+```
+
+```{r fits}
+fit_all <- function(dd) {
+  out <- c()
+  for (y in c("gain", "elevation")) {
+    f0 <- lmer(as.formula(paste(y, "~ framing + (1 | family) + (1 | family:model)")),
+               data = dd, control = lmerControl(calc.derivs = FALSE))
+    f1 <- lmer(as.formula(paste(y, "~ framing + lsize_w + lsize_b + year_w + year_b +",
+                                "(1 | family) + (1 | family:model)")),
+               data = dd, control = lmerControl(calc.derivs = FALSE))
+    # model × framing: do size / date change how a model reacts to the wording?
+    f2 <- update(f1, . ~ . + framing:(lsize_w + year_w))
+    r1 <- sigma(f1)^2; r2 <- sigma(f2)^2
+    v0 <- as.data.frame(VarCorr(f0)); v0 <- setNames(v0$vcov, v0$grp)
+    v1 <- as.data.frame(VarCorr(f1)); v1 <- setNames(v1$vcov, v1$grp)
+    b <- fixef(f1)
+    out[paste0(y, ".", c("v0_dev", "v0_model", "v0_mf", "v1_dev", "v1_model",
+                         "size_within", "size_between", "year_within", "year_between",
+                         "R2_model_level", "R2_within_dev", "R2_mf"))] <-
+      c(v0[["family"]], v0[["family:model"]], v0[["Residual"]],
+        v1[["family"]], v1[["family:model"]],
+        b[["lsize_w"]], b[["lsize_b"]], b[["year_w"]], b[["year_b"]],
+        1 - (v1[["family"]] + v1[["family:model"]]) /
+          (v0[["family"]] + v0[["family:model"]]),
+        1 - v1[["family:model"]] / v0[["family:model"]],
+        1 - r2 / r1)
+  }
+  out
+}
+boot_d <- function(pick, fn = fit_all) {
+  dd <- bind_rows(lapply(seq_along(pick), function(j)
+    d |> filter(family == pick[j]) |>
+      mutate(family = paste0(family, "#", j), model = paste0(model, "#", j))))
+  suppressMessages(fn(dd))
+}
+est <- suppressMessages(fit_all(d))
+lrt_mf <- sapply(c("gain", "elevation"), function(y) suppressMessages({
+  f1 <- lmer(as.formula(paste(y, "~ framing + lsize_w + lsize_b + year_w + year_b +",
+                              "(1 | family) + (1 | family:model)")), data = d, REML = FALSE)
+  f2 <- update(f1, . ~ . + framing:(lsize_w + year_w))
+  anova(f1, f2)[2, "Pr(>Chisq)"] }))
+devs <- sort(unique(d$family))
+picks <- replicate(params$n_boot, sample(devs, replace = TRUE), simplify = FALSE)
+B <- do.call(rbind, mclapply(picks,
+                             function(p) tryCatch(boot_d(p), error = function(e) rep(NA, length(est))),
+                             mc.cores = params$n_cores))
+colnames(B) <- names(est)
+Ldo <- t(sapply(devs, function(k) suppressMessages(fit_all(d |> filter(family != k)))))
+```
+
+## Slopes
+
+Within-family slopes are per doubling of parameters and per year of release, in the outcome's
+units (gain is about 1 on average; elevation is on the 1–7 EV scale).
+
+```{r slopes}
+ci <- function(k, dd = 3) sprintf(paste0("%+.", dd, "f [%+.", dd, "f, %+.", dd, "f]"),
+                                  est[[k]], quantile(B[, k], .025, na.rm = TRUE),
+                                  quantile(B[, k], .975, na.rm = TRUE))
+pp <- function(k) sprintf("%.2f", mean(B[, k] > 0, na.rm = TRUE))
+lo <- function(k, dd = 3) sprintf(paste0("%+.", dd, "f to %+.", dd, "f"), min(Ldo[, k]), max(Ldo[, k]))
+rows <- expand.grid(term = c("size_within", "year_within", "size_between", "year_between"),
+                    y = c("gain", "elevation"), stringsAsFactors = FALSE)
+lab <- c(size_within = "per doubling of size, within family",
+         year_within = "per year of release, within family",
+         size_between = "per doubling of family mean size (between)",
+         year_between = "per year of family mean date (between)")
+knitr::kable(data.frame(
+  outcome = rows$y, slope = lab[rows$term],
+  `estimate [95% CI]` = mapply(function(y, t) ci(paste0(y, ".", t)), rows$y, rows$term),
+  `P(> 0)` = mapply(function(y, t) pp(paste0(y, ".", t)), rows$y, rows$term),
+  `leave one family out` = mapply(function(y, t) lo(paste0(y, ".", t)), rows$y, rows$term),
+  check.names = FALSE), row.names = FALSE)
+```
+
+Between-family slopes rest on `r length(res$devs)` family means and are confounded with everything else a
+family does differently; they are shown for completeness, not as findings.
+
+## How much of the model terms do size and date absorb?
+
+```{r r2}
+pc <- function(k) sprintf("%.0f%% [%.0f%%, %.0f%%]", 100 * est[[k]],
+                          100 * quantile(B[, k], .025, na.rm = TRUE),
+                          100 * quantile(B[, k], .975, na.rm = TRUE))
+vv <- function(y) sprintf("family %.3f, model %.3f, model × framing %.3f",
+                          est[[paste0(y, ".v0_dev")]], est[[paste0(y, ".v0_model")]],
+                          est[[paste0(y, ".v0_mf")]])
+knitr::kable(data.frame(
+  outcome = c("gain", "elevation"),
+  `variance without covariates` = c(vv("gain"), vv("elevation")),
+  `share of family + model variance absorbed` = c(pc("gain.R2_model_level"), pc("elevation.R2_model_level")),
+  `share of model-within-family variance absorbed` = c(pc("gain.R2_within_dev"), pc("elevation.R2_within_dev")),
+  check.names = FALSE), row.names = FALSE)
+```
+
+"Absorbed" is the drop in the random-effect variance when the four covariate terms are added
+(can be negative in a resample; REML variance shifts are noisy with this few families).
+
+## Model × framing: do size and date change the reaction to wording?
+
+The fits above leave model × framing in the residual. Adding size × framing and date × framing
+(within family, 10 extra terms) asks whether bigger or newer models respond differently to the
+six framings.
+
+```{r mf}
+knitr::kable(data.frame(
+  outcome = c("gain", "elevation"),
+  `model × framing variance` = sprintf("%.3f", c(est[["gain.v0_mf"]], est[["elevation.v0_mf"]])),
+  `share absorbed by size × framing + date × framing` = c(pc("gain.R2_mf"), pc("elevation.R2_mf")),
+  `likelihood-ratio p (descriptive)` = sprintf("%.3f", lrt_mf),
+  check.names = FALSE), row.names = FALSE)
+```
+
+With 10 extra terms, some variance is absorbed by chance alone (about 10 of the
+`r 5 * (length(unique(d$model)) - 1)` model × framing degrees of freedom, so roughly
+`r sprintf("%.0f%%", 100 * 10 / (5 * (length(unique(d$model)) - 1)))` with no real effect).
+
+### By framing
+
+The same model with a separate within-family size slope and date slope for each framing
+(between-family terms kept as before). Each point is how much a doubling of size, or a year of
+release, moves gain or elevation in that framing, comparing models from the same family.
+
+```{r per-framing}
+fit_pf <- function(dd) {
+  out <- c()
+  for (y in c("gain", "elevation")) {
+    f <- lmer(as.formula(paste(y, "~ 0 + framing + framing:lsize_w + framing:year_w +",
+                               "lsize_b + year_b + (1 | family) + (1 | family:model)")),
+              data = dd, control = lmerControl(calc.derivs = FALSE))
+    b <- fixef(f)
+    for (fr in res$framings) for (x in c("lsize_w", "year_w"))
+      out[paste(y, x, fr, sep = ".")] <- b[[paste0("framing", fr, ":", x)]]
+  }
+  out
+}
+est_pf <- suppressMessages(fit_pf(d))
+B_pf <- do.call(rbind, mclapply(picks, function(p)
+  tryCatch(boot_d(p, fit_pf), error = function(e) rep(NA, length(est_pf))),
+  mc.cores = params$n_cores))
+colnames(B_pf) <- names(est_pf)
+pf <- do.call(rbind, lapply(names(est_pf), function(k) {
+  z <- strsplit(k, ".", fixed = TRUE)[[1]]
+  data.frame(outcome = z[1], covariate = z[2], framing = z[3], est = est_pf[[k]],
+             lo = quantile(B_pf[, k], .025, na.rm = TRUE), hi = quantile(B_pf[, k], .975, na.rm = TRUE),
+             p_pos = mean(B_pf[, k] > 0, na.rm = TRUE))
+}))
+pf$framing <- factor(pf$framing, rev(res$framings))
+pf$outcome <- factor(pf$outcome, c("gain", "elevation"))
+pf$covariate <- factor(ifelse(pf$covariate == "lsize_w", "per doubling of size", "per year of release"),
+                       c("per doubling of size", "per year of release"))
+pooled <- data.frame(outcome = factor(rep(c("gain", "elevation"), each = 2), levels(pf$outcome)),
+                     covariate = factor(rep(levels(pf$covariate), 2), levels(pf$covariate)),
+                     est = c(est[["gain.size_within"]], est[["gain.year_within"]],
+                             est[["elevation.size_within"]], est[["elevation.year_within"]]))
+```
+
+```{r per_framing_fig, fig.width=10, fig.height=5.5}
+ggplot(pf, aes(est, framing)) +
+  geom_vline(xintercept = 0, colour = ink2) +
+  geom_vline(data = pooled, aes(xintercept = est), colour = ink2, linetype = 2) +
+  geom_linerange(aes(xmin = lo, xmax = hi), linewidth = 1.1, colour = "#2a78d6") +
+  geom_point(size = 2.4, colour = "#2a78d6") +
+  facet_grid(outcome ~ covariate, scales = "free_x") +
+  labs(title = "Within-family size and date slopes, framing by framing",
+       subtitle = "95% family-bootstrap intervals; dashed: the slope averaged over framings",
+       x = "change in gain (top) or elevation in EV (bottom)", y = NULL) +
+  theme_lv() + theme(strip.text.y = element_text(angle = 0))
+```
+
+```{r per-framing-table}
+# counts: families (>= 3 models varying in x) whose within-family r is positive, per framing
+cnt_pf <- d |> tidyr::pivot_longer(c(lsize, year), names_to = "x", values_to = "xv") |>
+  tidyr::pivot_longer(c(gain, elevation), names_to = "outcome", values_to = "yv") |>
+  group_by(x, outcome, family, framing) |> filter(n() >= 3, sd(xv) > 0) |>
+  summarise(r = cor(xv, yv), .groups = "drop") |>
+  group_by(x, outcome, framing) |>
+  summarise(families = sprintf("%d of %d", sum(r > 0), n()), .groups = "drop") |>
+  mutate(covariate = ifelse(x == "lsize", "per doubling of size", "per year of release"))
+pf <- pf |> mutate(covariate = as.character(covariate), framing = as.character(framing),
+                   outcome = as.character(outcome)) |>
+  left_join(cnt_pf |> select(-x), by = c("outcome", "covariate", "framing"))
+pf_tab <- pf |> arrange(factor(outcome, c("gain", "elevation")), covariate,
+                        factor(framing, res$framings)) |>
+  transmute(outcome, slope = covariate, framing,
+            `estimate [95% CI]` = sprintf("%+.3f [%+.3f, %+.3f]", est, lo, hi),
+            `P(> 0)` = sprintf("%.2f", p_pos), `families with r > 0` = families)
+knitr::kable(pf_tab, row.names = FALSE)
+```
+
+## Within-family counts
+
+The plan's rule for this population: cross-model agreement as counts over families.
+For each family with at least three models that differ in size (or date), the sign of the
+within-family correlation with framing-averaged gain and elevation.
+
+```{r counts}
+cnt <- function(x, y) {
+  s <- mod |> group_by(family) |>
+    filter(n() >= 3, sd(.data[[x]]) > 0) |>
+    summarise(r = cor(.data[[x]], .data[[y]]), n = n(), .groups = "drop")
+  c(sprintf("%d of %d positive", sum(s$r > 0), nrow(s)),
+    paste(sprintf("%s %+.2f (n=%d)", s$family, s$r, s$n), collapse = "; "))
+}
+cc <- rbind(`gain ~ size` = cnt("lsize", "gain"), `gain ~ date` = cnt("year", "gain"),
+            `elevation ~ size` = cnt("lsize", "elevation"), `elevation ~ date` = cnt("year", "elevation"))
+colnames(cc) <- c("count", "per family (r, n models)")
+knitr::kable(cc)
+```
+
+## Reading (exploratory, for discussion)
+
+```{r reading-vals, include=FALSE}
+f3 <- function(k) sprintf("%+.2f", est[[k]])
+```
+
+```{r reading-vals2, include=FALSE}
+neg <- function(x, y) {
+  s <- mod |> group_by(family) |> filter(n() >= 3, sd(.data[[x]]) > 0) |>
+    summarise(r = cor(.data[[x]], .data[[y]]), n = n(), .groups = "drop") |> filter(r < 0)
+  paste(sprintf("%s (%d models)", s$family, s$n), collapse = " and ")
+}
+pfv <- function(o, cv, fr) {
+  z <- pf[pf$outcome == o & pf$covariate == cv & pf$framing == fr, ]
+  sprintf("%+.2f [%+.2f, %+.2f]; %s families positive", z$est, z$lo, z$hi, z$families)
+}
+devsh <- function(y) sprintf("%.0f%%", 100 * est[[paste0(y, ".v0_dev")]] /
+                               (est[[paste0(y, ".v0_dev")]] + est[[paste0(y, ".v0_model")]]))
+```
+
+- **Size and date explain almost none of the model main effects.** Added together they absorb
+  `r pc("gain.R2_within_dev")` of gain's model-within-family variance and
+  `r pc("elevation.R2_within_dev")` of elevation's; the point estimates are at zero and the
+  intervals reach only a quarter to a third.
+- **The one hint: bigger models stretch more.** Within family, gain changes by
+  `r ci("gain.size_within", 2)` per doubling of parameters (*P*(> 0) = `r pp("gain.size_within")`;
+  positive whichever family is left out, `r lo("gain.size_within", 2)`).
+  But by family it is `r cnt("lsize", "gain")[1]`: Qwen's ladder carries most of it, and
+  `r neg("lsize", "gain")` go the other way.
+- **Date does nothing for gain** (`r ci("gain.year_within", 2)` per year). Elevation drifts up
+  with date (`r ci("elevation.year_within", 2)` per year, *P*(> 0) = `r pp("elevation.year_within")`;
+  by family, `r cnt("year", "elevation")[1]`), small against a 1–7 scale.
+- **Size and date do matter for the reaction to wording.** Size × framing and date × framing
+  absorb `r pc("gain.R2_mf")` of gain's model × framing variance and `r pc("elevation.R2_mf")` of
+  elevation's, against roughly 4% expected by chance. So bigger or newer models react to the
+  framings somewhat differently, even though their framing-averaged gain and elevation do not
+  shift.
+- **By framing, it is size, and it is the assistant vs pda contrast.** Bigger models in the same
+  family claim more in the `assistant` framing (per doubling, elevation
+  `r pfv("elevation", "per doubling of size", "assistant")`) and less in `pda`, the human questionnaire format
+  (`r pfv("elevation", "per doubling of size", "pda")`). They also stretch more in both
+  (gain `r pfv("gain", "per doubling of size", "assistant")` and
+  `r pfv("gain", "per doubling of size", "pda")`). Date slopes by framing are mostly within noise.
+  These are 4 of 24 slopes, picked after looking, so read them as leads.
+- **Family carries more of the main effects than size or date do**, mainly for elevation: family is
+  `r devsh("elevation")` of the model-level elevation variance and `r devsh("gain")` of gain's.
+- So for rgb's question: the model main effects (elevation, and gain as the main part of
+  model × adjective) do not split into size and year; model × framing splits a little. What is model-specific is
+  not scale or vintage, at least in this cohort; what it is instead these data cannot say
+  (post-training recipe is the obvious candidate).
+
+<p class="note">Exploratory and quick. Metadata are not hand-checked; the within-family
+variation is mostly Qwen (size ladder at one date, plus generations at 7–8B) and Gemma (generation
+× size), so these are largely statements about two families. Size and date are confounded with
+post-training recipe and distillation. Not yet split by size and date: profile shape (gain-equalized model × adjective) and the
+three-way term.</p>

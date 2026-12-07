@@ -6,7 +6,7 @@ Writes to ecb-reports/level/_cache/ (gitignored: this repo is public, the data a
   human_wide.csv  HUMAN respondents x 525 raw ratings (pkit.load.load_human: label-swap
                   repair applied; NaNs left as NaN, NOT column-mean imputed)
   sdy.csv         Hampson (1987) British desirability norms (263 of the 525)
-and roster_self.csv (model, repo, developer, base) next to this script (no data in it).
+and roster_self.csv (model, repo, developer, base, family) next to this script (no data in it).
 
 Run from the analysis repo root:
   PERSONALITY_DATA=../personality-paper/data python3 ecb-reports/level/export_inputs.py
@@ -34,6 +34,18 @@ ORG_TO_DEV = {"01-ai": "Yi", "CohereLabs": "Cohere", "HuggingFaceH4": "HuggingFa
               "microsoft": "Microsoft", "mistralai": "Mistral", "tiiuae": "TII"}
 BASE_OVERRIDE = {"Llama-3.1-Tulu-3-8B": "Meta", "zephyr-7b-beta": "Mistral"}
 
+
+# family = base lineage: whose pretrained model line (Tulu -> Llama, zephyr -> Mistral)
+def family(model, dev):
+    m = model.lower()
+    for key, fam in [("tulu", "Llama"), ("zephyr", "Mistral"), ("aya", "Aya"),
+                     ("command-r", "Command R"), ("falcon-mamba", "Falcon-Mamba"),
+                     ("falcon3", "Falcon3"), ("olmo", "OLMo")]:
+        if key in m:
+            return fam
+    return {"Yi": "Yi", "LG": "EXAONE", "Qwen": "Qwen", "Zhipu": "GLM", "Google": "Gemma",
+            "IBM": "Granite", "Meta": "Llama", "Microsoft": "Phi", "Mistral": "Mistral"}[dev]
+
 labels = load.adjectives()
 _, names = channels.self_members(labels=labels)
 by_repo = load.self_paths("cohort")
@@ -45,7 +57,8 @@ for repo, p in sorted(by_repo.items()):
         continue
     dev = ORG_TO_DEV[repo.split("/")[0]]
     roster.append({"model": model, "repo": repo, "developer": dev,
-                   "base": BASE_OVERRIDE.get(model, dev), "file": os.path.basename(p)})
+                   "base": BASE_OVERRIDE.get(model, dev),
+                   "family": family(model, dev), "file": os.path.basename(p)})
     res = json.load(open(p))["results"]
     for f, block in res.items():
         for a in labels:

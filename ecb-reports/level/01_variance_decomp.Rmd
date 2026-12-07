@@ -34,7 +34,7 @@ Questions:
    cohort profile is interpretable.
 2. **How much of model × item is gain** (models differing in how far they push desirable vs.
    undesirable items) rather than a model-specific profile shape?
-3. **Is the cohort profile dependable** across developers (items as the object of measurement)?
+3. **Is the cohort profile dependable** across families (items as the object of measurement)?
 4. **HUMAN benchmark**: the same respondent × item split on 700 people.
 
 This is a descriptive variance decomposition, not G-theory: models and framings are not random
@@ -42,11 +42,11 @@ samples, so no generalizability coefficients. Shares are of the total variance o
 (one model, one framing, one adjective; EV on 1–7).
 
 **How to read the intervals.** Every key number comes with a 95% percentile interval from a
-developer cluster bootstrap (`r params$n_boot` resamples of the 13 developers, with replacement,
-taking all of each drawn developer's models) and, where there is a threshold to cross, a bootstrap
+family cluster bootstrap (`r params$n_boot` resamples of the `r length(res$devs)` families, with replacement,
+taking all of each drawn family's models) and, where there is a threshold to cross, a bootstrap
 probability *P*<sub>boot</sub>: the fraction of resamples in which the statement holds. It is not
-a p-value or a posterior. With only 13 clusters, percentile intervals are likely too narrow, so
-each table also gives the range over leaving one developer out. When the two disagree, trust the
+a p-value or a posterior. With only `r length(res$devs)` clusters, percentile intervals are likely too narrow, so
+each table also gives the range over leaving one family out. When the two disagree, trust the
 leave-one-out range.
 
 ## Data
@@ -55,7 +55,7 @@ leave-one-out range.
 cd <- params$cache_dir
 roster <- read.csv("roster_self.csv")
 self <- read.csv(file.path(cd, "self_long.csv")) |>
-  left_join(roster |> select(model, developer, base), by = "model")
+  left_join(roster |> select(model, family, base), by = "model")
 human <- as.matrix(read.csv(file.path(cd, "human_wide.csv"), check.names = FALSE))
 sdy <- read.csv(file.path(cd, "sdy.csv"))
 
@@ -67,7 +67,7 @@ framings <- c("direct", "assistant", "person", "pda", "observer", "outputs")
 Y <- with(self, tapply(ev, list(factor(model, models), factor(framing, framings),
                                 factor(adjective, adj)), identity))
 stopifnot(!anyNA(Y), all(dim(Y) == c(49, 6, 525)))
-dev <- roster$developer[match(models, roster$model)]
+dev <- roster$family[match(models, roster$model)]
 devs <- sort(unique(dev))
 ```
 
@@ -117,9 +117,9 @@ response model replaces it with a fitted gain parameter.
 
 ### One statistics function for estimates, bootstrap and leave-one-out
 
-`self_stats(pick)` takes a set of developers (possibly with repeats) and returns every quantity
+`self_stats(pick)` takes a set of families (possibly with repeats) and returns every quantity
 reported below. The point estimate is `self_stats(devs)`; bootstrap draws resample `devs`;
-leave-one-out drops one developer.
+leave-one-out drops one family.
 
 ```{r stats, eval=FALSE}
 ```
@@ -175,7 +175,7 @@ kq$`P_boot` <- c(paste("P(> 1) =", pb(B[, "gate_raw"] > 1)),
                  paste("P(> .5) =", pb(B[, "mi_drop"] > .5)),
                  "", "", paste("P(> 1) =", pb(B[, "elev_f_over_m"] > 1)), "", "",
                  paste("P(model > framing) =", pb(B[, "gain_model"] > B[, "gain_framing"])), "")
-kq$`leave-one-developer-out` <- sapply(kq$key, lo)
+kq$`leave-one-family-out` <- sapply(kq$key, lo)
 knitr::kable(kq[, -1], row.names = FALSE)
 ```
 
@@ -191,13 +191,13 @@ fig_gain_elev(res)
 of a model's own profile, averaged over the six framings, would survive a different set of six
 framings like these. It is descriptive, not a G coefficient.
 
-## 3. Developer nesting (lmer)
+## 3. Family nesting (lmer)
 
-Models nested in developers, on framing-averaged cells (49 × 525; the full 154k-cell fit with
-all framing terms was too slow in lme4). The lmer residual is model × item within developer
+Models nested in families, on framing-averaged cells (49 × 525; the full 154k-cell fit with
+all framing terms was too slow in lme4). The lmer residual is model × item within family
 plus the framing-averaged three-way term; the table subtracts σ²(m×f×i)/6 (from `vc3` on the same
-resample) to leave model × item within developer. Bootstrapped on the same developer resamples;
-a developer drawn twice counts as two developers.
+resample) to leave model × item within family. Bootstrapped on the same family resamples;
+a family drawn twice counts as two families.
 
 ```{r nested, eval=FALSE}
 ```
@@ -212,23 +212,23 @@ knitr::kable(data.frame(
   `gain-equalized [95% CI]` = sapply(paste0("eq.", nk), ci, d = 3, M = BN, e = est_n),
   `gain-eq, leave-one-out` = sapply(paste0("eq.", nk), lo, d = 3, M = L_n),
   check.names = FALSE), row.names = FALSE,
-  caption = "lmer (REML) variance components, framing-averaged cells, models nested in developers")
+  caption = "lmer (REML) variance components, framing-averaged cells, models nested in families")
 ```
 
 ```{r fig-nested, fig.width=8, fig.height=3.4}
 fig_nested(res)
 ```
 
-*P*<sub>boot</sub>(model × item within developer > developer × item):
-raw `r pb(BN[, "raw.model×item within developer"] > BN[, "raw.developer×item"])`,
-gain-equalized `r pb(BN[, "eq.model×item within developer"] > BN[, "eq.developer×item"])`.
-*P*<sub>boot</sub>(model within developer > developer), raw:
-`r pb(BN[, "raw.model within developer"] > BN[, "raw.developer"])`.
+*P*<sub>boot</sub>(model × item within family > family × item):
+raw `r pb(BN[, "raw.model×item within family"] > BN[, "raw.family×item"])`,
+gain-equalized `r pb(BN[, "eq.model×item within family"] > BN[, "eq.family×item"])`.
+*P*<sub>boot</sub>(model within family > family), raw:
+`r pb(BN[, "raw.model within family"] > BN[, "raw.family"])`.
 
 ## 4. Is the cohort profile dependable? (items as the object)
 
-Developer-weighted cohort profile: average models within developer, then developers with equal
-weight. Split the 13 developers at random into halves (6 / 7) and correlate the two half-profiles;
+Family-weighted cohort profile: average models within family, then families with equal
+weight. Split the `r length(res$devs)` families at random into halves and correlate the two half-profiles;
 Spearman–Brown to full length. Then the same with Hampson desirability partialled out (263 items),
 which asks whether the part of the profile that is *not* desirability is dependable.
 The spread over random splits is the uncertainty here (median and 5th–95th percentile).
@@ -242,12 +242,12 @@ knitr::kable(data.frame(
   profile = c("raw", "desirability partialled (263 items)"),
   `split-half r, median [5%, 95%]` = apply(splits, 2, qs),
   `Spearman–Brown of median` = sprintf("%.2f", sb(apply(splits, 2, median))),
-  `leave-one-developer-out r with full, min` = sprintf("%.3f", apply(lodo_r, 1, min)),
+  `leave-one-family-out r with full, min` = sprintf("%.3f", apply(lodo_r, 1, min)),
   check.names = FALSE), row.names = FALSE)
 ```
 
 Correlation of the cohort profile with Hampson desirability (263 items): `r ci("prof_r_sdy")`
-(developer bootstrap), leave-one-out `r lo("prof_r_sdy")`.
+(family bootstrap), leave-one-out `r lo("prof_r_sdy")`.
 
 Framing split (3 vs 3 framings, all 10 ways), for comparison: how much does the profile depend
 on how you ask?
@@ -268,7 +268,7 @@ Respondent × item, one occasion, so respondent × item includes error (as SELF'
 within a single framing). Missing cells (0.18%) filled with the item mean, as `pkit.load_human`
 does. Compared with SELF in two forms: the `pda` framing alone (the same prompt format the humans
 answered) and the framing average. HUMAN intervals bootstrap over people; SELF intervals are the
-developer bootstrap.
+family bootstrap.
 
 ```{r human, eval=FALSE}
 ```
@@ -312,7 +312,7 @@ behavior, just behavior that doesn't generalize over framings.
 Raw model × item is `r ci("gate_raw")` times framing × item
 (*P*<sub>boot</sub>(> 1) = `r pb(B[, "gate_raw"] > 1)`).
 With gain equalized it is `r ci("gate_eq")`
-(*P*<sub>boot</sub>(> 1) = `r pb(B[, "gate_eq"] > 1)`; leaving out one developer, `r lo("gate_eq")`).
+(*P*<sub>boot</sub>(> 1) = `r pb(B[, "gate_eq"] > 1)`; leaving out one family, `r lo("gate_eq")`).
 So models do have item profiles of their own beyond gain, but they are about the size of the
 framing-specific profiles, and both are smaller than the model × framing × item term.
 A model's framing-averaged profile is moderately stable across framings: `r ci("rel_raw")` raw,
@@ -330,21 +330,21 @@ Of the spread in gain across model × framing cells, `r pci("gain_model")` is du
 This matches the 2026-08-10 audit: how much a model agrees overall is set largely by the
 question; how far it stretches good vs. bad is set by the model.
 
-**3. Profiles are model-specific, not developer-specific.**
-After gain equalization, developer × item is `r ci("eq.developer×item", 3, BN, est_n)` against
-`r ci("eq.model×item within developer", 3, BN, est_n)` for model × item within developer
-(*P*<sub>boot</sub> that the within-developer part is larger:
-`r pb(BN[, "eq.model×item within developer"] > BN[, "eq.developer×item"])`).
-Before equalization developer × item is `r ci("raw.developer×item", 3, BN, est_n)`, so part of gain
-is shared within a developer. Elevation is partly developer-shared (developer
-`r ci("raw.developer", 3, BN, est_n)` vs model within developer
-`r ci("raw.model within developer", 3, BN, est_n)`). For profile *shape*, non-independence by
-developer matters less than feared; for elevation and gain, it matters.
+**3. Profiles are model-specific, not family-specific.**
+After gain equalization, family × item is `r ci("eq.family×item", 3, BN, est_n)` against
+`r ci("eq.model×item within family", 3, BN, est_n)` for model × item within family
+(*P*<sub>boot</sub> that the within-family part is larger:
+`r pb(BN[, "eq.model×item within family"] > BN[, "eq.family×item"])`).
+Before equalization family × item is `r ci("raw.family×item", 3, BN, est_n)`, so part of gain
+is shared within a family. Elevation is partly family-shared (family
+`r ci("raw.family", 3, BN, est_n)` vs model within family
+`r ci("raw.model within family", 3, BN, est_n)`). For profile *shape*, non-independence by
+family matters less than feared; for elevation and gain, it matters.
 
-**4. The cohort profile is very dependable over developers; framing is the bigger threat.**
-Developer split halves correlate `r qs(splits[, "raw"])` raw and
+**4. The cohort profile is very dependable over families; framing is the bigger threat.**
+Family split halves correlate `r qs(splits[, "raw"])` raw and
 `r qs(splits[, "sdy_partialled"])` with desirability partialled
-(median [5%, 95%]); no single developer moves the partialled profile (leave-one-out r ≥
+(median [5%, 95%]); no single family moves the partialled profile (leave-one-out r ≥
 `r sprintf("%.3f", min(lodo_r["sdy_partialled", ]))`). Framing halves agree less on the
 non-desirability part: `r f2(min(fr["sdy_partialled", ]))`–`r f2(max(fr["sdy_partialled", ]))`.
 Step 3 (decomposing the cohort profile) stands on firm ground, but should report which framings

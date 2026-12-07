@@ -81,7 +81,7 @@ fig_shares <- function(res) {
                        expand = expansion(mult = c(0, .05))) +
     labs(title = "Where the variance of a single SELF answer goes",
          subtitle = "Share of cell variance (49 models × 6 framings × 525 adjectives, EV on 1–7)",
-         x = "share of variance (95% developer-bootstrap interval)", y = NULL,
+         x = "share of variance (95% family-bootstrap interval)", y = NULL,
          caption = paste0("Treating framing as fixed moves only the model and adjective rows; ",
                           "the interactions and the gate are unchanged.")) +
     theme_lv()
@@ -115,8 +115,8 @@ fig_gate <- function(res) {
     labs(title = "The gate: do models have item profiles of their own?",
          subtitle = "σ²(model × adjective) / σ²(framing × adjective); above 1, models differ more than framings",
          x = "ratio (log scale)", y = NULL,
-         caption = paste("Open circle: estimate on all 13 developers. Shaded: 1,000 developer-bootstrap",
-                         "ratios. Ticks: leaving out\none developer at a time. With 13 clusters the bootstrap",
+         caption = paste0("Open circle: estimate on all ", length(res$devs), " families. Shaded: 1,000 family-bootstrap",
+                         " ratios. Ticks: leaving out\none family at a time. With ", length(res$devs), " clusters the bootstrap ",
                          "is skewed against the estimate; trust the ticks.")) +
     theme_lv() + theme(axis.text.y = element_text(hjust = 0, colour = "black"))
 }
@@ -155,7 +155,7 @@ fig_gain_elev <- function(res) {
       theme = theme_lv())
 }
 
-## 4. Developer nesting ------------------------------------------------------------------
+## 4. Family nesting ------------------------------------------------------------------
 fig_nested <- function(res) {
   d <- do.call(rbind, lapply(c("raw", "eq"), function(ver) {
     k <- paste0(ver, ".", res$nk)
@@ -172,12 +172,12 @@ fig_nested <- function(res) {
     geom_point(size = 2.4, position = position_dodge(width = .6)) +
     scale_colour_manual(values = col_ver, guide = guide_legend(reverse = TRUE)) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-    labs(title = "Profiles are model-specific, not developer-specific",
-         subtitle = "Models nested in 13 developers (lmer, framing-averaged answers)",
-         x = "variance (EV², 95% developer-bootstrap interval)", y = NULL,
+    labs(title = "Profiles are model-specific, not family-specific",
+         subtitle = paste("Models nested in", length(res$devs), "families (lmer, framing-averaged answers)"),
+         x = "variance (EV², 95% family-bootstrap interval)", y = NULL,
          caption = paste("Bottom two rows: item profiles. After gain is equalized, models from the",
-                         "same developer share little profile.\nTop two rows: elevation, which",
-                         "developers do partly share.")) +
+                         "same family share little profile.\nTop two rows: elevation, which",
+                         "families do partly share.")) +
     theme_lv()
 }
 
@@ -208,7 +208,7 @@ fig_human <- function(res) {
                        expand = expansion(mult = c(0, .08))) +
     labs(title = "Against people: models differ far more in elevation and in gain",
          subtitle = "Same two-way split (respondent × adjective) for people and for models",
-         x = "share of variance (95% bootstrap interval: people for HUMAN, developers for SELF)",
+         x = "share of variance (95% bootstrap interval: people for HUMAN, families for SELF)",
          y = NULL,
          caption = paste("Human respondent × adjective includes occasion error, which these data",
                          "cannot separate, so the human profile share is an upper bound.")) +

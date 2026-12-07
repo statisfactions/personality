@@ -39,10 +39,10 @@ sz <- function(n) list(fig.width = fig_sizes[[n]][1], fig.height = fig_sizes[[n]
 
 Every SELF answer (one model, one framing, one adjective; EV on 1–7) is split into seven pieces:
 model, framing, adjective, and their interactions.
-The data are the paper's 49 SELF models (13 developers), six framings and 525 adjectives.
-Brackets are 95% intervals from resampling the 13 developers (`r res$params$n_boot` times);
+The data are the paper's 49 SELF models (`r length(res$devs)` families: base lineage, so Tulu counts as Llama and zephyr as Mistral), six framings and 525 adjectives.
+Brackets are 95% intervals from resampling the `r length(res$devs)` families (`r res$params$n_boot` times);
 *P* is the share of resamples where a statement holds.
-With 13 clusters these intervals are probably too narrow, so the leave-one-developer-out range is
+With `r length(res$devs)` clusters these intervals are probably too narrow, so the leave-one-family-out range is
 given where it matters.
 This is a descriptive decomposition, not G-theory: models and framings are not random samples.
 
@@ -70,7 +70,7 @@ fig_gate(res)
 If framings differed in item profile as much as models do, per-model level claims would be off.
 Raw, models differ much more (`r ci("gate_raw")`).
 With gain equalized the gate passes narrowly: `r ci("gate_eq")`, *P*(> 1) =
-`r pb(B[, "gate_eq"] > 1)`, and `r lo("gate_eq")` leaving out any one developer.
+`r pb(B[, "gate_eq"] > 1)`, and `r lo("gate_eq")` leaving out any one family.
 So per-model profiles exist beyond gain, but report them framing-averaged.
 A model's framing-averaged profile is moderately stable across framings: `r ci("rel_eq")`
 gain-equalized.
@@ -88,16 +88,16 @@ them): how much a model agrees overall is set mostly by the question.
 Across the whole decomposition, the framing main effect is `r ci("elev_f_over_m")` times the
 model main effect (*P*(> 1) = `r pb(B[, "elev_f_over_m"] > 1)`).
 
-## 4. Developers share elevation, not profiles
+## 4. Families share elevation, not profiles
 
 ```{r nested, fig.width=fig_sizes$nested[1], fig.height=fig_sizes$nested[2]}
 fig_nested(res)
 ```
 
-After gain equalization, developer × adjective is `r ci("eq.developer×item", 3, BN, en)` against
-`r ci("eq.model×item within developer", 3, BN, en)` for model × adjective within developer
-(*P* that the within-developer part is larger:
-`r pb(BN[, "eq.model×item within developer"] > BN[, "eq.developer×item"])`).
+After gain equalization, family × adjective is `r ci("eq.family×item", 3, BN, en)` against
+`r ci("eq.model×item within family", 3, BN, en)` for model × adjective within family
+(*P* that the within-family part is larger:
+`r pb(BN[, "eq.model×item within family"] > BN[, "eq.family×item"])`).
 Ten Qwen and ten Gemma models are therefore less of a problem for profile shape than feared; for
 elevation and gain they still are.
 
@@ -115,7 +115,7 @@ Respondent × adjective is not comparable as it stands: in people it includes oc
 
 ## What this means for the plan
 
-- The **cohort profile** is the most dependable level object (developer split-halves correlate
+- The **cohort profile** is the most dependable level object (family split-halves correlate
   `r sprintf("%.2f", median(res$splits[, "sdy_partialled"]))` with desirability partialled out);
   framing is a bigger threat to it than the choice of models. Step 3 decomposes it.
 - **Per-model profiles** are a modest, secondary object: framing-averaged only.

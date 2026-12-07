@@ -25,7 +25,7 @@ set.seed(20261130)
 cd <- params$cache_dir
 roster <- read.csv("roster_self.csv")
 self <- read.csv(file.path(cd, "self_long.csv")) |>
-  left_join(roster |> select(model, developer, base), by = "model")
+  left_join(roster |> select(model, family, base), by = "model")
 human <- as.matrix(read.csv(file.path(cd, "human_wide.csv"), check.names = FALSE))
 sdy <- read.csv(file.path(cd, "sdy.csv"))
 
@@ -37,7 +37,7 @@ framings <- c("direct", "assistant", "person", "pda", "observer", "outputs")
 Y <- with(self, tapply(ev, list(factor(model, models), factor(framing, framings),
                                 factor(adjective, adj)), identity))
 stopifnot(!anyNA(Y), all(dim(Y) == c(49, 6, 525)))
-dev <- roster$developer[match(models, roster$model)]
+dev <- roster$family[match(models, roster$model)]   # family = base lineage (roster_self.csv)
 devs <- sort(unique(dev))
 
 ## ---- vc3 ----
@@ -124,7 +124,7 @@ self_stats <- function(pick) {
   Z <- A - outer(rowMeans(A), colMeans(A), "+") + mean(A)
   sv <- svd(Z, nu = 0, nv = 1)
   gs <- share(vc2(e$g))                                # models × framings
-  prof <- colMeans(P_dev[pick, , drop = FALSE])        # developer-weighted cohort profile
+  prof <- colMeans(P_dev[pick, , drop = FALSE])        # family-weighted cohort profile
   c(setNames(share(v), paste0("raw.", names(v))),
     setNames(share(ve), paste0("eq.", names(ve))),
     setNames(v, paste0("rawvar.", names(v))),
@@ -144,7 +144,7 @@ self_stats <- function(pick) {
 
 ## ---- run-stats ----
 est <- self_stats(devs)
-L <- t(sapply(devs, function(k) self_stats(setdiff(devs, k))))   # leave one developer out
+L <- t(sapply(devs, function(k) self_stats(setdiff(devs, k))))   # leave one family out
 # resamples drawn serially, so results don't depend on the number of cores
 picks <- replicate(params$n_boot, sample(devs, replace = TRUE), simplify = FALSE)
 B <- do.call(rbind, mclapply(picks, self_stats, mc.cores = params$n_cores))
@@ -152,10 +152,10 @@ B <- do.call(rbind, mclapply(picks, self_stats, mc.cores = params$n_cores))
 ## ---- nested ----
 fit_nested <- function(A, devlab, modlab) {
   d <- data.frame(ev = as.vector(A), model = factor(rep(modlab, ncol(A))),
-                  developer = factor(rep(devlab, ncol(A))),
+                  family = factor(rep(devlab, ncol(A))),
                   adjective = factor(rep(colnames(A), each = nrow(A))))
-  fit <- suppressMessages(lmer(ev ~ 1 + (1 | adjective) + (1 | developer) + (1 | developer:model) +
-                (1 | adjective:developer), data = d, control = lmerControl(calc.derivs = FALSE)))
+  fit <- suppressMessages(lmer(ev ~ 1 + (1 | adjective) + (1 | family) + (1 | family:model) +
+                (1 | adjective:family), data = d, control = lmerControl(calc.derivs = FALSE)))
   v <- as.data.frame(VarCorr(fit)); setNames(v$vcov, v$grp)
 }
 nested_stats <- function(pick) {
@@ -169,14 +169,14 @@ nested_stats <- function(pick) {
     Yv <- if (ver == "raw") Yb else equalize_gain(Yb)$Y
     v <- fit_nested(apply(Yv, c(1, 3), mean), devlab, modlab)
     res3 <- vc3(Yv)[["residual (m×f×i)"]]
-    out[paste0(ver, ".developer")] <- v[["developer"]]
-    out[paste0(ver, ".model within developer")] <- v[["developer:model"]]
-    out[paste0(ver, ".developer×item")] <- v[["adjective:developer"]]
-    out[paste0(ver, ".model×item within developer")] <- v[["Residual"]] - res3 / 6
+    out[paste0(ver, ".family")] <- v[["family"]]
+    out[paste0(ver, ".model within family")] <- v[["family:model"]]
+    out[paste0(ver, ".family×item")] <- v[["adjective:family"]]
+    out[paste0(ver, ".model×item within family")] <- v[["Residual"]] - res3 / 6
   }
   out
 }
-nk <- c("developer", "model within developer", "developer×item", "model×item within developer")
+nk <- c("family", "model within family", "family×item", "model×item within family")
 
 ## ---- run-nested ----
 est_n <- nested_stats(devs)
@@ -186,7 +186,7 @@ BN <- do.call(rbind, mclapply(picks, nested_stats, mc.cores = params$n_cores))
 ## ---- profile ----
 sb <- function(r) 2 * r / (1 + r)
 splits <- t(replicate(params$n_split, {
-  h <- sample(devs, 6)
+  h <- sample(devs, floor(length(devs) / 2))
   a <- colMeans(P_dev[h, ]); b <- colMeans(P_dev[setdiff(devs, h), ])
   c(raw = cor(a, b), sdy_partialled = cor(resid_sdy(a), resid_sdy(b)))
 }))
@@ -218,7 +218,7 @@ h49 <- do.call(rbind, mclapply(replicate(params$n_boot, sample(nrow(H), 49), sim
 
 ## ---- cells ----
 # per model × framing cell, for the gain / elevation figure (full cohort, no resampling)
-cells <- data.frame(model = rep(models, times = 6), developer = rep(dev, times = 6),
+cells <- data.frame(model = rep(models, times = 6), family = rep(dev, times = 6),
                     framing = rep(framings, each = 49),
                     gain = as.vector(equalize_gain(Y)$g),
                     elevation = as.vector(apply(Y, c(1, 2), mean)))
