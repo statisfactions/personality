@@ -77,36 +77,76 @@ def double_center(S):
 LEVEL = {"HUMAN": "rows", "SELF": "rows", "REPRESENT": "none", "ENACT": "none", "JUDGE": "double"}
 
 
-def level_removed(channel, kind, X):
-    """Cohort 525 matrix with the channel's level removed (see LEVEL)."""
+def _unit_diag(S):
+    S = np.array(S, float)
+    np.fill_diagonal(S, 1.0)
+    return S
+
+
+def level_removed(channel, kind, X, keep_diag=False):
+    """Cohort 525 matrix with the channel's level removed (see LEVEL).
+    keep_diag=False (default): zero diagonal, for off-diagonal (Mantel)
+    comparison. keep_diag=True: the similarity matrix AS IS, for anything
+    spectral (rgb 2026-12-08): unit diagonal for correlations and cosines;
+    for JUDGE, phi with its unit diagonal, then Gower-centered without
+    re-zeroing (J S J keeps its own, non-constant diagonal)."""
     how = LEVEL[channel]
     if how == "rows":
         assert kind == "respondents"
         X = np.asarray(X, float)
-        return cohort_matrix(kind, X - X.mean(1, keepdims=True))
-    S = cohort_matrix(kind, X)
-    return double_center(S) if how == "double" else S
+        S = cohort_matrix(kind, X - X.mean(1, keepdims=True))
+    else:
+        S = cohort_matrix(kind, X)
+    if not keep_diag:
+        return double_center(S) if how == "double" else S
+    S = _unit_diag(S)
+    if how == "double":
+        n = len(S); Jm = np.eye(n) - np.ones((n, n)) / n
+        return Jm @ S @ Jm
+    return S
 
 
-def residual(channel, kind, X):
-    """Level removed, then the largest eigencomponent removed."""
+def residual(channel, kind, X, keep_diag=False):
+    """Level removed, then the top eigencomponent of the as-is matrix
+    (diagonal included) removed. Zero diagonal unless keep_diag.
+    (Before 2026-12-08: the top component of the zero-diagonal matrix,
+    residual_legacy; same eigenvector for unit-diagonal channels, but it
+    under-removed by v_i v_j off the diagonal, and for JUDGE the vector
+    itself differed.)"""
+    R = measures.remove_top(level_removed(channel, kind, X, keep_diag=True))
+    return R if keep_diag else _zero_diag(R)
+
+
+def residual_legacy(channel, kind, X):
+    """Pre-2026-12-08 residual: top component of the zero-diagonal matrix."""
     return _zero_diag(measures.remove_pc1(level_removed(channel, kind, X)))
 
 
-def channel_level_removed(labels=None, mem=None):
+def channel_level_removed(labels=None, mem=None, keep_diag=False):
     """Dict of the five level-removed cohort matrices (the summary figures'
     first row, rgb 2026-10-10; the raw native coefficients stay available
-    from channel_matrices for the SELF section's messiness)."""
+    from channel_matrices for the SELF section's messiness). keep_diag: as is,
+    for spectral work (see level_removed)."""
     labels = labels or load.adjectives()
     mem = mem or {c: members(c, labels) for c in CHANNELS}
-    return {c: level_removed(c, mem[c][0], mem[c][1]) for c in CHANNELS}
+    return {c: level_removed(c, mem[c][0], mem[c][1], keep_diag) for c in CHANNELS}
 
 
-def channel_residuals(labels=None, mem=None):
+def channel_residuals(labels=None, mem=None, keep_diag=False):
     """Dict of the five residual matrices (adopted recipe)."""
     labels = labels or load.adjectives()
     mem = mem or {c: members(c, labels) for c in CHANNELS}
-    return {c: residual(c, mem[c][0], mem[c][1]) for c in CHANNELS}
+    return {c: residual(c, mem[c][0], mem[c][1], keep_diag) for c in CHANNELS}
+
+
+def as_is(M):
+    """A matrix for spectral work: unchanged if it carries a diagonal; a
+    zero-diagonal correlation/cosine matrix gets its unit diagonal back.
+    (Exact for every channel except a zero-diagonal level-removed JUDGE,
+    whose Gower diagonal is not constant: pass level_removed(...,
+    keep_diag=True) for that.)"""
+    M = np.array(M, float)
+    return _unit_diag(M) if np.allclose(np.diag(M), 0) else M
 
 
 # ---- members ---------------------------------------------------------------
@@ -392,14 +432,15 @@ def spectrum_share(w, diag="ones"):
 
 
 def top_component(M, labels, ref="kind", diag="ones"):
-    """The component measures.remove_pc1 removes (largest |eigenvalue| of the
-    zero-diagonal matrix; the diagonal shifts eigenvalues uniformly, so the
-    loadings do not depend on it), signed so `ref` loads positive.
-    Returns (loadings, zero-diagonal eigenvalue, share per spectrum_share(diag);
-    pass diag=SHARE_DIAG[channel])."""
-    A = np.array(M, float); np.fill_diagonal(A, 0.0)
-    w, V = np.linalg.eigh(A); k = np.argmax(np.abs(w)); v = V[:, k]
-    return v * np.sign(v[labels.index(ref)]), float(w[k]), float(spectrum_share(w, diag)[k])
+    """The component residual() removes: the largest eigenvalue of the
+    similarity matrix AS IS (as_is: a zero-diagonal input gets its unit
+    diagonal back), signed so `ref` loads positive. Returns (loadings,
+    eigenvalue, share = eigenvalue / trace, the percent of item variance).
+    (rgb 2026-12-08; before, the zero-diagonal matrix's largest |eigenvalue|.
+    `diag` is kept for call compatibility and ignored.)"""
+    A = as_is(M)
+    w, V = np.linalg.eigh(A); k = np.argmax(w); v = V[:, k]
+    return v * np.sign(v[labels.index(ref)]), float(w[k]), float(w[k] / np.trace(A))
 
 
 def top_loaded(v, labels, k=10):
@@ -418,7 +459,7 @@ def pc_top_loaded(n_pcs=5, k=10, which="level", labels=None, mem=None):
     """top_loaded for the leading PCs of every channel's cohort matrix.
     which: "raw", "level" (level removed, the default) or "top" (level and
     top removed, so pc1 here is the second component of "level"). PCs are
-    the largest eigenvalues of the zero-diagonal matrix; PC1 is signed so
+    the largest eigenvalues of the as-is matrix (diagonal kept); PC1 is signed so
     "kind" loads positive (as top_component), later PCs so their longer tail
     is positive (sum of cubed loadings > 0). Returns a long DataFrame
     indexed (channel, pc, rank) with share (spectrum_share, SHARE_DIAG) and
@@ -431,13 +472,18 @@ def pc_top_loaded(n_pcs=5, k=10, which="level", labels=None, mem=None):
     import pandas as pd
     labels = labels or load.adjectives()
     mem = mem or {c: members(c, labels) for c in CHANNELS}
-    M = {"raw": lambda: {c: cohort_matrix(mem[c][0], mem[c][1]) for c in CHANNELS},
-         "level": lambda: channel_level_removed(labels, mem),
-         "top": lambda: channel_residuals(labels, mem)}[which]()
+    M = {"raw": lambda: {c: as_is(cohort_matrix(mem[c][0], mem[c][1])) for c in CHANNELS},
+         "level": lambda: channel_level_removed(labels, mem, keep_diag=True),
+         "top": lambda: channel_residuals(labels, mem, keep_diag=True)}[which]()
+    total = ({c: np.trace(L) for c, L in channel_level_removed(labels, mem, keep_diag=True).items()}
+             if which == "top" else None)
     rows = []
     for c in CHANNELS:
-        A = _zero_diag(M[c]); w, V = np.linalg.eigh(A); o = np.argsort(w)[::-1]
-        share = spectrum_share(w, SHARE_DIAG[c])
+        # as is (rgb 2026-12-08): eigenvectors of the similarity matrix with its
+        # diagonal, so "top" PC k is exactly "level" PC k+1; share = eigenvalue /
+        # trace of the level-removed matrix (percent of item variance, all three)
+        A = M[c]; w, V = np.linalg.eigh(A); o = np.argsort(w)[::-1]
+        share = w / (total[c] if total else np.trace(A))
         Vk = V[:, o[:n_pcs]]; norm = np.sqrt((Vk ** 2).sum(1)) + 1e-12
         for j in range(n_pcs):
             v = V[:, o[j]]
@@ -483,7 +529,7 @@ def pc1_summary(labels=None, mem=None, n_splits=20, k_words=6, k_unique=5, seed=
     import pandas as pd
     labels = labels or load.adjectives(); n = len(labels)
     mem = mem or {c: members(c, labels) for c in CHANNELS}
-    LV = channel_level_removed(labels, mem)
+    LV = channel_level_removed(labels, mem, keep_diag=True)
     P, share = {}, {}
     for c in CHANNELS:
         P[c], _, share[c] = top_component(LV[c], labels, diag=SHARE_DIAG[c])
@@ -492,8 +538,8 @@ def pc1_summary(labels=None, mem=None, n_splits=20, k_words=6, k_unique=5, seed=
         kind, X = mem[c][0], mem[c][1]; N = X.shape[0]; cs = []
         for _ in range(n_splits):
             p = rng.permutation(N); a, b = p[: N // 2], p[N // 2:]
-            cs.append(abs(top_component(level_removed(c, kind, X[a]), labels)[0]
-                          @ top_component(level_removed(c, kind, X[b]), labels)[0]))
+            cs.append(abs(top_component(level_removed(c, kind, X[a], True), labels)[0]
+                          @ top_component(level_removed(c, kind, X[b], True), labels)[0]))
         stab[c] = float(np.mean(cs))
     top = lambda v, k, s: [labels[i] for i in np.argsort(s * v)[::-1][:k]]
     out = dict(cos=pd.DataFrame([[float(P[a] @ P[b]) for b in CHANNELS] for a in CHANNELS], index=CHANNELS, columns=CHANNELS),
@@ -524,7 +570,7 @@ def desirability_summary(labels=None, mem=None, joint_k=6, n_boot=2000, seed=0):
     sdy = load.hampson_sdy(); low = [a.lower() for a in labels]
     ii = np.array([i for i, a in enumerate(low) if a in sdy.index])
     s = sdy.loc[[low[i] for i in ii]].values
-    L = channel_level_removed(labels, mem)
+    L = channel_level_removed(labels, mem, keep_diag=True)
     vecs = {c: top_component(L[c], labels)[0] for c in CHANNELS}
     vecs["JOINT"] = np.load(paths.JOINT_DIAG / f"joint_diag_k{joint_k}.npz")["Q"][:, 0]
     rng = np.random.default_rng(seed)
@@ -561,8 +607,8 @@ def level_removal_summary(labels=None, mem=None, channels=("HUMAN", "SELF", "JUD
     for c in channels:
         kind, X = mem[c][0], np.asarray(mem[c][1], float)
         raw, lvl = cohort_matrix(kind, X), level_removed(c, kind, X)
-        v_raw, _, sh_raw = top_component(raw, labels, diag=SHARE_DIAG[c])
-        v_lvl, _, sh_lvl = top_component(lvl, labels, diag=SHARE_DIAG[c])
+        v_raw, _, sh_raw = top_component(raw, labels)
+        v_lvl, _, sh_lvl = top_component(level_removed(c, kind, X, True), labels)
         r = dict(n=len(X), method=LEVEL[c], rowmean_var_frac=np.nan,
                  mean_offdiag_raw=raw[off].mean(), mean_offdiag_level=lvl[off].mean(),
                  cos_rawpc1_ones=abs(v_raw @ one), cos_rawpc1_levelpc1=abs(v_raw @ v_lvl),

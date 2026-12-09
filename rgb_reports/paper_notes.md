@@ -789,3 +789,32 @@ desirability norms and the remaining axes come out orthogonal to it. That
 is his separation, recovered unprompted. We have only the abstract
 (neither the PDF nor a Zotero abstract), so keep any comparison of
 methods at the level of "imposed vs. emerged".
+
+- **Diagonal convention, final (rgb 2026-12-08).** Off-diagonal for
+  comparison, as is for spectra. Congruence (Mantel r) uses off-diagonal
+  cells only, as before. Everything spectral (PC loadings, shares, top
+  removal, spectral profiles) now runs on the similarity matrix with its
+  diagonal: unit for correlations and cosines; for JUDGE, phi with its unit
+  diagonal, Gower-centered without re-zeroing (`level_removed(...,
+  keep_diag=True)`, `residual(...)` via `measures.remove_top`). Shares =
+  eigenvalue / trace of the level-removed matrix. What moved (57-model
+  JUDGE, 10-model ENACT):
+  - level-removed congruences: identical (off-diagonal unchanged; JUDGE
+    shifts by a constant).
+  - top-removed congruences: down .001-.003 (the old residual
+    under-removed by v_i v_j off the diagonal). HUMAN vs JUDGE .614 -> .613,
+    vs ENACT .538 -> .536.
+  - PC1 loadings: |cos| 1.000 old vs new in all five; desirability r and
+    split-half stability unchanged. JUDGE PC1 share .176 -> .173 (the only
+    channel whose diagonal is not constant); others identical.
+  - PCs after top removal: now exactly the level-removed PCs 2, 3, ...
+    The old ones came from the zero-diagonal residual, whose implied
+    diagonal 1 - lambda v_i^2 is not constant, so they were slightly rotated
+    (HUMAN residual PC4 shared only 3 of its top-10 words with level PC5).
+    Any table of post-top-removal PC words needs regenerating from
+    pc_top_loaded.
+  - PR in spectral_profiles is now on the as-is spectrum (old zero-diagonal
+    positive-part PR printed alongside as PR0).
+  - Regenerated: channel similarity, cluster grids, spectral profiles.
+    Joint diagonalization unchanged (it fits off-diagonal entries and
+    imputes diagonals by design).

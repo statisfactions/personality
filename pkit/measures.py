@@ -96,6 +96,18 @@ def remove_pc1(M):
     return A - w[k] * np.outer(v[:, k], v[:, k])
 
 
+def remove_top(S):
+    """Subtract the top eigencomponent of S AS GIVEN, diagonal included
+    (rgb 2026-12-08: spectral work on the similarity matrix as is; the
+    zero-diagonal remove_pc1 stays for legacy numbers). Largest eigenvalue,
+    not largest |eigenvalue|: on a matrix with its diagonal the top
+    component is the leading positive one."""
+    A = np.array(S, float)
+    w, v = np.linalg.eigh(A)
+    k = np.argmax(w)
+    return A - w[k] * np.outer(v[:, k], v[:, k])
+
+
 def offdiag(S):
     """Flattened off-diagonal entries of a square matrix."""
     return S[~np.eye(S.shape[0], dtype=bool)]
