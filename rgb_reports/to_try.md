@@ -6572,3 +6572,41 @@ adding I; SELF has 234 zero eigenvalues from n=64). JUDGE is the exception:
 the double-centered phi diagonal is .70-1.48 (sd .17), so zeroing is not a
 uniform shift, and with a unit diagonal it still has 83 negative
 eigenvalues (min -4.1). Top component is a positive eigenvalue in all five.
+
+ENACT EXPANSION + OBSERVER EXTENSION LANDED (2026-12-13).
+EXPANSION: 29/29 at 3x4 (pda_expand/, packaged enact_mid_expand/,
+pkit ENACT_EXPAND). Gate on the 29 queued (gpu_chain_enactability_expand.sh,
+~1 day); inclusion waits on it. First look (scripts/enact_expand_check.py):
+  - Phi-3-medium: ENACT matrix r .000 with the core-20 mean, -.002 with
+    HUMAN. Real vectors, no shared structure: third independent non-enactor
+    indicator (medoid displacement, gate +.04, now the matrix).
+  - Qwen2.5-0.5B r .26 (human .19): likely gate fail. Then Qwen2.5-1.5B
+    .73, Falcon3-3B .73; everything else .80-.96, inside the core range
+    (.785-.954).
+  - The expansion-29 mean ALONE reproduces the core: vs HUMAN level .776
+    (core .767), top .545 (.539); vs JUDGE .803 (.808). All-49 split-half
+    .988 (core .977). 3x4 design costs nothing at cohort level.
+OBSERVER EXTENSION (scripts/observer_ext_analysis.py, 53 targets x 3 raters):
+  - Rollout source does not matter: the 8 gate models with both pda and
+    medoid-arm rollouts give observer matrices at r .98-.99.
+  - Observer diagonal gain tracks the judge-centered gate, Spearman .92
+    (n 20). Same raters and rating prompt, different rollouts and design:
+    a reliability check, not independent validity.
+  - Observer matrix vs HUMAN (44 medoids) is .68-.75 for every target that
+    enacts at all, including Qwen2.5-0.5B (.725, gain only +.12). It tracks
+    the target's own ENACT-vs-HUMAN only weakly (Spearman .29, n 49).
+    Correlation across rollouts is scale-free: once there is any persona
+    signal, the rater's semantics organize it. The observer matrix is
+    mostly the RATER's model of trait co-occurrence.
+  - Floor: Phi-3-medium's persona-free transcripts still give an observer
+    matrix at .40 with HUMAN, .58 with ENACT, .57 with the pooled observer
+    matrix. About half the structure appears with no persona variation:
+    rater response style across words.
+  - Pooled observer (consensus, 52 enacting targets) vs the 44-medoid
+    channel submatrices: ENACT .77, JUDGE .75, HUMAN .73, SELF .72,
+    REPRESENT .62. Per rater, Gemma12 lowest everywhere (.68-.72 vs
+    .76-.82), as in the pilot.
+  READING: as an other-report channel it is a reading-side channel (like
+  JUDGE) applied to text, not an independent measure of the target. Its
+  value is the villain-virtue result (O3) and as an enactment gauge
+  (diagonal gain), not the matrix.

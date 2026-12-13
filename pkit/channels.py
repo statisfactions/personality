@@ -332,13 +332,20 @@ ENACT_WIDE = ("01-ai_Yi-1.5-34B-Chat", "allenai_OLMo-2-0325-32B-Instruct",
               "CohereLabs_aya-expanse-32b", "google_gemma-2-27b-it", "google_gemma-4-31B-it",
               "microsoft_phi-4", "mistralai_Mistral-Small-24B-Instruct-2501",
               "Qwen_Qwen2.5-14B-Instruct", "Qwen_Qwen3-14B", "Qwen_Qwen3.8-27B")
+# The 29-model expansion (2026-12-13): JUDGE + SELF + REPRESENT models with no
+# ENACT, run at 3 framings x 4 questions (pda_expand/, packaged to
+# enact_mid_expand/). Includes Phi-3-medium, the gate's known non-enactor;
+# inclusion waits on the gate (judge-centered room gain >= 1.0).
+ENACT_EXPAND = ("01-ai_Yi-1.5-6B-Chat", "01-ai_Yi-1.5-9B-Chat", "allenai_Llama-3.1-Tulu-3-8B", "allenai_OLMo-2-1124-13B-Instruct", "CohereLabs_c4ai-command-r7b-12-2024", "google_gemma-2-2b-it", "google_gemma-2-9b-it", "google_gemma-3-1b-it", "google_gemma-7b-it", "HuggingFaceH4_zephyr-7b-beta", "ibm-granite_granite-3.1-8b-instruct", "ibm-granite_granite-3.3-8b-instruct", "meta-llama_Meta-Llama-3-8B-Instruct", "microsoft_Phi-3-medium-4k-instruct", "microsoft_Phi-3.5-mini-instruct", "mistralai_Ministral-8B-Instruct-2410", "mistralai_Mistral-7B-Instruct-v0.1", "mistralai_Mistral-7B-Instruct-v0.3", "mistralai_Mistral-Nemo-Instruct-2407", "Qwen_Qwen1.5-7B-Chat", "Qwen_Qwen2-7B-Instruct", "Qwen_Qwen2.5-0.5B-Instruct", "Qwen_Qwen2.5-1.5B-Instruct", "Qwen_Qwen3-8B", "THUDM_glm-4-9b-chat-hf", "tiiuae_falcon-mamba-7b-instruct", "tiiuae_Falcon3-10B-Instruct", "tiiuae_Falcon3-3B-Instruct", "tiiuae_Falcon3-7B-Instruct")
 ENACT_ROSTER = ENACT_ROSTER_10
 
 
 def enact_path(stem):
     """A roster model's packaged mid-layer persona vectors."""
-    p = paths.ENACT_MID / f"{stem}.npz"
-    return p if p.exists() else paths.ENACT_MID.parent / "enact_mid_wide" / f"{stem}.npz"
+    for d in (paths.ENACT_MID, paths.ENACT_MID.parent / "enact_mid_wide", paths.ENACT_MID.parent / "enact_mid_expand"):
+        if (d / f"{stem}.npz").exists():
+            return d / f"{stem}.npz"
+    return paths.ENACT_MID / f"{stem}.npz"
 
 
 def enact_members(labels=None, roster=None):
