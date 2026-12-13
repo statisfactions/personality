@@ -6610,3 +6610,38 @@ OBSERVER EXTENSION (scripts/observer_ext_analysis.py, 53 targets x 3 raters):
   JUDGE) applied to text, not an independent measure of the target. Its
   value is the villain-virtue result (O3) and as an enactment gauge
   (diagonal gain), not the matrix.
+
+## Assistant-axis cosine grids, preliminary (2026-12-13)
+
+rgb: cos(default - mean, attribute - mean) grids; then "maybe default -
+cos(default, mean)*mean". scripts/default_axis_grids.py over all 49 ENACT
+models (packaged mid-layer npz; massive dims rescaled as pkit winsorize).
+g = mean of role means. Algebra: projecting g^ out of default and adj gives
+axis_perp and dir_perp (g's own projection cancels), so rgb's version = Lu's
+cosine after removing each vector's component along g^. Empirically a
+no-op: r(lu, perp) >= .99 in every model (|cos(dir, g^)| median .05-.28).
+NOT the same object as P23's c, which used dirs measured from the default
+(adj - default); that one built the displacement norm in and agreed
+across models at only .41 (n=10).
+ - Profile is ~80% desirability: per-model r with HUMAN PC1 .56-.86
+   (Phi-3-medium -.02, Qwen2.5-0.5B .12, Qwen2.5-1.5B .46, Falcon3-3B .55,
+   gemma-7b .57). Cross-model agreement (47, flagged two out): mean pairwise
+   r .84; odd/even model halves r 1.00.
+ - Beyond desirability (profiles residualized on HUMAN PC1): still shared,
+   pairwise r .67, halves .99. Toward the default: artificial, serious,
+   professional, businesslike, systematic, careful, cautious, rational,
+   knowledgeable, educated, ethical, unsure + a disability/status cluster
+   (disabled, blind, handicapped, left-handed, employed, alone, liberal).
+   Away: the humor/exuberance block (laughing, carefree, joyful, funny,
+   playful, witty, spontaneous, uninhibited, lively, charming) + proud,
+   aggressive, impulsive. The assistant is a sober professional, not merely
+   a good person; the disability words likely ride a "careful, respectful
+   register" the model adopts when enacting them (check rollouts).
+ - Partial r(profile, own SELF | desirability), n 45: median .35
+   (-.11..+.51). Same order as P23's D partial (-.32, sign flipped since
+   high cosine = near).
+Figure results/persona_vectors/figs/default_axis_grids.png (models x
+blocks44 cluster means; model x model agreement).
+Next: own-SELF vs cohort-SELF specificity (does a model's profile track its
+own SELF beyond the cohort-mean SELF?); the beyond-desirability residual as
+a grid; family structure in the residual agreement.
