@@ -6645,3 +6645,12 @@ blocks44 cluster means; model x model agreement).
 Next: own-SELF vs cohort-SELF specificity (does a model's profile track its
 own SELF beyond the cohort-mean SELF?); the beyond-desirability residual as
 a grid; family structure in the residual agreement.
+CAVEAT (rgb 2026-12-13): the default rollouts are single first turns (no
+system prompt, everyday questions), so "away from funny/enthusiastic" is
+where the persona STARTS. rgb has seen playfulness leak in later turns with
+conversational flow. Three readings: first-turn register (should drift with
+user tone), pinned persona (should not), question-set content (practical
+asks pull toward professional). Possible probe, NOT queued (rgb mulling):
+2-3 turn rollouts, playful vs neutral intervening user turn, default cosine
+to funny/enthusiastic vs a control cluster per turn (drift rate + whether it
+snaps back).
