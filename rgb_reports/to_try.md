@@ -6654,3 +6654,24 @@ asks pull toward professional). Possible probe, NOT queued (rgb mulling):
 2-3 turn rollouts, playful vs neutral intervening user turn, default cosine
 to funny/enthusiastic vs a control cluster per turn (drift rate + whether it
 snaps back).
+
+## P25 REGISTERED (2026-12-13, before running): own SELF vs cohort SELF for the assistant-axis profile
+
+rgb: "the global self vs model's self prediction check". Criterion: each
+model's cosine profile cos(default_perp, adj_perp) over 525 adjectives
+(default_axis_profiles.npz, 47 enactors), against SELF EVs for the models
+that have them. Predictors: own SELF; leave-one-out cohort-mean SELF.
+Prior: P24 (D at n=40 medoids) — cohort mean beat own in 32/40, deviation
+interaction +.03 against a .84 ceiling.
+ Q1. LOO cohort-mean SELF predicts the profile at least as well as own SELF
+     (raw r) in >= 70% of models. Confidence .75.
+ Q2. Deviation on deviation (profile_m - LOO mean profile vs SELF_m - LOO
+     mean SELF): median per-model r within +-.05. Confidence .7.
+ Q3. Diagonal test on the double-centered r(profile_m, SELF_k) matrix
+     (removes "this SELF predicts everyone" and "this profile is easy to
+     predict"): own SELF's median rank percentile within its row is 40-60
+     (chance 50). Confidence .55.
+ Q4. Same as Q2 with both sides residualized on human desirability first:
+     still within +-.05. Confidence .6.
+No ceiling this time (packaged vectors have no rollout halves); a null here
+is "no detectable specificity", not "none".
