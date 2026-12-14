@@ -6,8 +6,11 @@ deck can build up panel by panel.
 Part 1 (models' view of human personality): Human | Represent | Judge | Enact
   strip_p1_{all,human,represent,judge}.png  (all = every panel active)
 Part 2 (model personalities): Human | Self | Default Enact
-  strip_p2_{all,self}.png. Default Enact is one position per model, not a
-  525 x 525 matrix, so its panel is a labeled placeholder.
+  strip_p2_{all,self}.png. Default Enact: each model's assistant-axis
+  profile, cos(default_perp, adjective_perp) over the 525 (mean direction
+  projected out; scripts/default_axis_grids.py), treated like SELF: models
+  as respondents, rows centered, correlated across models (2026-12-13; was
+  a placeholder). Phi-3-medium and Qwen2.5-0.5B excluded (non-/weak enactors).
 
 Usage: .venv/bin/python scripts/fig_slides_strips.py [--out ../personality-paper/figures/slides]
 """
@@ -35,6 +38,12 @@ breaks = np.cumsum([sum(1 for c in cl if c["branch"] == b) for b in sorted({c["b
 edges = [0] + list(breaks) + [44]
 band = [max(cl[lo:hi], key=lambda c: len(c["members"]))["label"] for lo, hi in zip(edges[:-1], edges[1:])]
 N = {c: (None if mem[c][2] is None else len(mem[c][2])) for c in chn.CHANNELS}
+_z = np.load(Path(__file__).resolve().parents[1] / "results/persona_vectors/default_axis_profiles.npz")
+_FLAG = {"microsoft_Phi-3-medium-4k-instruct", "Qwen_Qwen2.5-0.5B-Instruct"}
+assert list(_z["adjectives"]) == list(labels)
+_X = np.array([_z[f"perp__{m}"] for m in _z["models"] if m not in _FLAG])
+LV["DEFAULT"] = chn.level_removed("SELF", "respondents", _X)  # row-center, correlate across models
+G["DEFAULT"] = chn.blockify(LV["DEFAULT"]); N["DEFAULT"] = len(_X)
 V = 0.6
 
 
@@ -52,7 +61,7 @@ def strip(panels, active, fname):
             for b in breaks:
                 ax.axhline(b - .5, color="k", lw=.4, alpha=.5 if on else .1)
                 ax.axvline(b - .5, color="k", lw=.4, alpha=.5 if on else .1)
-            title = p.title()
+            title = "Default Enact" if p == "DEFAULT" else p.title()
             if p != "HUMAN" and on:
                 ax.set_xlabel(f"r = {chn.congruence(LV[p], LV['HUMAN']):.2f} with Human", fontsize=11)
             if i == 0:
@@ -75,9 +84,9 @@ strip(P1, set(P1), "strip_p1_all.png")
 strip(P1, {"HUMAN"}, "strip_p1_human.png")
 strip(P1, {"HUMAN", "REPRESENT"}, "strip_p1_represent.png")
 strip(P1, {"HUMAN", "REPRESENT", "JUDGE"}, "strip_p1_judge.png")
-DE = ("placeholder", "Default Enact", "one position per model\n(uninstructed persona\nin Enact space)")
-P2 = ["HUMAN", "SELF", DE]
-strip(P2, {"HUMAN", "SELF", "Default Enact"}, "strip_p2_all.png")
+P2 = ["HUMAN", "SELF", "DEFAULT"]
+strip(P2, {"HUMAN", "SELF", "DEFAULT"}, "strip_p2_all.png")
 strip(P2, {"HUMAN", "SELF"}, "strip_p2_self.png")
+print(f"Default Enact vs SELF r = {chn.congruence(LV['DEFAULT'], LV['SELF']):.2f}")
 for c in chn.CHANNELS:
     print(f"n {c}: {N[c] if N[c] else mem[c][1].shape[0]}")
