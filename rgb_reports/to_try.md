@@ -6675,3 +6675,32 @@ interaction +.03 against a .84 ceiling.
      still within +-.05. Confidence .6.
 No ceiling this time (packaged vectors have no rollout halves); a null here
 is "no detectable specificity", not "none".
+
+## P25 GRADED (2026-12-13): 2 / 4 — a small, real own-SELF signal, about half of it family
+
+scripts/default_axis_self_specificity.py; n = 45 (47 enactors with SELF).
+                             raw            residualized on desirability
+  own r (median)             .74            .35
+  LOO cohort-mean r          .79            .41
+  cohort >= own              87%            80%
+  dev-on-dev median (mean)   +.042 (+.065)  +.052 (+.051)
+  diag pct (double-centered) 64, p .013     70, p < .001
+  own / same-fam / other     .006/.005/-.001  .023/.012/-.002
+  own minus siblings         +.001, t .30   +.011, t 1.56 (61% > 0)
+Q1 HIT (87%). Q2 HIT (+.042, edge). Q3 MISS: the diagonal is above chance
+(median own percentile 64 raw, 70 residualized; permutation p .013 / <.001).
+Q4 MISS by .002 (+.052). Same on the 44 medoids alone (diag p .011, dev
++.10), so the difference from P24's null is the criterion (cosine profile
+from full-ENACT pda rollouts vs displacement D from the medoid arm), not
+the word set.
+READING. The cohort-mean SELF still predicts every model's profile better
+than its own SELF; what a model shares with assistants dominates. But a
+detectable residue is model- or family-specific: once desirability is
+removed, a model's SELF deviations line up with its default's deviations
+(diag +.023 in double-centered r units, ~6% of the .35 own r). About half
+sits at the family level (siblings' SELF predict it +.012), and own beyond
+siblings is +.011, t 1.56: not established. Honest statement: SELF carries
+a small family-level individual difference into the default's position;
+a per-model one is suggested, not shown. P24's retraction of the
+individual-difference reading stands for D; for the cosine profile it is
+softened to "small, mostly family".
