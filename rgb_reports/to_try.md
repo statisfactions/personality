@@ -6716,3 +6716,29 @@ offsets frozen from the 20 (enact_gate_grade.json). scripts/enact_gate_apply.py.
      five of the passing 27. Confidence .5.
  E5. Gate score tracks ENACT-vs-core r across the 29: Spearman >= .5.
      Confidence .6.
+
+## E-gate GRADED (2026-12-14): 3.5 / 5 — three fail, all small Qwen2.5
+
+scripts/enact_gate_apply.py -> results/adjectives/enact_gate_apply.json.
+Judge-centered out-of-family room gain (offsets frozen from the 20; the
+20's scores reproduce the grade exactly):
+  FAIL  Phi-3-medium .05 (core r .00) | Qwen2.5-0.5B .31 (.26) | Qwen2.5-1.5B .68 (.73)
+  pass, lowest: command-r7b 1.31, Qwen2-7B 1.37, falcon-mamba 1.43,
+        Yi-1.5-6B 1.43 (all below the core-20 minimum, qwen2.5 1.48),
+        Falcon3-3B 1.85
+  pass, highest: Meta-Llama-3-8B 3.15 (core20 top: Qwen3.8-27B 3.34)
+E1 HIT. E2 HIT. E3 MISS (3 failures, not <= 2: Qwen2.5-1.5B .68).
+E4 half: Falcon3-3B is 5th from the bottom of the passing 26 (hit);
+Qwen2.5-1.5B failed rather than passed (miss). E5 HIT: Spearman(gate, ENACT
+r with core) .62 over 29 (.58 without Phi-3-medium).
+Notes: G1's "Qwen low" now holds at the small end — every failure is
+Qwen2.5 <= 1.5B; Qwen3-8B (2.94) is high. The gate and matrix agreement
+diverge at the margin: Qwen2.5-1.5B and Falcon3-3B both have core r .73 but
+gate .68 vs 1.85.
+Gated roster n = 46 (pkit.channels.ENACT_GATED; NOT the default). Channel
+numbers, level-removed / top-removed congruence:
+            HUMAN       JUDGE       REPRESENT   SELF        PC1 share
+  n20       .767/.539   .808/.665   .604/.441   .681/.280   .307
+  n46       .776/.550   .810/.672   .608/.450   .695/.294   .296
+  new 26    .779/.551   .806/.667   .606/.451   .703/.303   .288
+Every number moves by <= .014; the 26 new models alone reproduce the 20.
