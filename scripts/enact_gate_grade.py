@@ -40,6 +40,10 @@ def stats(sc, keep=None):
 def main():
     models = sorted({os.path.basename(p).split("__")[0] for p in glob.glob(f"{G}*__Qwen7.json")} - {CTRL})
     models = [m for m in models if not m.endswith("_medoids")]   # controls on the medoid path
+    # pinned to the 20 the threshold and judge offsets were set on (2026-12-14); the
+    # expansion is scored against these offsets by enact_gate_apply.py
+    from pkit.channels import ENACT_ROSTER_10, ENACT_WIDE
+    models = [m for m in models if m in set(ENACT_ROSTER_10) | set(ENACT_WIDE)]
     med = set(open("tmp/medoids44.txt").read().split())
     out = {"models": {}}
     for m in models:

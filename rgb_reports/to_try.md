@@ -6704,3 +6704,15 @@ a small family-level individual difference into the default's position;
 a per-model one is suggested, not shown. P24's retraction of the
 individual-difference reading stands for D; for the cosine profile it is
 softened to "small, mostly family".
+
+## E-gate REGISTERED (2026-12-14, gate outputs on the 29 landed, not yet scored)
+
+Rule (fixed 2026-12-06): judge-centered out-of-family room gain >= 1.0,
+offsets frozen from the 20 (enact_gate_grade.json). scripts/enact_gate_apply.py.
+ E1. Phi-3-medium fails. Confidence .95.
+ E2. Qwen2.5-0.5B fails (ENACT matrix r .26 with core). Confidence .75.
+ E3. No other model fails (<= 2 failures in 29). Confidence .6.
+ E4. Qwen2.5-1.5B and Falcon3-3B (core r .73) pass but sit in the bottom
+     five of the passing 27. Confidence .5.
+ E5. Gate score tracks ENACT-vs-core r across the 29: Spearman >= .5.
+     Confidence .6.
