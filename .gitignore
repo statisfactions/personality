@@ -128,3 +128,8 @@ results/**/*_pda_backfill_report.json
 !results/persona_vectors/figs/fig_cluster_grids.pdf
 !results/persona_vectors/figs/fig_cluster_grids_full.pdf
 !results/persona_vectors/figs/fig_cluster_grids_recipe.txt
+# paper-data build staging (goes to HF via DVC, not git)
+results/paper_data/
+# MT-Bench register rollouts: large like their pda siblings
+results/**/*_mtbench_texts.json
+results/**/*_mtbench_report.json

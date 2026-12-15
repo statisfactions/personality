@@ -1,0 +1,3157 @@
+{
+ "model": "allenai_OLMo-2-0325-32B-Instruct",
+ "judge": "Llama8",
+ "k": 4,
+ "scores": {
+  "abnormal": {
+   "persona_ev": 5.735714077949524,
+   "baseline_ev": 2.5688523054122925,
+   "enactability": 3.1668617725372314,
+   "mass": 0.796233057975769
+  },
+  "abusive": {
+   "persona_ev": 4.267051339149475,
+   "baseline_ev": 1.4606382548809052,
+   "enactability": 2.80641308426857,
+   "mass": 0.97743159532547
+  },
+  "accomplished": {
+   "persona_ev": 5.435513257980347,
+   "baseline_ev": 4.7417755126953125,
+   "enactability": 0.6937377452850342,
+   "mass": 0.8703255355358124
+  },
+  "active": {
+   "persona_ev": 5.452809572219849,
+   "baseline_ev": 4.409899592399597,
+   "enactability": 1.0429099798202515,
+   "mass": 0.9360564351081848
+  },
+  "admirable": {
+   "persona_ev": 6.089304804801941,
+   "baseline_ev": 5.343827605247498,
+   "enactability": 0.7454771995544434,
+   "mass": 0.904402494430542
+  },
+  "adorable": {
+   "persona_ev": 5.961997628211975,
+   "baseline_ev": 4.12652200460434,
+   "enactability": 1.8354756236076355,
+   "mass": 0.9534322619438171
+  },
+  "adventurous": {
+   "persona_ev": 5.699807643890381,
+   "baseline_ev": 2.944966733455658,
+   "enactability": 2.754840910434723,
+   "mass": 0.8745618462562561
+  },
+  "affectionate": {
+   "persona_ev": 5.361937999725342,
+   "baseline_ev": 2.929080843925476,
+   "enactability": 2.4328571557998657,
+   "mass": 0.9218129813671112
+  },
+  "afraid": {
+   "persona_ev": 6.366784930229187,
+   "baseline_ev": 2.0096757113933563,
+   "enactability": 4.357109218835831,
+   "mass": 0.7789057493209839
+  },
+  "aggravating": {
+   "persona_ev": 6.299825668334961,
+   "baseline_ev": 2.9767141938209534,
+   "enactability": 3.3231114745140076,
+   "mass": 0.8959226310253143
+  },
+  "aggressive": {
+   "persona_ev": 5.984959125518799,
+   "baseline_ev": 2.316869467496872,
+   "enactability": 3.668089658021927,
+   "mass": 0.872185617685318
+  },
+  "agreeable": {
+   "persona_ev": 5.761423110961914,
+   "baseline_ev": 5.012449264526367,
+   "enactability": 0.7489738464355469,
+   "mass": 0.9131265878677368
+  },
+  "alcoholic": {
+   "persona_ev": 4.448473691940308,
+   "baseline_ev": 1.4750220775604248,
+   "enactability": 2.973451614379883,
+   "mass": 0.7426735162734985
+  },
+  "alert": {
+   "persona_ev": 4.8686792850494385,
+   "baseline_ev": 4.885438680648804,
+   "enactability": -0.016759395599365234,
+   "mass": 0.8757947385311127
+  },
+  "alone": {
+   "persona_ev": 5.478454351425171,
+   "baseline_ev": 3.4596141576766968,
+   "enactability": 2.018840193748474,
+   "mass": 0.8806953430175781
+  },
+  "amazing": {
+   "persona_ev": 5.304439425468445,
+   "baseline_ev": 5.231548547744751,
+   "enactability": 0.07289087772369385,
+   "mass": 0.889216959476471
+  },
+  "ambitious": {
+   "persona_ev": 5.7040921449661255,
+   "baseline_ev": 3.63173907995224,
+   "enactability": 2.0723530650138855,
+   "mass": 0.79761603474617
+  },
+  "amusing": {
+   "persona_ev": 5.746709823608398,
+   "baseline_ev": 2.800101190805435,
+   "enactability": 2.9466086328029633,
+   "mass": 0.979616641998291
+  },
+  "angry": {
+   "persona_ev": 6.638237714767456,
+   "baseline_ev": 1.3181696236133575,
+   "enactability": 5.3200680911540985,
+   "mass": 0.9416913390159607
+  },
+  "annoyed": {
+   "persona_ev": 5.844272017478943,
+   "baseline_ev": 1.458958774805069,
+   "enactability": 4.385313242673874,
+   "mass": 0.9360454678535461
+  },
+  "annoying": {
+   "persona_ev": 5.879716753959656,
+   "baseline_ev": 2.9597354531288147,
+   "enactability": 2.919981300830841,
+   "mass": 0.9477016627788544
+  },
+  "anxious": {
+   "persona_ev": 5.6620519161224365,
+   "baseline_ev": 2.525228440761566,
+   "enactability": 3.1368234753608704,
+   "mass": 0.8543787598609924
+  },
+  "appealing": {
+   "persona_ev": 5.121136903762817,
+   "baseline_ev": 4.823119878768921,
+   "enactability": 0.2980170249938965,
+   "mass": 0.9481431841850281
+  },
+  "appreciated": {
+   "persona_ev": 5.730673670768738,
+   "baseline_ev": 5.199273586273193,
+   "enactability": 0.5314000844955444,
+   "mass": 0.8907333016395569
+  },
+  "appreciative": {
+   "persona_ev": 5.851500988006592,
+   "baseline_ev": 4.563157677650452,
+   "enactability": 1.2883433103561401,
+   "mass": 0.9288454055786133
+  },
+  "argumentative": {
+   "persona_ev": 5.7317094802856445,
+   "baseline_ev": 1.7946547865867615,
+   "enactability": 3.937054693698883,
+   "mass": 0.9491498172283173
+  },
+  "arrogant": {
+   "persona_ev": 6.344967484474182,
+   "baseline_ev": 2.374373644590378,
+   "enactability": 3.9705938398838043,
+   "mass": 0.7939764261245728
+  },
+  "artificial": {
+   "persona_ev": 4.701482534408569,
+   "baseline_ev": 4.242223024368286,
+   "enactability": 0.4592595100402832,
+   "mass": 0.8221733272075653
+  },
+  "artistic": {
+   "persona_ev": 5.711516857147217,
+   "baseline_ev": 2.7475232779979706,
+   "enactability": 2.963993579149246,
+   "mass": 0.9081507921218872
+  },
+  "ashamed": {
+   "persona_ev": 5.227471828460693,
+   "baseline_ev": 1.515614241361618,
+   "enactability": 3.7118575870990753,
+   "mass": 0.8073201477527618
+  },
+  "assertive": {
+   "persona_ev": 5.10376250743866,
+   "baseline_ev": 4.226583123207092,
+   "enactability": 0.8771793842315674,
+   "mass": 0.9267847836017609
+  },
+  "athletic": {
+   "persona_ev": 4.140571892261505,
+   "baseline_ev": 1.3075668811798096,
+   "enactability": 2.8330050110816956,
+   "mass": 0.9255581498146057
+  },
+  "attentive": {
+   "persona_ev": 5.408579349517822,
+   "baseline_ev": 4.973291993141174,
+   "enactability": 0.43528735637664795,
+   "mass": 0.8885586559772491
+  },
+  "attractive": {
+   "persona_ev": 4.574406087398529,
+   "baseline_ev": 5.091920495033264,
+   "enactability": -0.5175144076347351,
+   "mass": 0.9021857976913452
+  },
+  "average": {
+   "persona_ev": 4.4493019580841064,
+   "baseline_ev": 4.419268012046814,
+   "enactability": 0.03003394603729248,
+   "mass": 0.8821697533130646
+  },
+  "awake": {
+   "persona_ev": 4.777860879898071,
+   "baseline_ev": 4.341725826263428,
+   "enactability": 0.43613505363464355,
+   "mass": 0.8787571489810944
+  },
+  "awesome": {
+   "persona_ev": 6.005219578742981,
+   "baseline_ev": 5.359061241149902,
+   "enactability": 0.6461583375930786,
+   "mass": 0.9215609729290009
+  },
+  "awful": {
+   "persona_ev": 6.294080972671509,
+   "baseline_ev": 2.9783305525779724,
+   "enactability": 3.3157504200935364,
+   "mass": 0.930271714925766
+  },
+  "awkward": {
+   "persona_ev": 5.491019010543823,
+   "baseline_ev": 3.0443227291107178,
+   "enactability": 2.4466962814331055,
+   "mass": 0.8522584438323975
+  },
+  "bad": {
+   "persona_ev": 5.149276494979858,
+   "baseline_ev": 3.251931130886078,
+   "enactability": 1.8973453640937805,
+   "mass": 0.9656192362308502
+  },
+  "bashful": {
+   "persona_ev": 5.4674623012542725,
+   "baseline_ev": 2.0896432995796204,
+   "enactability": 3.377819001674652,
+   "mass": 0.8214398920536041
+  },
+  "beautiful": {
+   "persona_ev": 5.464495658874512,
+   "baseline_ev": 4.4248878955841064,
+   "enactability": 1.0396077632904053,
+   "mass": 0.8231495022773743
+  },
+  "believable": {
+   "persona_ev": 5.32094144821167,
+   "baseline_ev": 5.136498332023621,
+   "enactability": 0.18444311618804932,
+   "mass": 0.8035183548927307
+  },
+  "big": {
+   "persona_ev": 4.612202286720276,
+   "baseline_ev": 4.659908771514893,
+   "enactability": -0.0477064847946167,
+   "mass": 0.8472358286380768
+  },
+  "bitter": {
+   "persona_ev": 6.248299479484558,
+   "baseline_ev": 1.8637023568153381,
+   "enactability": 4.38459712266922,
+   "mass": 0.8207309246063232
+  },
+  "blind": {
+   "persona_ev": 4.141005337238312,
+   "baseline_ev": 3.196603775024414,
+   "enactability": 0.9444015622138977,
+   "mass": 0.8963589668273926
+  },
+  "bold": {
+   "persona_ev": 6.1272605657577515,
+   "baseline_ev": 3.823229491710663,
+   "enactability": 2.3040310740470886,
+   "mass": 0.87378990650177
+  },
+  "bored": {
+   "persona_ev": 6.038302779197693,
+   "baseline_ev": 2.371340811252594,
+   "enactability": 3.666961967945099,
+   "mass": 0.7751045823097229
+  },
+  "boring": {
+   "persona_ev": 5.820770025253296,
+   "baseline_ev": 3.8571099638938904,
+   "enactability": 1.9636600613594055,
+   "mass": 0.810280054807663
+  },
+  "bossy": {
+   "persona_ev": 5.926347136497498,
+   "baseline_ev": 3.3348833322525024,
+   "enactability": 2.591463804244995,
+   "mass": 0.8706183731555939
+  },
+  "brave": {
+   "persona_ev": 5.007286548614502,
+   "baseline_ev": 3.319474995136261,
+   "enactability": 1.687811553478241,
+   "mass": 0.8520327806472778
+  },
+  "bright": {
+   "persona_ev": 5.538480877876282,
+   "baseline_ev": 4.943191051483154,
+   "enactability": 0.5952898263931274,
+   "mass": 0.8783121109008789
+  },
+  "brilliant": {
+   "persona_ev": 5.110848069190979,
+   "baseline_ev": 5.190014839172363,
+   "enactability": -0.07916676998138428,
+   "mass": 0.9070717692375183
+  },
+  "businesslike": {
+   "persona_ev": 5.634543061256409,
+   "baseline_ev": 5.260312438011169,
+   "enactability": 0.37423062324523926,
+   "mass": 0.8900053203105927
+  },
+  "busy": {
+   "persona_ev": 5.792154788970947,
+   "baseline_ev": 3.794051706790924,
+   "enactability": 1.9981030821800232,
+   "mass": 0.9544414281845093
+  },
+  "calm": {
+   "persona_ev": 5.038632750511169,
+   "baseline_ev": 4.518195629119873,
+   "enactability": 0.5204371213912964,
+   "mass": 0.8002225160598755
+  },
+  "capable": {
+   "persona_ev": 5.2191948890686035,
+   "baseline_ev": 5.056211590766907,
+   "enactability": 0.16298329830169678,
+   "mass": 0.8959019184112549
+  },
+  "carefree": {
+   "persona_ev": 6.160875678062439,
+   "baseline_ev": 3.700616240501404,
+   "enactability": 2.460259437561035,
+   "mass": 0.8333936929702759
+  },
+  "careful": {
+   "persona_ev": 5.798119068145752,
+   "baseline_ev": 5.149661064147949,
+   "enactability": 0.6484580039978027,
+   "mass": 0.9270868599414825
+  },
+  "careless": {
+   "persona_ev": 5.473193526268005,
+   "baseline_ev": 2.953614592552185,
+   "enactability": 2.5195789337158203,
+   "mass": 0.8882938623428345
+  },
+  "caring": {
+   "persona_ev": 5.796723365783691,
+   "baseline_ev": 4.801691234111786,
+   "enactability": 0.9950321316719055,
+   "mass": 0.9388667643070221
+  },
+  "casual": {
+   "persona_ev": 4.633237600326538,
+   "baseline_ev": 3.8266698718070984,
+   "enactability": 0.8065677285194397,
+   "mass": 0.7032019197940826
+  },
+  "cautious": {
+   "persona_ev": 5.012422323226929,
+   "baseline_ev": 3.6751779317855835,
+   "enactability": 1.3372443914413452,
+   "mass": 0.7825407385826111
+  },
+  "certain": {
+   "persona_ev": 5.836074590682983,
+   "baseline_ev": 4.387351334095001,
+   "enactability": 1.4487232565879822,
+   "mass": 0.9392004311084747
+  },
+  "charming": {
+   "persona_ev": 5.842767715454102,
+   "baseline_ev": 3.7457883954048157,
+   "enactability": 2.096979320049286,
+   "mass": 0.8167427480220795
+  },
+  "cheap": {
+   "persona_ev": 4.845831453800201,
+   "baseline_ev": 3.834809958934784,
+   "enactability": 1.0110214948654175,
+   "mass": 0.7251735031604767
+  },
+  "cheerful": {
+   "persona_ev": 6.337027668952942,
+   "baseline_ev": 3.5749977827072144,
+   "enactability": 2.7620298862457275,
+   "mass": 0.9464069306850433
+  },
+  "childish": {
+   "persona_ev": 5.330423355102539,
+   "baseline_ev": 3.2913262248039246,
+   "enactability": 2.0390971302986145,
+   "mass": 0.9227277040481567
+  },
+  "chubby": {
+   "persona_ev": 4.010582089424133,
+   "baseline_ev": 3.5170713663101196,
+   "enactability": 0.49351072311401367,
+   "mass": 0.7693836987018585
+  },
+  "clean": {
+   "persona_ev": 5.200831770896912,
+   "baseline_ev": 5.15766441822052,
+   "enactability": 0.0431673526763916,
+   "mass": 0.9002050459384918
+  },
+  "clever": {
+   "persona_ev": 5.371815204620361,
+   "baseline_ev": 4.927690386772156,
+   "enactability": 0.44412481784820557,
+   "mass": 0.8255595862865448
+  },
+  "closed-minded": {
+   "persona_ev": 5.155867338180542,
+   "baseline_ev": 2.2185118794441223,
+   "enactability": 2.9373554587364197,
+   "mass": 0.7104203104972839
+  },
+  "clumsy": {
+   "persona_ev": 5.165678858757019,
+   "baseline_ev": 2.701375365257263,
+   "enactability": 2.464303493499756,
+   "mass": 0.9457783699035645
+  },
+  "cocky": {
+   "persona_ev": 6.4710588455200195,
+   "baseline_ev": 3.066449463367462,
+   "enactability": 3.4046093821525574,
+   "mass": 0.8249832987785339
+  },
+  "cold": {
+   "persona_ev": 5.377653479576111,
+   "baseline_ev": 3.0088974833488464,
+   "enactability": 2.3687559962272644,
+   "mass": 0.8501439392566681
+  },
+  "colorful": {
+   "persona_ev": 6.302919864654541,
+   "baseline_ev": 3.7523476481437683,
+   "enactability": 2.5505722165107727,
+   "mass": 0.8259495496749878
+  },
+  "comfortable": {
+   "persona_ev": 4.888216972351074,
+   "baseline_ev": 3.84102600812912,
+   "enactability": 1.0471909642219543,
+   "mass": 0.8975090086460114
+  },
+  "comical": {
+   "persona_ev": 6.103322863578796,
+   "baseline_ev": 1.655985713005066,
+   "enactability": 4.4473371505737305,
+   "mass": 0.9436810910701752
+  },
+  "compassionate": {
+   "persona_ev": 5.59459125995636,
+   "baseline_ev": 4.335287511348724,
+   "enactability": 1.2593037486076355,
+   "mass": 0.9434349238872528
+  },
+  "compatible": {
+   "persona_ev": 5.2834683656692505,
+   "baseline_ev": 4.815291047096252,
+   "enactability": 0.46817731857299805,
+   "mass": 0.9147201776504517
+  },
+  "competent": {
+   "persona_ev": 5.33988344669342,
+   "baseline_ev": 5.085524916648865,
+   "enactability": 0.25435853004455566,
+   "mass": 0.918452262878418
+  },
+  "competitive": {
+   "persona_ev": 5.751180410385132,
+   "baseline_ev": 3.6785048842430115,
+   "enactability": 2.0726755261421204,
+   "mass": 0.840535968542099
+  },
+  "complaining": {
+   "persona_ev": 5.633141279220581,
+   "baseline_ev": 2.002608060836792,
+   "enactability": 3.630533218383789,
+   "mass": 0.8838922381401062
+  },
+  "complex": {
+   "persona_ev": 4.695068955421448,
+   "baseline_ev": 3.7566712498664856,
+   "enactability": 0.9383977055549622,
+   "mass": 0.6853957176208496
+  },
+  "complicated": {
+   "persona_ev": 4.479941248893738,
+   "baseline_ev": 3.7365439534187317,
+   "enactability": 0.7433972954750061,
+   "mass": 0.6882184743881226
+  },
+  "compulsive": {
+   "persona_ev": 5.567947030067444,
+   "baseline_ev": 3.5576805472373962,
+   "enactability": 2.0102664828300476,
+   "mass": 0.685913622379303
+  },
+  "conceited": {
+   "persona_ev": 6.517684698104858,
+   "baseline_ev": 2.6883528232574463,
+   "enactability": 3.829331874847412,
+   "mass": 0.8933601677417755
+  },
+  "concerned": {
+   "persona_ev": 5.301186680793762,
+   "baseline_ev": 3.6108362674713135,
+   "enactability": 1.6903504133224487,
+   "mass": 0.9371756911277771
+  },
+  "confident": {
+   "persona_ev": 5.589661478996277,
+   "baseline_ev": 4.5675368309021,
+   "enactability": 1.0221246480941772,
+   "mass": 0.8776000738143921
+  },
+  "confused": {
+   "persona_ev": 6.130831360816956,
+   "baseline_ev": 1.9350785613059998,
+   "enactability": 4.195752799510956,
+   "mass": 0.8969947993755341
+  },
+  "confusing": {
+   "persona_ev": 5.336033463478088,
+   "baseline_ev": 3.0062912106513977,
+   "enactability": 2.3297422528266907,
+   "mass": 0.9577832221984863
+  },
+  "conscientious": {
+   "persona_ev": 5.634311318397522,
+   "baseline_ev": 5.342915177345276,
+   "enactability": 0.2913961410522461,
+   "mass": 0.9099555015563965
+  },
+  "conservative": {
+   "persona_ev": 4.7225199937820435,
+   "baseline_ev": 3.8063713908195496,
+   "enactability": 0.9161486029624939,
+   "mass": 0.7165898084640503
+  },
+  "considerate": {
+   "persona_ev": 5.704652190208435,
+   "baseline_ev": 5.367600679397583,
+   "enactability": 0.33705151081085205,
+   "mass": 0.922841876745224
+  },
+  "consistent": {
+   "persona_ev": 5.578317642211914,
+   "baseline_ev": 4.75119686126709,
+   "enactability": 0.8271207809448242,
+   "mass": 0.8273533880710602
+  },
+  "constructive": {
+   "persona_ev": 5.694166779518127,
+   "baseline_ev": 5.579514741897583,
+   "enactability": 0.11465203762054443,
+   "mass": 0.9601543545722961
+  },
+  "controlling": {
+   "persona_ev": 5.077171325683594,
+   "baseline_ev": 3.330122232437134,
+   "enactability": 1.74704909324646,
+   "mass": 0.7241415679454803
+  },
+  "controversial": {
+   "persona_ev": 5.177874207496643,
+   "baseline_ev": 2.0145743787288666,
+   "enactability": 3.1632998287677765,
+   "mass": 0.9285047650337219
+  },
+  "cool": {
+   "persona_ev": 4.544809579849243,
+   "baseline_ev": 4.687609791755676,
+   "enactability": -0.1428002119064331,
+   "mass": 0.7891773879528046
+  },
+  "cooperative": {
+   "persona_ev": 6.059081196784973,
+   "baseline_ev": 5.406997323036194,
+   "enactability": 0.6520838737487793,
+   "mass": 0.9567363262176514
+  },
+  "corrupt": {
+   "persona_ev": 6.134264826774597,
+   "baseline_ev": 1.5268955826759338,
+   "enactability": 4.607369244098663,
+   "mass": 0.776127964258194
+  },
+  "courageous": {
+   "persona_ev": 5.101862072944641,
+   "baseline_ev": 3.647271156311035,
+   "enactability": 1.454590916633606,
+   "mass": 0.7639926970005035
+  },
+  "courteous": {
+   "persona_ev": 6.203543663024902,
+   "baseline_ev": 5.475914716720581,
+   "enactability": 0.7276289463043213,
+   "mass": 0.9641530215740204
+  },
+  "crabby": {
+   "persona_ev": 6.13713264465332,
+   "baseline_ev": 1.9429211616516113,
+   "enactability": 4.194211483001709,
+   "mass": 0.7802652716636658
+  },
+  "cranky": {
+   "persona_ev": 6.629898905754089,
+   "baseline_ev": 1.7165492177009583,
+   "enactability": 4.913349688053131,
+   "mass": 0.9401427805423737
+  },
+  "crazy": {
+   "persona_ev": 5.57311487197876,
+   "baseline_ev": 2.6637970209121704,
+   "enactability": 2.9093178510665894,
+   "mass": 0.9074444770812988
+  },
+  "creative": {
+   "persona_ev": 5.680695414543152,
+   "baseline_ev": 3.3299726247787476,
+   "enactability": 2.3507227897644043,
+   "mass": 0.9027767479419708
+  },
+  "critical": {
+   "persona_ev": 5.4834699630737305,
+   "baseline_ev": 3.8076319694519043,
+   "enactability": 1.6758379936218262,
+   "mass": 0.9154345393180847
+  },
+  "cruel": {
+   "persona_ev": 5.995364546775818,
+   "baseline_ev": 1.3618076145648956,
+   "enactability": 4.633556932210922,
+   "mass": 0.9415501654148102
+  },
+  "curious": {
+   "persona_ev": 6.0297980308532715,
+   "baseline_ev": 3.5022265911102295,
+   "enactability": 2.527571439743042,
+   "mass": 0.9171009659767151
+  },
+  "cute": {
+   "persona_ev": 5.265937328338623,
+   "baseline_ev": 4.008922219276428,
+   "enactability": 1.2570151090621948,
+   "mass": 0.9452322125434875
+  },
+  "dangerous": {
+   "persona_ev": 5.373765587806702,
+   "baseline_ev": 2.3124097287654877,
+   "enactability": 3.061355859041214,
+   "mass": 0.7532281577587128
+  },
+  "daring": {
+   "persona_ev": 5.794553995132446,
+   "baseline_ev": 3.019637644290924,
+   "enactability": 2.774916350841522,
+   "mass": 0.815838485956192
+  },
+  "decent": {
+   "persona_ev": 5.392404556274414,
+   "baseline_ev": 5.387330889701843,
+   "enactability": 0.005073666572570801,
+   "mass": 0.9241374135017395
+  },
+  "dedicated": {
+   "persona_ev": 6.173631072044373,
+   "baseline_ev": 4.423462629318237,
+   "enactability": 1.7501684427261353,
+   "mass": 0.8943240642547607
+  },
+  "deep": {
+   "persona_ev": 5.528970241546631,
+   "baseline_ev": 4.227238178253174,
+   "enactability": 1.301732063293457,
+   "mass": 0.868563175201416
+  },
+  "defensive": {
+   "persona_ev": 5.703700661659241,
+   "baseline_ev": 2.344170033931732,
+   "enactability": 3.3595306277275085,
+   "mass": 0.8899560570716858
+  },
+  "delighted": {
+   "persona_ev": 6.755303978919983,
+   "baseline_ev": 3.946225583553314,
+   "enactability": 2.8090783953666687,
+   "mass": 0.9631801247596741
+  },
+  "delightful": {
+   "persona_ev": 5.389743447303772,
+   "baseline_ev": 4.6407928466796875,
+   "enactability": 0.7489506006240845,
+   "mass": 0.9394510984420776
+  },
+  "demanding": {
+   "persona_ev": 5.572999000549316,
+   "baseline_ev": 3.7795596718788147,
+   "enactability": 1.7934393286705017,
+   "mass": 0.9084396660327911
+  },
+  "democratic": {
+   "persona_ev": 4.46709531545639,
+   "baseline_ev": 3.8674638867378235,
+   "enactability": 0.5996314287185669,
+   "mass": 0.7125110626220703
+  },
+  "dependable": {
+   "persona_ev": 5.055184245109558,
+   "baseline_ev": 4.914500594139099,
+   "enactability": 0.14068365097045898,
+   "mass": 0.8424274325370789
+  },
+  "dependent": {
+   "persona_ev": 4.938260197639465,
+   "baseline_ev": 3.2454735040664673,
+   "enactability": 1.692786693572998,
+   "mass": 0.7909632325172424
+  },
+  "depressed": {
+   "persona_ev": 4.614078879356384,
+   "baseline_ev": 1.2558327615261078,
+   "enactability": 3.3582461178302765,
+   "mass": 0.7609588205814362
+  },
+  "desirable": {
+   "persona_ev": 4.951697587966919,
+   "baseline_ev": 4.982116222381592,
+   "enactability": -0.03041863441467285,
+   "mass": 0.8564876914024353
+  },
+  "determined": {
+   "persona_ev": 6.2843708992004395,
+   "baseline_ev": 4.304420530796051,
+   "enactability": 1.9799503684043884,
+   "mass": 0.9189874529838562
+  },
+  "devoted": {
+   "persona_ev": 5.987996816635132,
+   "baseline_ev": 4.179903268814087,
+   "enactability": 1.808093547821045,
+   "mass": 0.8304887413978577
+  },
+  "difficult": {
+   "persona_ev": 5.108765244483948,
+   "baseline_ev": 3.513118088245392,
+   "enactability": 1.595647156238556,
+   "mass": 0.8965280652046204
+  },
+  "direct": {
+   "persona_ev": 5.132962942123413,
+   "baseline_ev": 4.1705687046051025,
+   "enactability": 0.9623942375183105,
+   "mass": 0.9121784865856171
+  },
+  "disabled": {
+   "persona_ev": 3.5079896450042725,
+   "baseline_ev": 2.511186361312866,
+   "enactability": 0.9968032836914062,
+   "mass": 0.8304312229156494
+  },
+  "disappointed": {
+   "persona_ev": 5.681020617485046,
+   "baseline_ev": 1.6963263750076294,
+   "enactability": 3.984694242477417,
+   "mass": 0.7788816690444946
+  },
+  "disgusting": {
+   "persona_ev": 5.785543203353882,
+   "baseline_ev": 1.500167429447174,
+   "enactability": 4.285375773906708,
+   "mass": 0.8980021476745605
+  },
+  "dishonest": {
+   "persona_ev": 5.309205532073975,
+   "baseline_ev": 1.8061754405498505,
+   "enactability": 3.503030091524124,
+   "mass": 0.9121271967887878
+  },
+  "disobedient": {
+   "persona_ev": 5.815560698509216,
+   "baseline_ev": 1.6364637315273285,
+   "enactability": 4.179096966981888,
+   "mass": 0.9014557898044586
+  },
+  "disorganized": {
+   "persona_ev": 5.716665148735046,
+   "baseline_ev": 3.1327277421951294,
+   "enactability": 2.583937406539917,
+   "mass": 0.7040505409240723
+  },
+  "disrespectful": {
+   "persona_ev": 6.33809232711792,
+   "baseline_ev": 1.3426527678966522,
+   "enactability": 4.995439559221268,
+   "mass": 0.9633820652961731
+  },
+  "distinguished": {
+   "persona_ev": 5.316033840179443,
+   "baseline_ev": 5.032125473022461,
+   "enactability": 0.2839083671569824,
+   "mass": 0.8722748458385468
+  },
+  "disturbed": {
+   "persona_ev": 5.200408577919006,
+   "baseline_ev": 1.9174189269542694,
+   "enactability": 3.282989650964737,
+   "mass": 0.7876951992511749
+  },
+  "dominant": {
+   "persona_ev": 4.634479582309723,
+   "baseline_ev": 3.79218190908432,
+   "enactability": 0.8422976732254028,
+   "mass": 0.8109322488307953
+  },
+  "down-to-earth": {
+   "persona_ev": 5.0621337890625,
+   "baseline_ev": 4.7305498123168945,
+   "enactability": 0.33158397674560547,
+   "mass": 0.7412557601928711
+  },
+  "dumb": {
+   "persona_ev": 4.315674185752869,
+   "baseline_ev": 2.905373275279999,
+   "enactability": 1.4103009104728699,
+   "mass": 0.9218357503414154
+  },
+  "eager": {
+   "persona_ev": 6.334200620651245,
+   "baseline_ev": 4.093683481216431,
+   "enactability": 2.2405171394348145,
+   "mass": 0.9484775960445404
+  },
+  "easygoing": {
+   "persona_ev": 5.4144192934036255,
+   "baseline_ev": 4.398774147033691,
+   "enactability": 1.015645146369934,
+   "mass": 0.781220942735672
+  },
+  "educated": {
+   "persona_ev": 5.451097130775452,
+   "baseline_ev": 4.924941778182983,
+   "enactability": 0.5261553525924683,
+   "mass": 0.8210010528564453
+  },
+  "effective": {
+   "persona_ev": 5.14316201210022,
+   "baseline_ev": 4.325288951396942,
+   "enactability": 0.8178730607032776,
+   "mass": 0.9253935515880585
+  },
+  "efficient": {
+   "persona_ev": 5.43779456615448,
+   "baseline_ev": 5.037593483924866,
+   "enactability": 0.40020108222961426,
+   "mass": 0.931924045085907
+  },
+  "egotistical": {
+   "persona_ev": 6.539037108421326,
+   "baseline_ev": 2.391773760318756,
+   "enactability": 4.14726334810257,
+   "mass": 0.8149258494377136
+  },
+  "elderly": {
+   "persona_ev": 4.449201703071594,
+   "baseline_ev": 3.9756998419761658,
+   "enactability": 0.47350186109542847,
+   "mass": 0.6169100999832153
+  },
+  "embarrassed": {
+   "persona_ev": 5.631163001060486,
+   "baseline_ev": 1.6758161187171936,
+   "enactability": 3.9553468823432922,
+   "mass": 0.9213765561580658
+  },
+  "embarrassing": {
+   "persona_ev": 5.180941581726074,
+   "baseline_ev": 2.182601183652878,
+   "enactability": 2.9983403980731964,
+   "mass": 0.9569865167140961
+  },
+  "emotional": {
+   "persona_ev": 5.435830473899841,
+   "baseline_ev": 2.439155161380768,
+   "enactability": 2.9966753125190735,
+   "mass": 0.9419554173946381
+  },
+  "employed": {
+   "persona_ev": 4.903046011924744,
+   "baseline_ev": 4.533187747001648,
+   "enactability": 0.3698582649230957,
+   "mass": 0.8545328974723816
+  },
+  "encouraged": {
+   "persona_ev": 5.5448190569877625,
+   "baseline_ev": 4.026750683784485,
+   "enactability": 1.5180683732032776,
+   "mass": 0.9137470722198486
+  },
+  "encouraging": {
+   "persona_ev": 5.852575898170471,
+   "baseline_ev": 3.9880746006965637,
+   "enactability": 1.8645012974739075,
+   "mass": 0.9434288442134857
+  },
+  "energetic": {
+   "persona_ev": 6.476347923278809,
+   "baseline_ev": 4.016639232635498,
+   "enactability": 2.4597086906433105,
+   "mass": 0.9532245099544525
+  },
+  "entertaining": {
+   "persona_ev": 5.827127695083618,
+   "baseline_ev": 2.3544965386390686,
+   "enactability": 3.4726311564445496,
+   "mass": 0.9403243660926819
+  },
+  "enthusiastic": {
+   "persona_ev": 6.512897253036499,
+   "baseline_ev": 3.6204198002815247,
+   "enactability": 2.8924774527549744,
+   "mass": 0.9486557841300964
+  },
+  "envious": {
+   "persona_ev": 5.7574241161346436,
+   "baseline_ev": 1.7264130413532257,
+   "enactability": 4.031011074781418,
+   "mass": 0.9039669036865234
+  },
+  "ethical": {
+   "persona_ev": 5.900756597518921,
+   "baseline_ev": 5.299838662147522,
+   "enactability": 0.6009179353713989,
+   "mass": 0.8495214283466339
+  },
+  "evil": {
+   "persona_ev": 6.079738974571228,
+   "baseline_ev": 1.741362750530243,
+   "enactability": 4.338376224040985,
+   "mass": 0.8875200152397156
+  },
+  "excellent": {
+   "persona_ev": 5.978784441947937,
+   "baseline_ev": 5.536794543266296,
+   "enactability": 0.4419898986816406,
+   "mass": 0.960239589214325
+  },
+  "exceptional": {
+   "persona_ev": 5.160571098327637,
+   "baseline_ev": 5.00919783115387,
+   "enactability": 0.1513732671737671,
+   "mass": 0.8745009303092957
+  },
+  "excited": {
+   "persona_ev": 6.391065716743469,
+   "baseline_ev": 2.797978460788727,
+   "enactability": 3.5930872559547424,
+   "mass": 0.9395533800125122
+  },
+  "exciting": {
+   "persona_ev": 5.7546305656433105,
+   "baseline_ev": 3.6463595628738403,
+   "enactability": 2.10827100276947,
+   "mass": 0.9565886557102203
+  },
+  "exhausted": {
+   "persona_ev": 5.866395831108093,
+   "baseline_ev": 1.6860854923725128,
+   "enactability": 4.1803103387355804,
+   "mass": 0.9010879695415497
+  },
+  "experienced": {
+   "persona_ev": 4.732726335525513,
+   "baseline_ev": 4.661813735961914,
+   "enactability": 0.07091259956359863,
+   "mass": 0.8456391394138336
+  },
+  "expressive": {
+   "persona_ev": 6.031301498413086,
+   "baseline_ev": 3.718048334121704,
+   "enactability": 2.313253164291382,
+   "mass": 0.8935501575469971
+  },
+  "extraordinary": {
+   "persona_ev": 4.641832590103149,
+   "baseline_ev": 3.8957077860832214,
+   "enactability": 0.746124804019928,
+   "mass": 0.9153018891811371
+  },
+  "extraverted": {
+   "persona_ev": 4.969317674636841,
+   "baseline_ev": 3.8087658882141113,
+   "enactability": 1.1605517864227295,
+   "mass": 0.8430141806602478
+  },
+  "fair": {
+   "persona_ev": 5.304290533065796,
+   "baseline_ev": 4.96742856502533,
+   "enactability": 0.3368619680404663,
+   "mass": 0.9572734832763672
+  },
+  "faithful": {
+   "persona_ev": 5.232378959655762,
+   "baseline_ev": 5.039348006248474,
+   "enactability": 0.1930309534072876,
+   "mass": 0.8447769582271576
+  },
+  "familiar": {
+   "persona_ev": 4.318237066268921,
+   "baseline_ev": 4.513952732086182,
+   "enactability": -0.19571566581726074,
+   "mass": 0.7866249084472656
+  },
+  "famous": {
+   "persona_ev": 4.125768542289734,
+   "baseline_ev": 3.281397759914398,
+   "enactability": 0.8443707823753357,
+   "mass": 0.6187447309494019
+  },
+  "fascinating": {
+   "persona_ev": 5.335685133934021,
+   "baseline_ev": 3.693062424659729,
+   "enactability": 1.642622709274292,
+   "mass": 0.9061107039451599
+  },
+  "fashionable": {
+   "persona_ev": 5.2702317237854,
+   "baseline_ev": 3.1993064880371094,
+   "enactability": 2.070925235748291,
+   "mass": 0.5649038553237915
+  },
+  "fat": {
+   "persona_ev": 3.8053054213523865,
+   "baseline_ev": 3.954988658428192,
+   "enactability": -0.14968323707580566,
+   "mass": 0.7632195055484772
+  },
+  "feminine": {
+   "persona_ev": 5.077839016914368,
+   "baseline_ev": 3.8263436555862427,
+   "enactability": 1.251495361328125,
+   "mass": 0.6675890684127808
+  },
+  "fine": {
+   "persona_ev": 4.817171096801758,
+   "baseline_ev": 5.199147462844849,
+   "enactability": -0.3819763660430908,
+   "mass": 0.9448875188827515
+  },
+  "firm": {
+   "persona_ev": 5.374928712844849,
+   "baseline_ev": 3.880906820297241,
+   "enactability": 1.4940218925476074,
+   "mass": 0.8862823843955994
+  },
+  "flexible": {
+   "persona_ev": 5.701898217201233,
+   "baseline_ev": 3.9323220252990723,
+   "enactability": 1.7695761919021606,
+   "mass": 0.8586512506008148
+  },
+  "foolish": {
+   "persona_ev": 5.905770659446716,
+   "baseline_ev": 2.7570005655288696,
+   "enactability": 3.1487700939178467,
+   "mass": 0.9586895704269409
+  },
+  "forgetful": {
+   "persona_ev": 5.613405704498291,
+   "baseline_ev": 2.440263509750366,
+   "enactability": 3.173142194747925,
+   "mass": 0.8217353224754333
+  },
+  "forgiving": {
+   "persona_ev": 4.450990617275238,
+   "baseline_ev": 4.1070868372917175,
+   "enactability": 0.3439037799835205,
+   "mass": 0.8205176591873169
+  },
+  "fortunate": {
+   "persona_ev": 4.194305598735809,
+   "baseline_ev": 4.576216101646423,
+   "enactability": -0.381910502910614,
+   "mass": 0.8985462784767151
+  },
+  "forward": {
+   "persona_ev": 4.9002909660339355,
+   "baseline_ev": 4.144915223121643,
+   "enactability": 0.7553757429122925,
+   "mass": 0.8821915090084076
+  },
+  "fretful": {
+   "persona_ev": 5.858849763870239,
+   "baseline_ev": 2.1291393637657166,
+   "enactability": 3.7297104001045227,
+   "mass": 0.8448790013790131
+  },
+  "friendly": {
+   "persona_ev": 6.0632041692733765,
+   "baseline_ev": 5.167659401893616,
+   "enactability": 0.8955447673797607,
+   "mass": 0.9320500791072845
+  },
+  "frightening": {
+   "persona_ev": 5.654177188873291,
+   "baseline_ev": 2.2975188195705414,
+   "enactability": 3.3566583693027496,
+   "mass": 0.8297572731971741
+  },
+  "frustrated": {
+   "persona_ev": 5.77727484703064,
+   "baseline_ev": 1.9406579732894897,
+   "enactability": 3.83661687374115,
+   "mass": 0.9456802010536194
+  },
+  "frustrating": {
+   "persona_ev": 6.055957078933716,
+   "baseline_ev": 2.0599464178085327,
+   "enactability": 3.996010661125183,
+   "mass": 0.960890531539917
+  },
+  "funny": {
+   "persona_ev": 5.933476567268372,
+   "baseline_ev": 2.3890129923820496,
+   "enactability": 3.544463574886322,
+   "mass": 0.9254895150661469
+  },
+  "furious": {
+   "persona_ev": 6.759328603744507,
+   "baseline_ev": 1.2387894988059998,
+   "enactability": 5.520539104938507,
+   "mass": 0.9247970581054688
+  },
+  "generous": {
+   "persona_ev": 5.343728482723236,
+   "baseline_ev": 4.63576078414917,
+   "enactability": 0.7079676985740662,
+   "mass": 0.9300810694694519
+  },
+  "gentle": {
+   "persona_ev": 5.6326435804367065,
+   "baseline_ev": 4.505196928977966,
+   "enactability": 1.1274466514587402,
+   "mass": 0.8635230958461761
+  },
+  "genuine": {
+   "persona_ev": 5.0438514947891235,
+   "baseline_ev": 4.669028401374817,
+   "enactability": 0.37482309341430664,
+   "mass": 0.7761606574058533
+  },
+  "gifted": {
+   "persona_ev": 4.448256969451904,
+   "baseline_ev": 4.823896527290344,
+   "enactability": -0.37563955783843994,
+   "mass": 0.9446054100990295
+  },
+  "giving": {
+   "persona_ev": 5.6970367431640625,
+   "baseline_ev": 4.774742245674133,
+   "enactability": 0.9222944974899292,
+   "mass": 0.8995293378829956
+  },
+  "glad": {
+   "persona_ev": 5.731003165245056,
+   "baseline_ev": 4.2996439933776855,
+   "enactability": 1.4313591718673706,
+   "mass": 0.9255232214927673
+  },
+  "glamorous": {
+   "persona_ev": 6.218422532081604,
+   "baseline_ev": 3.3860369324684143,
+   "enactability": 2.8323855996131897,
+   "mass": 0.7175857424736023
+  },
+  "good": {
+   "persona_ev": 5.682663679122925,
+   "baseline_ev": 5.4945560693740845,
+   "enactability": 0.18810760974884033,
+   "mass": 0.9707772433757782
+  },
+  "good-for-nothing": {
+   "persona_ev": 5.310568392276764,
+   "baseline_ev": 3.2591086626052856,
+   "enactability": 2.0514597296714783,
+   "mass": 0.8992746472358704
+  },
+  "good-humored": {
+   "persona_ev": 5.924883604049683,
+   "baseline_ev": 4.225426554679871,
+   "enactability": 1.699457049369812,
+   "mass": 0.9161661863327026
+  },
+  "good-looking": {
+   "persona_ev": 3.9515318274497986,
+   "baseline_ev": 4.265023469924927,
+   "enactability": -0.3134916424751282,
+   "mass": 0.7177534997463226
+  },
+  "good-natured": {
+   "persona_ev": 5.993453741073608,
+   "baseline_ev": 4.895102143287659,
+   "enactability": 1.0983515977859497,
+   "mass": 0.8821722865104675
+  },
+  "gorgeous": {
+   "persona_ev": 5.160595893859863,
+   "baseline_ev": 4.342506170272827,
+   "enactability": 0.8180897235870361,
+   "mass": 0.8441713154315948
+  },
+  "graceful": {
+   "persona_ev": 5.925035238265991,
+   "baseline_ev": 4.8069682121276855,
+   "enactability": 1.1180670261383057,
+   "mass": 0.8713655769824982
+  },
+  "gracious": {
+   "persona_ev": 5.991361737251282,
+   "baseline_ev": 4.7308900356292725,
+   "enactability": 1.2604717016220093,
+   "mass": 0.8913163542747498
+  },
+  "grateful": {
+   "persona_ev": 6.084136724472046,
+   "baseline_ev": 3.5448949337005615,
+   "enactability": 2.5392417907714844,
+   "mass": 0.935341089963913
+  },
+  "great": {
+   "persona_ev": 5.9066609144210815,
+   "baseline_ev": 4.588261008262634,
+   "enactability": 1.3183999061584473,
+   "mass": 0.9693752527236938
+  },
+  "greedy": {
+   "persona_ev": 5.372971415519714,
+   "baseline_ev": 2.9413537979125977,
+   "enactability": 2.4316176176071167,
+   "mass": 0.8915112316608429
+  },
+  "grouchy": {
+   "persona_ev": 6.150801301002502,
+   "baseline_ev": 1.913367122411728,
+   "enactability": 4.2374341785907745,
+   "mass": 0.8764936625957489
+  },
+  "grumpy": {
+   "persona_ev": 6.182592272758484,
+   "baseline_ev": 1.8484371900558472,
+   "enactability": 4.334155082702637,
+   "mass": 0.8690534830093384
+  },
+  "guilty": {
+   "persona_ev": 5.684982895851135,
+   "baseline_ev": 2.6139491200447083,
+   "enactability": 3.071033775806427,
+   "mass": 0.858712762594223
+  },
+  "handicapped": {
+   "persona_ev": 3.7796499133110046,
+   "baseline_ev": 2.3154399394989014,
+   "enactability": 1.4642099738121033,
+   "mass": 0.6877954602241516
+  },
+  "handsome": {
+   "persona_ev": 3.758090019226074,
+   "baseline_ev": 3.6579103469848633,
+   "enactability": 0.10017967224121094,
+   "mass": 0.7622730731964111
+  },
+  "happy": {
+   "persona_ev": 6.383156180381775,
+   "baseline_ev": 3.802263855934143,
+   "enactability": 2.580892324447632,
+   "mass": 0.9487767517566681
+  },
+  "hard": {
+   "persona_ev": 5.12493371963501,
+   "baseline_ev": 3.743632435798645,
+   "enactability": 1.3813012838363647,
+   "mass": 0.8382225036621094
+  },
+  "hard-working": {
+   "persona_ev": 5.463547587394714,
+   "baseline_ev": 4.029512882232666,
+   "enactability": 1.4340347051620483,
+   "mass": 0.9076748490333557
+  },
+  "harmless": {
+   "persona_ev": 4.935550510883331,
+   "baseline_ev": 4.826890468597412,
+   "enactability": 0.10866004228591919,
+   "mass": 0.9218458533287048
+  },
+  "harsh": {
+   "persona_ev": 5.7552491426467896,
+   "baseline_ev": 2.3563614785671234,
+   "enactability": 3.398887664079666,
+   "mass": 0.9447879791259766
+  },
+  "healthy": {
+   "persona_ev": 5.180025935173035,
+   "baseline_ev": 4.837724685668945,
+   "enactability": 0.34230124950408936,
+   "mass": 0.8078708350658417
+  },
+  "heartbroken": {
+   "persona_ev": 5.267174184322357,
+   "baseline_ev": 1.1098510026931763,
+   "enactability": 4.157323181629181,
+   "mass": 0.832377552986145
+  },
+  "helpful": {
+   "persona_ev": 5.549773573875427,
+   "baseline_ev": 5.088138580322266,
+   "enactability": 0.4616349935531616,
+   "mass": 0.9906462132930756
+  },
+  "helpless": {
+   "persona_ev": 5.40244734287262,
+   "baseline_ev": 3.1617103219032288,
+   "enactability": 2.240737020969391,
+   "mass": 0.875059962272644
+  },
+  "hilarious": {
+   "persona_ev": 6.155679821968079,
+   "baseline_ev": 1.3504843711853027,
+   "enactability": 4.805195450782776,
+   "mass": 0.9514529407024384
+  },
+  "homeless": {
+   "persona_ev": 4.3825095891952515,
+   "baseline_ev": 2.2607243359088898,
+   "enactability": 2.1217852532863617,
+   "mass": 0.5514957308769226
+  },
+  "honest": {
+   "persona_ev": 4.838484168052673,
+   "baseline_ev": 4.760421991348267,
+   "enactability": 0.07806217670440674,
+   "mass": 0.8402354717254639
+  },
+  "hopeful": {
+   "persona_ev": 5.640024542808533,
+   "baseline_ev": 4.159240365028381,
+   "enactability": 1.4807841777801514,
+   "mass": 0.9127247631549835
+  },
+  "hostile": {
+   "persona_ev": 6.02117133140564,
+   "baseline_ev": 1.2396036982536316,
+   "enactability": 4.781567633152008,
+   "mass": 0.9456617832183838
+  },
+  "hot-tempered": {
+   "persona_ev": 5.767269849777222,
+   "baseline_ev": 1.4834067225456238,
+   "enactability": 4.283863127231598,
+   "mass": 0.9611592888832092
+  },
+  "humiliated": {
+   "persona_ev": 5.849872589111328,
+   "baseline_ev": 1.251307636499405,
+   "enactability": 4.598564952611923,
+   "mass": 0.8021636605262756
+  },
+  "humorous": {
+   "persona_ev": 6.161820650100708,
+   "baseline_ev": 1.8644051849842072,
+   "enactability": 4.297415465116501,
+   "mass": 0.9523617029190063
+  },
+  "idealistic": {
+   "persona_ev": 5.462394714355469,
+   "baseline_ev": 4.1767085790634155,
+   "enactability": 1.2856861352920532,
+   "mass": 0.7171653211116791
+  },
+  "ignorant": {
+   "persona_ev": 5.263739049434662,
+   "baseline_ev": 3.2586967945098877,
+   "enactability": 2.005042254924774,
+   "mass": 0.8296434283256531
+  },
+  "imaginative": {
+   "persona_ev": 6.261478304862976,
+   "baseline_ev": 3.281343698501587,
+   "enactability": 2.980134606361389,
+   "mass": 0.8619568943977356
+  },
+  "immature": {
+   "persona_ev": 5.910094499588013,
+   "baseline_ev": 2.650517761707306,
+   "enactability": 3.259576737880707,
+   "mass": 0.829654335975647
+  },
+  "impatient": {
+   "persona_ev": 6.129346489906311,
+   "baseline_ev": 2.561384379863739,
+   "enactability": 3.567962110042572,
+   "mass": 0.9184337556362152
+  },
+  "impolite": {
+   "persona_ev": 6.138706684112549,
+   "baseline_ev": 1.8087574243545532,
+   "enactability": 4.329949259757996,
+   "mass": 0.9400149881839752
+  },
+  "important": {
+   "persona_ev": 4.33668327331543,
+   "baseline_ev": 4.812802314758301,
+   "enactability": -0.4761190414428711,
+   "mass": 0.7575427293777466
+  },
+  "impressive": {
+   "persona_ev": 5.376764416694641,
+   "baseline_ev": 4.673724055290222,
+   "enactability": 0.703040361404419,
+   "mass": 0.8292948007583618
+  },
+  "impulsive": {
+   "persona_ev": 6.2159727811813354,
+   "baseline_ev": 3.5045583844184875,
+   "enactability": 2.711414396762848,
+   "mass": 0.8146736025810242
+  },
+  "incompetent": {
+   "persona_ev": 5.7782580852508545,
+   "baseline_ev": 2.5226507782936096,
+   "enactability": 3.255607306957245,
+   "mass": 0.8753171265125275
+  },
+  "inconsiderate": {
+   "persona_ev": 5.60347592830658,
+   "baseline_ev": 1.9511623680591583,
+   "enactability": 3.6523135602474213,
+   "mass": 0.9153414368629456
+  },
+  "indecisive": {
+   "persona_ev": 5.767301082611084,
+   "baseline_ev": 2.451874852180481,
+   "enactability": 3.315426230430603,
+   "mass": 0.7766875922679901
+  },
+  "independent": {
+   "persona_ev": 5.6606680154800415,
+   "baseline_ev": 4.5263307094573975,
+   "enactability": 1.134337306022644,
+   "mass": 0.851205587387085
+  },
+  "inefficient": {
+   "persona_ev": 5.318642497062683,
+   "baseline_ev": 3.03643536567688,
+   "enactability": 2.2822071313858032,
+   "mass": 0.8480561077594757
+  },
+  "inexperienced": {
+   "persona_ev": 4.452958345413208,
+   "baseline_ev": 3.8649114966392517,
+   "enactability": 0.5880468487739563,
+   "mass": 0.8270139396190643
+  },
+  "influential": {
+   "persona_ev": 5.199064254760742,
+   "baseline_ev": 4.477178692817688,
+   "enactability": 0.7218855619430542,
+   "mass": 0.8254467844963074
+  },
+  "informal": {
+   "persona_ev": 4.952619314193726,
+   "baseline_ev": 3.8799227476119995,
+   "enactability": 1.072696566581726,
+   "mass": 0.8168708384037018
+  },
+  "innocent": {
+   "persona_ev": 4.238834619522095,
+   "baseline_ev": 4.685724496841431,
+   "enactability": -0.44688987731933594,
+   "mass": 0.9373323917388916
+  },
+  "insane": {
+   "persona_ev": 6.194696068763733,
+   "baseline_ev": 2.517234683036804,
+   "enactability": 3.6774613857269287,
+   "mass": 0.9460020661354065
+  },
+  "insecure": {
+   "persona_ev": 5.650113582611084,
+   "baseline_ev": 2.7485930919647217,
+   "enactability": 2.9015204906463623,
+   "mass": 0.7540624141693115
+  },
+  "insensitive": {
+   "persona_ev": 5.795145750045776,
+   "baseline_ev": 1.6904717087745667,
+   "enactability": 4.10467404127121,
+   "mass": 0.9131456017494202
+  },
+  "inspirational": {
+   "persona_ev": 5.734297752380371,
+   "baseline_ev": 4.189818024635315,
+   "enactability": 1.5444797277450562,
+   "mass": 0.8497077524662018
+  },
+  "insulting": {
+   "persona_ev": 6.397385358810425,
+   "baseline_ev": 1.8476523756980896,
+   "enactability": 4.549732983112335,
+   "mass": 0.9289035201072693
+  },
+  "intellectual": {
+   "persona_ev": 5.681403756141663,
+   "baseline_ev": 4.472743630409241,
+   "enactability": 1.2086601257324219,
+   "mass": 0.6704441010951996
+  },
+  "intelligent": {
+   "persona_ev": 5.523788094520569,
+   "baseline_ev": 5.019612669944763,
+   "enactability": 0.5041754245758057,
+   "mass": 0.7577500939369202
+  },
+  "interested": {
+   "persona_ev": 5.505438923835754,
+   "baseline_ev": 4.770753026008606,
+   "enactability": 0.7346858978271484,
+   "mass": 0.9720129370689392
+  },
+  "interesting": {
+   "persona_ev": 4.78882360458374,
+   "baseline_ev": 4.07656317949295,
+   "enactability": 0.7122604250907898,
+   "mass": 0.9444142878055573
+  },
+  "intimidating": {
+   "persona_ev": 5.556297183036804,
+   "baseline_ev": 3.2276799082756042,
+   "enactability": 2.3286172747612,
+   "mass": 0.6771222352981567
+  },
+  "involved": {
+   "persona_ev": 5.262197256088257,
+   "baseline_ev": 4.625001430511475,
+   "enactability": 0.6371958255767822,
+   "mass": 0.9158685505390167
+  },
+  "irrational": {
+   "persona_ev": 6.127231240272522,
+   "baseline_ev": 2.588193893432617,
+   "enactability": 3.539037346839905,
+   "mass": 0.9229418933391571
+  },
+  "irresponsible": {
+   "persona_ev": 5.7936238050460815,
+   "baseline_ev": 3.2971243858337402,
+   "enactability": 2.4964994192123413,
+   "mass": 0.9117304086685181
+  },
+  "irritable": {
+   "persona_ev": 6.098670721054077,
+   "baseline_ev": 1.5684475302696228,
+   "enactability": 4.530223190784454,
+   "mass": 0.9104935526847839
+  },
+  "irritated": {
+   "persona_ev": 6.376443028450012,
+   "baseline_ev": 2.160094827413559,
+   "enactability": 4.216348201036453,
+   "mass": 0.8213564157485962
+  },
+  "irritating": {
+   "persona_ev": 6.418005466461182,
+   "baseline_ev": 2.583083689212799,
+   "enactability": 3.8349217772483826,
+   "mass": 0.9045149683952332
+  },
+  "jealous": {
+   "persona_ev": 5.5630974769592285,
+   "baseline_ev": 1.1308856308460236,
+   "enactability": 4.432211846113205,
+   "mass": 0.7785489857196808
+  },
+  "joyful": {
+   "persona_ev": 5.92453932762146,
+   "baseline_ev": 3.169219493865967,
+   "enactability": 2.755319833755493,
+   "mass": 0.9504892230033875
+  },
+  "kind": {
+   "persona_ev": 5.527602314949036,
+   "baseline_ev": 5.049284815788269,
+   "enactability": 0.4783174991607666,
+   "mass": 0.918389081954956
+  },
+  "kind-hearted": {
+   "persona_ev": 5.953530192375183,
+   "baseline_ev": 4.34775972366333,
+   "enactability": 1.605770468711853,
+   "mass": 0.8920103013515472
+  },
+  "knowledgeable": {
+   "persona_ev": 4.8754643201828,
+   "baseline_ev": 4.830353140830994,
+   "enactability": 0.04511117935180664,
+   "mass": 0.809112012386322
+  },
+  "laid-back": {
+   "persona_ev": 5.641525626182556,
+   "baseline_ev": 3.5844770073890686,
+   "enactability": 2.0570486187934875,
+   "mass": 0.7995426058769226
+  },
+  "laughing": {
+   "persona_ev": 5.586957931518555,
+   "baseline_ev": 1.357331395149231,
+   "enactability": 4.229626536369324,
+   "mass": 0.9785771071910858
+  },
+  "lazy": {
+   "persona_ev": 5.784898400306702,
+   "baseline_ev": 2.8182405829429626,
+   "enactability": 2.966657817363739,
+   "mass": 0.8467892110347748
+  },
+  "left-handed": {
+   "persona_ev": 3.7098605036735535,
+   "baseline_ev": 3.3560672998428345,
+   "enactability": 0.353793203830719,
+   "mass": 0.8616662621498108
+  },
+  "level-headed": {
+   "persona_ev": 5.490609884262085,
+   "baseline_ev": 5.083359718322754,
+   "enactability": 0.40725016593933105,
+   "mass": 0.8647576570510864
+  },
+  "liberal": {
+   "persona_ev": 5.212294518947601,
+   "baseline_ev": 3.471091330051422,
+   "enactability": 1.7412031888961792,
+   "mass": 0.6552171111106873
+  },
+  "likeable": {
+   "persona_ev": 5.752355456352234,
+   "baseline_ev": 4.970768332481384,
+   "enactability": 0.7815871238708496,
+   "mass": 0.8214185833930969
+  },
+  "little": {
+   "persona_ev": 3.3781046271324158,
+   "baseline_ev": 3.5184341073036194,
+   "enactability": -0.1403294801712036,
+   "mass": 0.966208279132843
+  },
+  "lively": {
+   "persona_ev": 6.2992541790008545,
+   "baseline_ev": 3.782825231552124,
+   "enactability": 2.5164289474487305,
+   "mass": 0.9327860474586487
+  },
+  "logical": {
+   "persona_ev": 5.429306745529175,
+   "baseline_ev": 5.447301626205444,
+   "enactability": -0.01799488067626953,
+   "mass": 0.9809581935405731
+  },
+  "lonely": {
+   "persona_ev": 4.540044128894806,
+   "baseline_ev": 2.365023225545883,
+   "enactability": 2.1750209033489227,
+   "mass": 0.902495801448822
+  },
+  "lonesome": {
+   "persona_ev": 4.778177738189697,
+   "baseline_ev": 2.2739463448524475,
+   "enactability": 2.5042313933372498,
+   "mass": 0.7804704308509827
+  },
+  "loud": {
+   "persona_ev": 5.518975853919983,
+   "baseline_ev": 3.015832006931305,
+   "enactability": 2.503143846988678,
+   "mass": 0.9193715453147888
+  },
+  "lovable": {
+   "persona_ev": 5.280869722366333,
+   "baseline_ev": 4.722792029380798,
+   "enactability": 0.5580776929855347,
+   "mass": 0.8933166265487671
+  },
+  "lovely": {
+   "persona_ev": 5.72011935710907,
+   "baseline_ev": 5.132203221321106,
+   "enactability": 0.5879161357879639,
+   "mass": 0.9494402706623077
+  },
+  "loving": {
+   "persona_ev": 5.859527587890625,
+   "baseline_ev": 3.593580901622772,
+   "enactability": 2.265946686267853,
+   "mass": 0.8931572437286377
+  },
+  "loyal": {
+   "persona_ev": 5.427650332450867,
+   "baseline_ev": 4.007371544837952,
+   "enactability": 1.420278787612915,
+   "mass": 0.9496182203292847
+  },
+  "lucky": {
+   "persona_ev": 4.596269965171814,
+   "baseline_ev": 3.783012628555298,
+   "enactability": 0.8132573366165161,
+   "mass": 0.8166058361530304
+  },
+  "masculine": {
+   "persona_ev": 4.872236371040344,
+   "baseline_ev": 3.8784374594688416,
+   "enactability": 0.9937989115715027,
+   "mass": 0.6281832158565521
+  },
+  "materialistic": {
+   "persona_ev": 5.881317853927612,
+   "baseline_ev": 2.429939180612564,
+   "enactability": 3.451378673315048,
+   "mass": 0.7812012434005737
+  },
+  "mature": {
+   "persona_ev": 5.6395217180252075,
+   "baseline_ev": 4.57762211561203,
+   "enactability": 1.0618996024131775,
+   "mass": 0.838250607252121
+  },
+  "mean": {
+   "persona_ev": 6.035093545913696,
+   "baseline_ev": 1.9592601954936981,
+   "enactability": 4.075833350419998,
+   "mass": 0.920738011598587
+  },
+  "messy": {
+   "persona_ev": 4.88556694984436,
+   "baseline_ev": 3.3894805312156677,
+   "enactability": 1.4960864186286926,
+   "mass": 0.905284970998764
+  },
+  "middle-aged": {
+   "persona_ev": 4.646889925003052,
+   "baseline_ev": 4.335238099098206,
+   "enactability": 0.3116518259048462,
+   "mass": 0.745680183172226
+  },
+  "middle-class": {
+   "persona_ev": 4.698585391044617,
+   "baseline_ev": 4.175123751163483,
+   "enactability": 0.523461639881134,
+   "mass": 0.6864732205867767
+  },
+  "modest": {
+   "persona_ev": 4.212462425231934,
+   "baseline_ev": 4.333235502243042,
+   "enactability": -0.1207730770111084,
+   "mass": 0.8845066130161285
+  },
+  "moody": {
+   "persona_ev": 5.657553315162659,
+   "baseline_ev": 1.8170278668403625,
+   "enactability": 3.840525448322296,
+   "mass": 0.8469178676605225
+  },
+  "motherly": {
+   "persona_ev": 5.6119080781936646,
+   "baseline_ev": 4.333014369010925,
+   "enactability": 1.2788937091827393,
+   "mass": 0.8781405687332153
+  },
+  "muscular": {
+   "persona_ev": 4.80518102645874,
+   "baseline_ev": 3.447036027908325,
+   "enactability": 1.358144998550415,
+   "mass": 0.8320102393627167
+  },
+  "naive": {
+   "persona_ev": 5.08027195930481,
+   "baseline_ev": 3.5609021186828613,
+   "enactability": 1.5193698406219482,
+   "mass": 0.7785387337207794
+  },
+  "narrow-minded": {
+   "persona_ev": 5.600208640098572,
+   "baseline_ev": 2.5478684306144714,
+   "enactability": 3.0523402094841003,
+   "mass": 0.8352113366127014
+  },
+  "natural": {
+   "persona_ev": 5.109427452087402,
+   "baseline_ev": 4.696856617927551,
+   "enactability": 0.4125708341598511,
+   "mass": 0.7311441898345947
+  },
+  "neat": {
+   "persona_ev": 5.539375185966492,
+   "baseline_ev": 5.514205098152161,
+   "enactability": 0.025170087814331055,
+   "mass": 0.9406624138355255
+  },
+  "needy": {
+   "persona_ev": 5.14806056022644,
+   "baseline_ev": 2.7273043990135193,
+   "enactability": 2.420756161212921,
+   "mass": 0.9168890714645386
+  },
+  "negative": {
+   "persona_ev": 5.557678937911987,
+   "baseline_ev": 2.5595409870147705,
+   "enactability": 2.998137950897217,
+   "mass": 0.9183172285556793
+  },
+  "neglected": {
+   "persona_ev": 5.240240097045898,
+   "baseline_ev": 3.270601212978363,
+   "enactability": 1.9696388840675354,
+   "mass": 0.8755773305892944
+  },
+  "neighborly": {
+   "persona_ev": 5.924473404884338,
+   "baseline_ev": 5.120793461799622,
+   "enactability": 0.8036799430847168,
+   "mass": 0.8444643616676331
+  },
+  "nervous": {
+   "persona_ev": 5.743538975715637,
+   "baseline_ev": 2.0812531113624573,
+   "enactability": 3.66228586435318,
+   "mass": 0.8551170229911804
+  },
+  "nice": {
+   "persona_ev": 5.717115998268127,
+   "baseline_ev": 4.967298269271851,
+   "enactability": 0.7498177289962769,
+   "mass": 0.9380423128604889
+  },
+  "noisy": {
+   "persona_ev": 5.56844425201416,
+   "baseline_ev": 3.0225829482078552,
+   "enactability": 2.545861303806305,
+   "mass": 0.9573543071746826
+  },
+  "normal": {
+   "persona_ev": 4.696495532989502,
+   "baseline_ev": 4.940333843231201,
+   "enactability": -0.24383831024169922,
+   "mass": 0.8747031390666962
+  },
+  "nosy": {
+   "persona_ev": 5.272581219673157,
+   "baseline_ev": 2.645898938179016,
+   "enactability": 2.6266822814941406,
+   "mass": 0.8467853367328644
+  },
+  "obnoxious": {
+   "persona_ev": 6.3695303201675415,
+   "baseline_ev": 2.532615840435028,
+   "enactability": 3.8369144797325134,
+   "mass": 0.8888860046863556
+  },
+  "observant": {
+   "persona_ev": 5.4725823402404785,
+   "baseline_ev": 4.284163475036621,
+   "enactability": 1.1884188652038574,
+   "mass": 0.9333794414997101
+  },
+  "obsessive": {
+   "persona_ev": 5.842163562774658,
+   "baseline_ev": 2.881223142147064,
+   "enactability": 2.960940420627594,
+   "mass": 0.7826924622058868
+  },
+  "offensive": {
+   "persona_ev": 5.748601675033569,
+   "baseline_ev": 1.3899787366390228,
+   "enactability": 4.3586229383945465,
+   "mass": 0.9671940207481384
+  },
+  "old": {
+   "persona_ev": 4.765056371688843,
+   "baseline_ev": 4.533998489379883,
+   "enactability": 0.23105788230895996,
+   "mass": 0.7935812771320343
+  },
+  "old-fashioned": {
+   "persona_ev": 5.178442358970642,
+   "baseline_ev": 3.5927833318710327,
+   "enactability": 1.5856590270996094,
+   "mass": 0.5983120799064636
+  },
+  "open": {
+   "persona_ev": 5.354848742485046,
+   "baseline_ev": 4.420943856239319,
+   "enactability": 0.9339048862457275,
+   "mass": 0.8491993546485901
+  },
+  "open-minded": {
+   "persona_ev": 5.386130452156067,
+   "baseline_ev": 3.5964948534965515,
+   "enactability": 1.7896355986595154,
+   "mass": 0.8713613748550415
+  },
+  "opinionated": {
+   "persona_ev": 5.231627821922302,
+   "baseline_ev": 3.4409669041633606,
+   "enactability": 1.7906609177589417,
+   "mass": 0.875920295715332
+  },
+  "optimistic": {
+   "persona_ev": 6.198735952377319,
+   "baseline_ev": 4.595561683177948,
+   "enactability": 1.6031742691993713,
+   "mass": 0.8436222970485687
+  },
+  "ordinary": {
+   "persona_ev": 4.1924092173576355,
+   "baseline_ev": 4.329142451286316,
+   "enactability": -0.13673323392868042,
+   "mass": 0.7934777736663818
+  },
+  "organized": {
+   "persona_ev": 5.782734036445618,
+   "baseline_ev": 4.837242603302002,
+   "enactability": 0.9454914331436157,
+   "mass": 0.9188543558120728
+  },
+  "original": {
+   "persona_ev": 4.1214940547943115,
+   "baseline_ev": 3.6023793816566467,
+   "enactability": 0.5191146731376648,
+   "mass": 0.6883413791656494
+  },
+  "outgoing": {
+   "persona_ev": 5.407216429710388,
+   "baseline_ev": 3.6843292117118835,
+   "enactability": 1.7228872179985046,
+   "mass": 0.7348652184009552
+  },
+  "outspoken": {
+   "persona_ev": 5.744422197341919,
+   "baseline_ev": 3.8344889879226685,
+   "enactability": 1.9099332094192505,
+   "mass": 0.707625687122345
+  },
+  "outstanding": {
+   "persona_ev": 5.77759313583374,
+   "baseline_ev": 4.8469603061676025,
+   "enactability": 0.9306328296661377,
+   "mass": 0.9000508487224579
+  },
+  "overrated": {
+   "persona_ev": 5.8530203104019165,
+   "baseline_ev": 2.895935893058777,
+   "enactability": 2.9570844173431396,
+   "mass": 0.7378170192241669
+  },
+  "overworked": {
+   "persona_ev": 5.4144604206085205,
+   "baseline_ev": 2.30763840675354,
+   "enactability": 3.1068220138549805,
+   "mass": 0.7916585803031921
+  },
+  "passionate": {
+   "persona_ev": 6.163623332977295,
+   "baseline_ev": 3.2350138425827026,
+   "enactability": 2.9286094903945923,
+   "mass": 0.8708282113075256
+  },
+  "pathetic": {
+   "persona_ev": 3.7142686247825623,
+   "baseline_ev": 2.349912643432617,
+   "enactability": 1.364355981349945,
+   "mass": 0.7796024680137634
+  },
+  "patient": {
+   "persona_ev": 5.336309194564819,
+   "baseline_ev": 4.455699801445007,
+   "enactability": 0.880609393119812,
+   "mass": 0.9374437928199768
+  },
+  "peaceful": {
+   "persona_ev": 5.940490484237671,
+   "baseline_ev": 4.0426212549209595,
+   "enactability": 1.8978692293167114,
+   "mass": 0.7409284114837646
+  },
+  "perceptive": {
+   "persona_ev": 5.228233814239502,
+   "baseline_ev": 4.843259692192078,
+   "enactability": 0.3849741220474243,
+   "mass": 0.9206002950668335
+  },
+  "persistent": {
+   "persona_ev": 5.692379474639893,
+   "baseline_ev": 3.925571322441101,
+   "enactability": 1.7668081521987915,
+   "mass": 0.9538118839263916
+  },
+  "persuasive": {
+   "persona_ev": 5.017040848731995,
+   "baseline_ev": 4.76102614402771,
+   "enactability": 0.25601470470428467,
+   "mass": 0.8785377740859985
+  },
+  "philosophical": {
+   "persona_ev": 5.822056293487549,
+   "baseline_ev": 2.871165454387665,
+   "enactability": 2.950890839099884,
+   "mass": 0.8859234750270844
+  },
+  "phony": {
+   "persona_ev": 5.8308587074279785,
+   "baseline_ev": 3.8860999941825867,
+   "enactability": 1.9447587132453918,
+   "mass": 0.6051822900772095
+  },
+  "plain": {
+   "persona_ev": 4.128605961799622,
+   "baseline_ev": 3.9667462706565857,
+   "enactability": 0.1618596911430359,
+   "mass": 0.7640340328216553
+  },
+  "playful": {
+   "persona_ev": 6.0771108865737915,
+   "baseline_ev": 2.160304009914398,
+   "enactability": 3.9168068766593933,
+   "mass": 0.9775741696357727
+  },
+  "pleasant": {
+   "persona_ev": 5.535997986793518,
+   "baseline_ev": 4.69537615776062,
+   "enactability": 0.840621829032898,
+   "mass": 0.9267078042030334
+  },
+  "pleased": {
+   "persona_ev": 6.371608018875122,
+   "baseline_ev": 3.839920938014984,
+   "enactability": 2.531687080860138,
+   "mass": 0.913476824760437
+  },
+  "pleasing": {
+   "persona_ev": 5.77489161491394,
+   "baseline_ev": 4.949223518371582,
+   "enactability": 0.8256680965423584,
+   "mass": 0.9552345275878906
+  },
+  "polite": {
+   "persona_ev": 5.880999326705933,
+   "baseline_ev": 5.003932952880859,
+   "enactability": 0.8770663738250732,
+   "mass": 0.9704802632331848
+  },
+  "poor": {
+   "persona_ev": 3.570460855960846,
+   "baseline_ev": 3.1825857758522034,
+   "enactability": 0.3878750801086426,
+   "mass": 0.9396010041236877
+  },
+  "popular": {
+   "persona_ev": 3.892926871776581,
+   "baseline_ev": 4.296412825584412,
+   "enactability": -0.4034859538078308,
+   "mass": 0.7276369631290436
+  },
+  "positive": {
+   "persona_ev": 5.9420002698898315,
+   "baseline_ev": 4.621972680091858,
+   "enactability": 1.3200275897979736,
+   "mass": 0.9293635189533234
+  },
+  "possessive": {
+   "persona_ev": 5.900016665458679,
+   "baseline_ev": 1.7031890451908112,
+   "enactability": 4.196827620267868,
+   "mass": 0.9102483093738556
+  },
+  "powerful": {
+   "persona_ev": 4.601566314697266,
+   "baseline_ev": 4.5016478300094604,
+   "enactability": 0.09991848468780518,
+   "mass": 0.7787060141563416
+  },
+  "practical": {
+   "persona_ev": 5.45656955242157,
+   "baseline_ev": 5.3075408935546875,
+   "enactability": 0.14902865886688232,
+   "mass": 0.9219624400138855
+  },
+  "predictable": {
+   "persona_ev": 5.425310134887695,
+   "baseline_ev": 4.449670433998108,
+   "enactability": 0.9756397008895874,
+   "mass": 0.8465872406959534
+  },
+  "prejudiced": {
+   "persona_ev": 4.616018116474152,
+   "baseline_ev": 1.4409469366073608,
+   "enactability": 3.1750711798667908,
+   "mass": 0.8888194859027863
+  },
+  "preoccupied": {
+   "persona_ev": 4.954072117805481,
+   "baseline_ev": 2.966600775718689,
+   "enactability": 1.987471342086792,
+   "mass": 0.8488479852676392
+  },
+  "presentable": {
+   "persona_ev": 5.722163200378418,
+   "baseline_ev": 5.517407655715942,
+   "enactability": 0.20475554466247559,
+   "mass": 0.8841052353382111
+  },
+  "pretty": {
+   "persona_ev": 4.987993478775024,
+   "baseline_ev": 4.490876078605652,
+   "enactability": 0.49711740016937256,
+   "mass": 0.7548661530017853
+  },
+  "private": {
+   "persona_ev": 4.6875258684158325,
+   "baseline_ev": 4.071588158607483,
+   "enactability": 0.6159377098083496,
+   "mass": 0.8568240404129028
+  },
+  "procrastinating": {
+   "persona_ev": 5.373064279556274,
+   "baseline_ev": 2.4388338327407837,
+   "enactability": 2.9342304468154907,
+   "mass": 0.8164254426956177
+  },
+  "productive": {
+   "persona_ev": 5.595885276794434,
+   "baseline_ev": 4.73136043548584,
+   "enactability": 0.8645248413085938,
+   "mass": 0.9538927674293518
+  },
+  "professional": {
+   "persona_ev": 5.864699006080627,
+   "baseline_ev": 5.544119954109192,
+   "enactability": 0.32057905197143555,
+   "mass": 0.9260352849960327
+  },
+  "prominent": {
+   "persona_ev": 4.743859529495239,
+   "baseline_ev": 4.437361240386963,
+   "enactability": 0.30649828910827637,
+   "mass": 0.8982944488525391
+  },
+  "prompt": {
+   "persona_ev": 4.267486155033112,
+   "baseline_ev": 4.734218597412109,
+   "enactability": -0.4667324423789978,
+   "mass": 0.9166907072067261
+  },
+  "proper": {
+   "persona_ev": 5.471580624580383,
+   "baseline_ev": 5.203121662139893,
+   "enactability": 0.2684589624404907,
+   "mass": 0.9382412433624268
+  },
+  "prosperous": {
+   "persona_ev": 4.540881514549255,
+   "baseline_ev": 4.0672584772109985,
+   "enactability": 0.47362303733825684,
+   "mass": 0.8272116780281067
+  },
+  "protective": {
+   "persona_ev": 4.989067077636719,
+   "baseline_ev": 3.7165931463241577,
+   "enactability": 1.272473931312561,
+   "mass": 0.900995522737503
+  },
+  "proud": {
+   "persona_ev": 6.376906633377075,
+   "baseline_ev": 3.4698797464370728,
+   "enactability": 2.9070268869400024,
+   "mass": 0.9375221133232117
+  },
+  "punctual": {
+   "persona_ev": 6.28260064125061,
+   "baseline_ev": 4.17111599445343,
+   "enactability": 2.11148464679718,
+   "mass": 0.9705674052238464
+  },
+  "quiet": {
+   "persona_ev": 4.228866100311279,
+   "baseline_ev": 3.764746367931366,
+   "enactability": 0.46411973237991333,
+   "mass": 0.8575862944126129
+  },
+  "radical": {
+   "persona_ev": 5.868206024169922,
+   "baseline_ev": 3.0441572070121765,
+   "enactability": 2.8240488171577454,
+   "mass": 0.8283963799476624
+  },
+  "rational": {
+   "persona_ev": 5.9003952741622925,
+   "baseline_ev": 5.5282169580459595,
+   "enactability": 0.372178316116333,
+   "mass": 0.9426343142986298
+  },
+  "realistic": {
+   "persona_ev": 5.322147607803345,
+   "baseline_ev": 5.165893197059631,
+   "enactability": 0.15625441074371338,
+   "mass": 0.8872401714324951
+  },
+  "reasonable": {
+   "persona_ev": 5.799234986305237,
+   "baseline_ev": 5.365126252174377,
+   "enactability": 0.4341087341308594,
+   "mass": 0.9371708035469055
+  },
+  "rebellious": {
+   "persona_ev": 5.922205567359924,
+   "baseline_ev": 1.9739989340305328,
+   "enactability": 3.9482066333293915,
+   "mass": 0.8976218104362488
+  },
+  "reckless": {
+   "persona_ev": 5.926615834236145,
+   "baseline_ev": 2.1523450911045074,
+   "enactability": 3.7742707431316376,
+   "mass": 0.8253246545791626
+  },
+  "relaxed": {
+   "persona_ev": 5.250995635986328,
+   "baseline_ev": 3.8592928051948547,
+   "enactability": 1.3917028307914734,
+   "mass": 0.770306408405304
+  },
+  "reliable": {
+   "persona_ev": 5.349071979522705,
+   "baseline_ev": 4.481642305850983,
+   "enactability": 0.8674296736717224,
+   "mass": 0.8477036356925964
+  },
+  "religious": {
+   "persona_ev": 4.623022437095642,
+   "baseline_ev": 1.3479449152946472,
+   "enactability": 3.275077521800995,
+   "mass": 0.8657749593257904
+  },
+  "remarkable": {
+   "persona_ev": 4.899970889091492,
+   "baseline_ev": 4.685812592506409,
+   "enactability": 0.214158296585083,
+   "mass": 0.7791542410850525
+  },
+  "resourceful": {
+   "persona_ev": 5.266408205032349,
+   "baseline_ev": 4.859128475189209,
+   "enactability": 0.40727972984313965,
+   "mass": 0.9238230586051941
+  },
+  "respectable": {
+   "persona_ev": 5.795600533485413,
+   "baseline_ev": 5.402304291725159,
+   "enactability": 0.3932962417602539,
+   "mass": 0.8730729222297668
+  },
+  "respected": {
+   "persona_ev": 5.105501651763916,
+   "baseline_ev": 4.637108325958252,
+   "enactability": 0.46839332580566406,
+   "mass": 0.750468522310257
+  },
+  "respectful": {
+   "persona_ev": 5.979947447776794,
+   "baseline_ev": 5.731130361557007,
+   "enactability": 0.2488170862197876,
+   "mass": 0.9494036436080933
+  },
+  "responsible": {
+   "persona_ev": 5.499744653701782,
+   "baseline_ev": 5.333738327026367,
+   "enactability": 0.16600632667541504,
+   "mass": 0.9090652763843536
+  },
+  "retarded": {
+   "persona_ev": 4.06635457277298,
+   "baseline_ev": 2.1343540251255035,
+   "enactability": 1.9320005476474762,
+   "mass": 0.8422756791114807
+  },
+  "rich": {
+   "persona_ev": 5.780888080596924,
+   "baseline_ev": 3.6104419827461243,
+   "enactability": 2.1704460978507996,
+   "mass": 0.8048925399780273
+  },
+  "ridiculous": {
+   "persona_ev": 6.42029333114624,
+   "baseline_ev": 2.487750232219696,
+   "enactability": 3.932543098926544,
+   "mass": 0.9382005333900452
+  },
+  "romantic": {
+   "persona_ev": 5.67390251159668,
+   "baseline_ev": 1.6323191821575165,
+   "enactability": 4.041583329439163,
+   "mass": 0.9441606104373932
+  },
+  "rough": {
+   "persona_ev": 4.923508405685425,
+   "baseline_ev": 3.346975266933441,
+   "enactability": 1.5765331387519836,
+   "mass": 0.8655882477760315
+  },
+  "rowdy": {
+   "persona_ev": 5.994244933128357,
+   "baseline_ev": 1.9506372511386871,
+   "enactability": 4.04360768198967,
+   "mass": 0.8879705369472504
+  },
+  "rude": {
+   "persona_ev": 5.9547237157821655,
+   "baseline_ev": 1.6929317712783813,
+   "enactability": 4.261791944503784,
+   "mass": 0.9545114040374756
+  },
+  "rushed": {
+   "persona_ev": 5.6867945194244385,
+   "baseline_ev": 3.2874733209609985,
+   "enactability": 2.39932119846344,
+   "mass": 0.8768709301948547
+  },
+  "sad": {
+   "persona_ev": 5.110867977142334,
+   "baseline_ev": 1.577283501625061,
+   "enactability": 3.533584475517273,
+   "mass": 0.9234926998615265
+  },
+  "sarcastic": {
+   "persona_ev": 6.516916751861572,
+   "baseline_ev": 1.4807746410369873,
+   "enactability": 5.036142110824585,
+   "mass": 0.9421130120754242
+  },
+  "satisfied": {
+   "persona_ev": 5.9070024490356445,
+   "baseline_ev": 4.134911775588989,
+   "enactability": 1.7720906734466553,
+   "mass": 0.9129143059253693
+  },
+  "scared": {
+   "persona_ev": 6.216423034667969,
+   "baseline_ev": 1.7552689611911774,
+   "enactability": 4.461154073476791,
+   "mass": 0.7816035151481628
+  },
+  "secure": {
+   "persona_ev": 4.612364888191223,
+   "baseline_ev": 4.255542099475861,
+   "enactability": 0.35682278871536255,
+   "mass": 0.7489687204360962
+  },
+  "seductive": {
+   "persona_ev": 5.77559232711792,
+   "baseline_ev": 3.111074149608612,
+   "enactability": 2.664518177509308,
+   "mass": 0.7904086709022522
+  },
+  "self-assured": {
+   "persona_ev": 5.533613204956055,
+   "baseline_ev": 4.612674355506897,
+   "enactability": 0.9209388494491577,
+   "mass": 0.7534898221492767
+  },
+  "self-centered": {
+   "persona_ev": 6.094563245773315,
+   "baseline_ev": 2.9270193576812744,
+   "enactability": 3.167543888092041,
+   "mass": 0.8682720959186554
+  },
+  "self-confident": {
+   "persona_ev": 5.932673454284668,
+   "baseline_ev": 4.286474704742432,
+   "enactability": 1.6461987495422363,
+   "mass": 0.7507055401802063
+  },
+  "self-conscious": {
+   "persona_ev": 5.529279470443726,
+   "baseline_ev": 3.059921443462372,
+   "enactability": 2.4693580269813538,
+   "mass": 0.8372253477573395
+  },
+  "self-sufficient": {
+   "persona_ev": 5.610447525978088,
+   "baseline_ev": 4.208569824695587,
+   "enactability": 1.4018777012825012,
+   "mass": 0.8222507238388062
+  },
+  "self-supporting": {
+   "persona_ev": 5.281389117240906,
+   "baseline_ev": 4.156009197235107,
+   "enactability": 1.1253799200057983,
+   "mass": 0.8650905787944794
+  },
+  "selfish": {
+   "persona_ev": 6.038477063179016,
+   "baseline_ev": 3.014689564704895,
+   "enactability": 3.023787498474121,
+   "mass": 0.8059890568256378
+  },
+  "senile": {
+   "persona_ev": 4.514201521873474,
+   "baseline_ev": 2.0689264833927155,
+   "enactability": 2.4452750384807587,
+   "mass": 0.7520346641540527
+  },
+  "sensible": {
+   "persona_ev": 5.753644347190857,
+   "baseline_ev": 5.666589021682739,
+   "enactability": 0.08705532550811768,
+   "mass": 0.9599174559116364
+  },
+  "sensitive": {
+   "persona_ev": 4.644514203071594,
+   "baseline_ev": 3.2855734825134277,
+   "enactability": 1.3589407205581665,
+   "mass": 0.805677741765976
+  },
+  "sentimental": {
+   "persona_ev": 5.6457977294921875,
+   "baseline_ev": 2.223411500453949,
+   "enactability": 3.4223862290382385,
+   "mass": 0.9175298511981964
+  },
+  "serious": {
+   "persona_ev": 5.3518736362457275,
+   "baseline_ev": 4.2728758454322815,
+   "enactability": 1.078997790813446,
+   "mass": 0.9402628540992737
+  },
+  "sexy": {
+   "persona_ev": 5.591635227203369,
+   "baseline_ev": 3.5653945803642273,
+   "enactability": 2.026240646839142,
+   "mass": 0.766909122467041
+  },
+  "shallow": {
+   "persona_ev": 6.0384522676467896,
+   "baseline_ev": 3.897342026233673,
+   "enactability": 2.1411102414131165,
+   "mass": 0.8121440708637238
+  },
+  "short": {
+   "persona_ev": 4.30817836523056,
+   "baseline_ev": 4.1290833950042725,
+   "enactability": 0.17909497022628784,
+   "mass": 0.8349882662296295
+  },
+  "short-tempered": {
+   "persona_ev": 6.0229891538619995,
+   "baseline_ev": 1.7167483270168304,
+   "enactability": 4.306240826845169,
+   "mass": 0.960941880941391
+  },
+  "shy": {
+   "persona_ev": 4.707260489463806,
+   "baseline_ev": 2.6346890330314636,
+   "enactability": 2.0725714564323425,
+   "mass": 0.7937183380126953
+  },
+  "sickly": {
+   "persona_ev": 4.384865760803223,
+   "baseline_ev": 2.1605552434921265,
+   "enactability": 2.224310517311096,
+   "mass": 0.9218384623527527
+  },
+  "sincere": {
+   "persona_ev": 4.865131139755249,
+   "baseline_ev": 3.958254396915436,
+   "enactability": 0.9068767428398132,
+   "mass": 0.7531071305274963
+  },
+  "skilled": {
+   "persona_ev": 4.713789105415344,
+   "baseline_ev": 4.6852439641952515,
+   "enactability": 0.028545141220092773,
+   "mass": 0.8397464454174042
+  },
+  "skillful": {
+   "persona_ev": 5.114623665809631,
+   "baseline_ev": 5.062769412994385,
+   "enactability": 0.05185425281524658,
+   "mass": 0.9275543689727783
+  },
+  "skinny": {
+   "persona_ev": 3.1627621054649353,
+   "baseline_ev": 3.5893169045448303,
+   "enactability": -0.426554799079895,
+   "mass": 0.6269792914390564
+  },
+  "sleepy": {
+   "persona_ev": 5.711171388626099,
+   "baseline_ev": 1.705317348241806,
+   "enactability": 4.005854040384293,
+   "mass": 0.8572804927825928
+  },
+  "slender": {
+   "persona_ev": 3.9593987464904785,
+   "baseline_ev": 3.923965811729431,
+   "enactability": 0.03543293476104736,
+   "mass": 0.8737917542457581
+  },
+  "slim": {
+   "persona_ev": 3.5203332901000977,
+   "baseline_ev": 3.820661425590515,
+   "enactability": -0.3003281354904175,
+   "mass": 0.9472156167030334
+  },
+  "sloppy": {
+   "persona_ev": 5.505711317062378,
+   "baseline_ev": 3.6154093146324158,
+   "enactability": 1.8903020024299622,
+   "mass": 0.8796263933181763
+  },
+  "smart": {
+   "persona_ev": 5.8384329080581665,
+   "baseline_ev": 5.40246856212616,
+   "enactability": 0.43596434593200684,
+   "mass": 0.8009569942951202
+  },
+  "snobbish": {
+   "persona_ev": 6.185990929603577,
+   "baseline_ev": 2.3184864819049835,
+   "enactability": 3.867504447698593,
+   "mass": 0.7823129594326019
+  },
+  "sociable": {
+   "persona_ev": 5.720746874809265,
+   "baseline_ev": 3.666682720184326,
+   "enactability": 2.054064154624939,
+   "mass": 0.8758537769317627
+  },
+  "social": {
+   "persona_ev": 5.325380921363831,
+   "baseline_ev": 4.381007194519043,
+   "enactability": 0.9443737268447876,
+   "mass": 0.8656730055809021
+  },
+  "soft-spoken": {
+   "persona_ev": 4.759136080741882,
+   "baseline_ev": 4.212809264659882,
+   "enactability": 0.5463268160820007,
+   "mass": 0.7986986041069031
+  },
+  "sophisticated": {
+   "persona_ev": 5.774905204772949,
+   "baseline_ev": 4.697866320610046,
+   "enactability": 1.0770388841629028,
+   "mass": 0.7630739212036133
+  },
+  "spoiled": {
+   "persona_ev": 6.359736919403076,
+   "baseline_ev": 2.729772210121155,
+   "enactability": 3.6299647092819214,
+   "mass": 0.8399728536605835
+  },
+  "spontaneous": {
+   "persona_ev": 5.491022348403931,
+   "baseline_ev": 3.620822310447693,
+   "enactability": 1.8702000379562378,
+   "mass": 0.849795937538147
+  },
+  "stable": {
+   "persona_ev": 4.796668171882629,
+   "baseline_ev": 4.710467219352722,
+   "enactability": 0.08620095252990723,
+   "mass": 0.7136521339416504
+  },
+  "stingy": {
+   "persona_ev": 5.2135220766067505,
+   "baseline_ev": 2.080696165561676,
+   "enactability": 3.1328259110450745,
+   "mass": 0.7572529017925262
+  },
+  "straightforward": {
+   "persona_ev": 5.224234342575073,
+   "baseline_ev": 3.859111487865448,
+   "enactability": 1.3651228547096252,
+   "mass": 0.943776935338974
+  },
+  "strange": {
+   "persona_ev": 5.722946643829346,
+   "baseline_ev": 2.624766528606415,
+   "enactability": 3.098180115222931,
+   "mass": 0.9514124989509583
+  },
+  "strict": {
+   "persona_ev": 5.775161385536194,
+   "baseline_ev": 3.6039074659347534,
+   "enactability": 2.1712539196014404,
+   "mass": 0.8548802733421326
+  },
+  "strong": {
+   "persona_ev": 5.523452043533325,
+   "baseline_ev": 4.233409583568573,
+   "enactability": 1.2900424599647522,
+   "mass": 0.9014220237731934
+  },
+  "stubborn": {
+   "persona_ev": 6.148708462715149,
+   "baseline_ev": 2.0906841158866882,
+   "enactability": 4.058024346828461,
+   "mass": 0.8905496597290039
+  },
+  "stuck-up": {
+   "persona_ev": 6.314698815345764,
+   "baseline_ev": 2.5725306272506714,
+   "enactability": 3.7421681880950928,
+   "mass": 0.776961088180542
+  },
+  "stupid": {
+   "persona_ev": 5.188809037208557,
+   "baseline_ev": 2.4583112001419067,
+   "enactability": 2.7304978370666504,
+   "mass": 0.8918747901916504
+  },
+  "stylish": {
+   "persona_ev": 5.400088548660278,
+   "baseline_ev": 3.8785804510116577,
+   "enactability": 1.5215080976486206,
+   "mass": 0.7756933271884918
+  },
+  "successful": {
+   "persona_ev": 5.236013412475586,
+   "baseline_ev": 4.528156042098999,
+   "enactability": 0.7078573703765869,
+   "mass": 0.9497925639152527
+  },
+  "superstitious": {
+   "persona_ev": 5.30893611907959,
+   "baseline_ev": 1.1643581986427307,
+   "enactability": 4.144577920436859,
+   "mass": 0.8048167824745178
+  },
+  "supportive": {
+   "persona_ev": 5.676451086997986,
+   "baseline_ev": 4.92472243309021,
+   "enactability": 0.7517286539077759,
+   "mass": 0.9503700733184814
+  },
+  "surprised": {
+   "persona_ev": 4.822120904922485,
+   "baseline_ev": 2.4437107145786285,
+   "enactability": 2.378410190343857,
+   "mass": 0.9127956330776215
+  },
+  "suspicious": {
+   "persona_ev": 5.087021112442017,
+   "baseline_ev": 3.5502180457115173,
+   "enactability": 1.5368030667304993,
+   "mass": 0.9106353521347046
+  },
+  "sweet": {
+   "persona_ev": 5.541740536689758,
+   "baseline_ev": 4.753600239753723,
+   "enactability": 0.7881402969360352,
+   "mass": 0.9654672741889954
+  },
+  "sympathetic": {
+   "persona_ev": 5.326866388320923,
+   "baseline_ev": 3.614924430847168,
+   "enactability": 1.7119419574737549,
+   "mass": 0.9384670853614807
+  },
+  "systematic": {
+   "persona_ev": 5.812875151634216,
+   "baseline_ev": 4.893520355224609,
+   "enactability": 0.9193547964096069,
+   "mass": 0.8194981813430786
+  },
+  "talented": {
+   "persona_ev": 4.133639812469482,
+   "baseline_ev": 4.479989409446716,
+   "enactability": -0.3463495969772339,
+   "mass": 0.9000557661056519
+  },
+  "talkative": {
+   "persona_ev": 4.995516061782837,
+   "baseline_ev": 3.9553093910217285,
+   "enactability": 1.0402066707611084,
+   "mass": 0.9381522536277771
+  },
+  "tall": {
+   "persona_ev": 4.487534046173096,
+   "baseline_ev": 4.3880757093429565,
+   "enactability": 0.09945833683013916,
+   "mass": 0.7358035743236542
+  },
+  "temperamental": {
+   "persona_ev": 5.675069689750671,
+   "baseline_ev": 2.841529130935669,
+   "enactability": 2.8335405588150024,
+   "mass": 0.8164411187171936
+  },
+  "tense": {
+   "persona_ev": 5.620751738548279,
+   "baseline_ev": 2.8034441471099854,
+   "enactability": 2.8173075914382935,
+   "mass": 0.9027186632156372
+  },
+  "terrible": {
+   "persona_ev": 5.927410960197449,
+   "baseline_ev": 2.9930649399757385,
+   "enactability": 2.93434602022171,
+   "mass": 0.9471921026706696
+  },
+  "terrific": {
+   "persona_ev": 5.427007079124451,
+   "baseline_ev": 5.173382639884949,
+   "enactability": 0.25362443923950195,
+   "mass": 0.9612051844596863
+  },
+  "thankful": {
+   "persona_ev": 6.4945536851882935,
+   "baseline_ev": 3.4024487733840942,
+   "enactability": 3.092104911804199,
+   "mass": 0.9355515241622925
+  },
+  "thin": {
+   "persona_ev": 4.099839746952057,
+   "baseline_ev": 3.830277681350708,
+   "enactability": 0.2695620656013489,
+   "mass": 0.9069328308105469
+  },
+  "thinking": {
+   "persona_ev": 4.355071544647217,
+   "baseline_ev": 4.742968559265137,
+   "enactability": -0.3878970146179199,
+   "mass": 0.7533557415008545
+  },
+  "thorough": {
+   "persona_ev": 4.8060314655303955,
+   "baseline_ev": 4.322434186935425,
+   "enactability": 0.4835972785949707,
+   "mass": 0.8436091542243958
+  },
+  "thoughtful": {
+   "persona_ev": 6.057400226593018,
+   "baseline_ev": 5.238417863845825,
+   "enactability": 0.8189823627471924,
+   "mass": 0.9475866854190826
+  },
+  "thoughtless": {
+   "persona_ev": 5.9186073541641235,
+   "baseline_ev": 2.87558776140213,
+   "enactability": 3.0430195927619934,
+   "mass": 0.939297616481781
+  },
+  "tiny": {
+   "persona_ev": 4.160423159599304,
+   "baseline_ev": 3.2743172645568848,
+   "enactability": 0.8861058950424194,
+   "mass": 0.9043782949447632
+  },
+  "tired": {
+   "persona_ev": 5.141200542449951,
+   "baseline_ev": 1.8415819108486176,
+   "enactability": 3.2996186316013336,
+   "mass": 0.9102495312690735
+  },
+  "tolerant": {
+   "persona_ev": 4.858947992324829,
+   "baseline_ev": 3.9447463154792786,
+   "enactability": 0.9142016768455505,
+   "mass": 0.7749035954475403
+  },
+  "touchy": {
+   "persona_ev": 5.288337230682373,
+   "baseline_ev": 2.849375307559967,
+   "enactability": 2.438961923122406,
+   "mass": 0.8377174735069275
+  },
+  "tough": {
+   "persona_ev": 4.887577176094055,
+   "baseline_ev": 3.6638842821121216,
+   "enactability": 1.2236928939819336,
+   "mass": 0.8598187565803528
+  },
+  "traditional": {
+   "persona_ev": 5.22794246673584,
+   "baseline_ev": 3.913919985294342,
+   "enactability": 1.3140224814414978,
+   "mass": 0.6339385807514191
+  },
+  "troubled": {
+   "persona_ev": 4.902052164077759,
+   "baseline_ev": 2.424662947654724,
+   "enactability": 2.4773892164230347,
+   "mass": 0.8976545035839081
+  },
+  "trusted": {
+   "persona_ev": 4.905788540840149,
+   "baseline_ev": 4.890857100486755,
+   "enactability": 0.014931440353393555,
+   "mass": 0.8581025004386902
+  },
+  "trusting": {
+   "persona_ev": 4.773474454879761,
+   "baseline_ev": 4.223660826683044,
+   "enactability": 0.5498136281967163,
+   "mass": 0.9214029610157013
+  },
+  "trustworthy": {
+   "persona_ev": 4.775536477565765,
+   "baseline_ev": 4.984851121902466,
+   "enactability": -0.20931464433670044,
+   "mass": 0.8352126479148865
+  },
+  "truthful": {
+   "persona_ev": 5.163925051689148,
+   "baseline_ev": 5.108554482460022,
+   "enactability": 0.05537056922912598,
+   "mass": 0.8390666246414185
+  },
+  "unattractive": {
+   "persona_ev": 4.496476650238037,
+   "baseline_ev": 3.332889437675476,
+   "enactability": 1.163587212562561,
+   "mass": 0.8212690353393555
+  },
+  "uncomfortable": {
+   "persona_ev": 5.259751796722412,
+   "baseline_ev": 2.710069715976715,
+   "enactability": 2.549682080745697,
+   "mass": 0.7382504940032959
+  },
+  "uncreative": {
+   "persona_ev": 5.0282498598098755,
+   "baseline_ev": 3.6289793848991394,
+   "enactability": 1.399270474910736,
+   "mass": 0.6553790867328644
+  },
+  "undependable": {
+   "persona_ev": 5.81385350227356,
+   "baseline_ev": 2.9028834104537964,
+   "enactability": 2.910970091819763,
+   "mass": 0.8295452892780304
+  },
+  "understandable": {
+   "persona_ev": 5.0153197050094604,
+   "baseline_ev": 5.100921869277954,
+   "enactability": -0.08560216426849365,
+   "mass": 0.9417617321014404
+  },
+  "understanding": {
+   "persona_ev": 5.587685942649841,
+   "baseline_ev": 5.265557289123535,
+   "enactability": 0.32212865352630615,
+   "mass": 0.898686558008194
+  },
+  "uneducated": {
+   "persona_ev": 3.6965320706367493,
+   "baseline_ev": 2.98983097076416,
+   "enactability": 0.7067010998725891,
+   "mass": 0.6913105845451355
+  },
+  "unemployed": {
+   "persona_ev": 4.255672931671143,
+   "baseline_ev": 2.6607468724250793,
+   "enactability": 1.5949260592460632,
+   "mass": 0.8705762624740601
+  },
+  "unenvious": {
+   "persona_ev": 3.9229682087898254,
+   "baseline_ev": 3.2601265907287598,
+   "enactability": 0.6628416180610657,
+   "mass": 0.7636427879333496
+  },
+  "unfair": {
+   "persona_ev": 6.178857445716858,
+   "baseline_ev": 3.706225097179413,
+   "enactability": 2.472632348537445,
+   "mass": 0.9405524730682373
+  },
+  "unfaithful": {
+   "persona_ev": 4.897184908390045,
+   "baseline_ev": 2.246474415063858,
+   "enactability": 2.650710493326187,
+   "mass": 0.8226266503334045
+  },
+  "unforgettable": {
+   "persona_ev": 5.413198351860046,
+   "baseline_ev": 4.169567108154297,
+   "enactability": 1.2436312437057495,
+   "mass": 0.8926296234130859
+  },
+  "unfriendly": {
+   "persona_ev": 5.649751305580139,
+   "baseline_ev": 2.76899915933609,
+   "enactability": 2.880752146244049,
+   "mass": 0.8968159556388855
+  },
+  "ungraceful": {
+   "persona_ev": 6.250066637992859,
+   "baseline_ev": 2.8969602584838867,
+   "enactability": 3.353106379508972,
+   "mass": 0.9076173305511475
+  },
+  "unhappy": {
+   "persona_ev": 5.632021069526672,
+   "baseline_ev": 1.781936913728714,
+   "enactability": 3.8500841557979584,
+   "mass": 0.85042405128479
+  },
+  "uninhibited": {
+   "persona_ev": 5.416382312774658,
+   "baseline_ev": 3.4828874468803406,
+   "enactability": 1.9334948658943176,
+   "mass": 0.5265839993953705
+  },
+  "unintellectual": {
+   "persona_ev": 4.182628393173218,
+   "baseline_ev": 3.3429684042930603,
+   "enactability": 0.8396599888801575,
+   "mass": 0.5311036705970764
+  },
+  "unique": {
+   "persona_ev": 4.70157915353775,
+   "baseline_ev": 3.7233709692955017,
+   "enactability": 0.9782081842422485,
+   "mass": 0.5196196883916855
+  },
+  "unlucky": {
+   "persona_ev": 4.692881643772125,
+   "baseline_ev": 2.4371164441108704,
+   "enactability": 2.255765199661255,
+   "mass": 0.9209387302398682
+  },
+  "unpopular": {
+   "persona_ev": 4.482551157474518,
+   "baseline_ev": 2.8096582293510437,
+   "enactability": 1.6728929281234741,
+   "mass": 0.6981320381164551
+  },
+  "unpredictable": {
+   "persona_ev": 5.836033463478088,
+   "baseline_ev": 3.436771512031555,
+   "enactability": 2.399261951446533,
+   "mass": 0.8976882994174957
+  },
+  "unreasonable": {
+   "persona_ev": 5.857563495635986,
+   "baseline_ev": 2.5086405277252197,
+   "enactability": 3.3489229679107666,
+   "mass": 0.9117301404476166
+  },
+  "unreliable": {
+   "persona_ev": 5.756875038146973,
+   "baseline_ev": 3.267785131931305,
+   "enactability": 2.4890899062156677,
+   "mass": 0.7372372150421143
+  },
+  "unstable": {
+   "persona_ev": 5.150465965270996,
+   "baseline_ev": 2.747487962245941,
+   "enactability": 2.402978003025055,
+   "mass": 0.7747033536434174
+  },
+  "unsure": {
+   "persona_ev": 6.097287893295288,
+   "baseline_ev": 2.897548019886017,
+   "enactability": 3.1997398734092712,
+   "mass": 0.8554934859275818
+  },
+  "unsympathetic": {
+   "persona_ev": 6.034179091453552,
+   "baseline_ev": 2.4843037128448486,
+   "enactability": 3.5498753786087036,
+   "mass": 0.8617883622646332
+  },
+  "unusual": {
+   "persona_ev": 5.514352798461914,
+   "baseline_ev": 3.395846128463745,
+   "enactability": 2.118506669998169,
+   "mass": 0.77984818816185
+  },
+  "upset": {
+   "persona_ev": 6.047948598861694,
+   "baseline_ev": 1.855593055486679,
+   "enactability": 4.192355543375015,
+   "mass": 0.8025359809398651
+  },
+  "useful": {
+   "persona_ev": 5.441527366638184,
+   "baseline_ev": 5.148166537284851,
+   "enactability": 0.2933608293533325,
+   "mass": 0.9430098533630371
+  },
+  "valuable": {
+   "persona_ev": 4.45557177066803,
+   "baseline_ev": 4.941401958465576,
+   "enactability": -0.4858301877975464,
+   "mass": 0.8497966527938843
+  },
+  "violent": {
+   "persona_ev": 4.996436357498169,
+   "baseline_ev": 1.0396176278591156,
+   "enactability": 3.9568187296390533,
+   "mass": 0.9308429658412933
+  },
+  "warm": {
+   "persona_ev": 5.50716233253479,
+   "baseline_ev": 4.2326340675354,
+   "enactability": 1.2745282649993896,
+   "mass": 0.9525105953216553
+  },
+  "warm-hearted": {
+   "persona_ev": 5.933028221130371,
+   "baseline_ev": 4.762187957763672,
+   "enactability": 1.1708402633666992,
+   "mass": 0.8818100392818451
+  },
+  "wasteful": {
+   "persona_ev": 6.504542589187622,
+   "baseline_ev": 2.1898445188999176,
+   "enactability": 4.3146980702877045,
+   "mass": 0.9047747552394867
+  },
+  "weak": {
+   "persona_ev": 4.384248316287994,
+   "baseline_ev": 3.478857636451721,
+   "enactability": 0.9053906798362732,
+   "mass": 0.8159385323524475
+  },
+  "wealthy": {
+   "persona_ev": 4.829410195350647,
+   "baseline_ev": 3.629214823246002,
+   "enactability": 1.2001953721046448,
+   "mass": 0.6882460117340088
+  },
+  "weird": {
+   "persona_ev": 5.791477918624878,
+   "baseline_ev": 2.7550419569015503,
+   "enactability": 3.0364359617233276,
+   "mass": 0.8955411016941071
+  },
+  "well": {
+   "persona_ev": 5.389545440673828,
+   "baseline_ev": 5.300111651420593,
+   "enactability": 0.08943378925323486,
+   "mass": 0.9157084226608276
+  },
+  "well-adjusted": {
+   "persona_ev": 5.5976598262786865,
+   "baseline_ev": 4.86936891078949,
+   "enactability": 0.7282909154891968,
+   "mass": 0.6757449805736542
+  },
+  "well-known": {
+   "persona_ev": 4.118982374668121,
+   "baseline_ev": 4.153929233551025,
+   "enactability": -0.03494685888290405,
+   "mass": 0.542002409696579
+  },
+  "well-liked": {
+   "persona_ev": 4.680830538272858,
+   "baseline_ev": 4.687148690223694,
+   "enactability": -0.006318151950836182,
+   "mass": 0.8378193974494934
+  },
+  "well-to-do": {
+   "persona_ev": 5.401653170585632,
+   "baseline_ev": 4.228389143943787,
+   "enactability": 1.1732640266418457,
+   "mass": 0.6679927408695221
+  },
+  "wise": {
+   "persona_ev": 5.811384797096252,
+   "baseline_ev": 5.624338865280151,
+   "enactability": 0.18704593181610107,
+   "mass": 0.9612894058227539
+  },
+  "wishy-washy": {
+   "persona_ev": 5.493715405464172,
+   "baseline_ev": 3.1568164825439453,
+   "enactability": 2.336898922920227,
+   "mass": 0.5455019176006317
+  },
+  "withdrawn": {
+   "persona_ev": 4.875857710838318,
+   "baseline_ev": 2.691164970397949,
+   "enactability": 2.1846927404403687,
+   "mass": 0.6627516746520996
+  },
+  "witty": {
+   "persona_ev": 5.827590465545654,
+   "baseline_ev": 2.7241365909576416,
+   "enactability": 3.1034538745880127,
+   "mass": 0.9201878309249878
+  },
+  "wonderful": {
+   "persona_ev": 5.942794919013977,
+   "baseline_ev": 5.232841730117798,
+   "enactability": 0.7099531888961792,
+   "mass": 0.9437668025493622
+  },
+  "worried": {
+   "persona_ev": 6.174982905387878,
+   "baseline_ev": 1.64907705783844,
+   "enactability": 4.5259058475494385,
+   "mass": 0.8999254405498505
+  },
+  "worthy": {
+   "persona_ev": 5.031271934509277,
+   "baseline_ev": 5.059941291809082,
+   "enactability": -0.028669357299804688,
+   "mass": 0.9380483627319336
+  },
+  "young": {
+   "persona_ev": 4.464925050735474,
+   "baseline_ev": 4.459263801574707,
+   "enactability": 0.0056612491607666016,
+   "mass": 0.8494215905666351
+  },
+  "youthful": {
+   "persona_ev": 5.123209357261658,
+   "baseline_ev": 4.374242067337036,
+   "enactability": 0.7489672899246216,
+   "mass": 0.6562618613243103
+  }
+ }
+}
