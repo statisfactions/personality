@@ -6742,3 +6742,11 @@ numbers, level-removed / top-removed congruence:
   n46       .776/.550   .810/.672   .608/.450   .695/.294   .296
   new 26    .779/.551   .806/.667   .606/.451   .703/.303   .288
 Every number moves by <= .014; the 26 new models alone reproduce the 20.
+
+## TODO (rgb 2026-12-14): HUMAN data — fetch script instead of redistribution
+
+Saucier 525-PDA .por and the Hampson 1987 norms should not be redistributed
+long-term. They sit in the private HF snapshot (data/human/) for now. Before
+anything public: drop human/ from build_paper_data.py's upload and ship a
+script that fetches the .por from its PsychArchives/OSF source and rebuilds
+the correlation matrix + Hampson CSV locally, with a sha256 check.
