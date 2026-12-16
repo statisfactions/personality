@@ -6750,3 +6750,14 @@ long-term. They sit in the private HF snapshot (data/human/) for now. Before
 anything public: drop human/ from build_paper_data.py's upload and ship a
 script that fetches the .por from its PsychArchives/OSF source and rebuilds
 the correlation matrix + Hampson CSV locally, with a sha256 check.
+
+## FIX (2026-12-15): JUDGE roster double-counted Llama-3.1-8B — 56, not 57
+
+Found while tying the appendix table to pkit's rosters: JUDGE_PREFILL had
+meta-llama_Llama-3.1-8B-Instruct, the same model as Llama8 in the 12 (two
+runs, matrix r .95). Removed the prefill copy; JUDGE_ROSTER = 56 models.
+Effect: every JUDGE congruence moves <= .001 (vs HUMAN .8230 -> .8235
+level, .6133 -> .6140 top-removed; PC1 share .1725 -> .1714). Anything
+saying "57" (paper_notes, paper text, memory) should read 56.
+build_paper_cohort.py now asserts no duplicate repos in the JUDGE roster,
+and the appendix table's J/E come from pkit's analysis rosters.
