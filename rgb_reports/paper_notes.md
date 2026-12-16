@@ -657,7 +657,8 @@ handle. Status: **not done**.
     re-pilot (longer budget, scale-mention parser, think-close prefill)
     might recover; until then, out.
   - Weakest included: Qwen2.5-0.5B (mass .93, human r .53). In by the rule.
-  - WIRED IN 2026-12-05: `channels.JUDGE_ROSTER` is now the 57
+  - WIRED IN 2026-12-05: `channels.JUDGE_ROSTER` is now the 57 [56 after the
+    2026-12-15 dedupe: Llama-3.1-8B was in twice; numbers move <= .001]
     (JUDGE_ROSTER_12 kept for the old channel; `judge_path` picks the _pf
     rerun). JUDGE congruence with each channel, 12 -> 57:
 
