@@ -327,7 +327,6 @@ def judge_floor_table(paths_=None, labels=None, thresh=FLOOR_EV, unreal=0.20, mi
 # ENACT roster (2026-12-05): explicit, like JUDGE. The cohort-10 live in
 # enact_mid/; the wide full-recipe chain (pda_wide, 14-34B) is packaged to
 # enact_mid_wide/ by package_vectors.py --src pda_wide --out enact_mid_wide.
-# The paper channel stays the 10 until the n = 10 vs 20 check is decided.
 ENACT_ROSTER_10 = ("Aya", "Gemma12", "Gemma27", "gemma3", "llama3.2", "Llama8",
                    "phi4", "qwen2.5", "Qwen32", "Qwen7")
 ENACT_WIDE = ("01-ai_Yi-1.5-34B-Chat", "allenai_OLMo-2-0325-32B-Instruct",
@@ -339,11 +338,12 @@ ENACT_WIDE = ("01-ai_Yi-1.5-34B-Chat", "allenai_OLMo-2-0325-32B-Instruct",
 # enact_mid_expand/). Includes Phi-3-medium, the gate's known non-enactor;
 # inclusion waits on the gate (judge-centered room gain >= 1.0).
 ENACT_EXPAND = ("01-ai_Yi-1.5-6B-Chat", "01-ai_Yi-1.5-9B-Chat", "allenai_Llama-3.1-Tulu-3-8B", "allenai_OLMo-2-1124-13B-Instruct", "CohereLabs_c4ai-command-r7b-12-2024", "google_gemma-2-2b-it", "google_gemma-2-9b-it", "google_gemma-3-1b-it", "google_gemma-7b-it", "HuggingFaceH4_zephyr-7b-beta", "ibm-granite_granite-3.1-8b-instruct", "ibm-granite_granite-3.3-8b-instruct", "meta-llama_Meta-Llama-3-8B-Instruct", "microsoft_Phi-3-medium-4k-instruct", "microsoft_Phi-3.5-mini-instruct", "mistralai_Ministral-8B-Instruct-2410", "mistralai_Mistral-7B-Instruct-v0.1", "mistralai_Mistral-7B-Instruct-v0.3", "mistralai_Mistral-Nemo-Instruct-2407", "Qwen_Qwen1.5-7B-Chat", "Qwen_Qwen2-7B-Instruct", "Qwen_Qwen2.5-0.5B-Instruct", "Qwen_Qwen2.5-1.5B-Instruct", "Qwen_Qwen3-8B", "THUDM_glm-4-9b-chat-hf", "tiiuae_falcon-mamba-7b-instruct", "tiiuae_Falcon3-10B-Instruct", "tiiuae_Falcon3-3B-Instruct", "tiiuae_Falcon3-7B-Instruct")
-ENACT_ROSTER = ENACT_ROSTER_10
 # gate applied 2026-12-14 (judge-centered room gain >= 1.0, offsets from the 20):
-# fails Phi-3-medium, Qwen2.5-0.5B, Qwen2.5-1.5B. n = 46; NOT the default until rgb adopts it
+# fails Phi-3-medium, Qwen2.5-0.5B, Qwen2.5-1.5B. n = 46, the paper roster since
+# 2026-12-20 (enact_roster_compare.py: n10 -> n46 congruences move <= .03)
 ENACT_GATE_FAIL = ("Qwen_Qwen2.5-0.5B-Instruct", "Qwen_Qwen2.5-1.5B-Instruct", "microsoft_Phi-3-medium-4k-instruct")
 ENACT_GATED = ENACT_ROSTER_10 + ENACT_WIDE + tuple(m for m in ENACT_EXPAND if m not in ENACT_GATE_FAIL)
+ENACT_ROSTER = ENACT_GATED
 
 
 def enact_path(stem):
@@ -356,7 +356,7 @@ def enact_path(stem):
 
 def enact_members(labels=None, roster=None):
     """Per-model persona-vector cosine matrices; returns (mats, names).
-    roster: model stems (default ENACT_ROSTER; ENACT_ROSTER_10 + ENACT_WIDE for n = 20)."""
+    roster: model stems (default ENACT_ROSTER = ENACT_GATED, n = 46)."""
     labels = labels or load.adjectives()
     mats, names = [], []
     for m in (roster or ENACT_ROSTER):

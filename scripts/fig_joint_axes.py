@@ -1,10 +1,18 @@
-"""Figure: common axes across the five channels (joint diagonalization, K=6;
-rgb 2026-10-24, was K=7). Reads results/persona_vectors/joint_diag/joint_diag_k6.npz
-from scripts/joint_diag_channels.py --k 6. K=6 because axis 7 of the K=7 fit
-(physical vs character, mostly SELF) does not replicate across respondent
-halves (median |cos| .54; scripts/joint_diag_noise.py); axes 1-6 do (>= .97).
-Names live on the K=7 fit (NAMES below) and are carried to any other fit by
-matching (|cos| >= .9), with signs aligned.
+"""Figure: common axes across the five channels (joint diagonalization, K=7
+with marked axes; rgb 2026-12-20, "leave more axes in, with asterisks"; was K=6
+from 2026-10-24, K=7 before that). Reads results/persona_vectors/joint_diag/
+joint_diag_k7.npz from scripts/joint_diag_channels.py --k 7. An axis is marked
+(double dagger; * already means not-PSD on Judge)
+when it fails to replicate in some random half-split of each channel's
+respondents/models (matched |cos| < .9 in at least one of 10 splits;
+scripts/joint_diag_noise.py). On the n = 46 ENACT / 56 JUDGE rosters: axes 1-4
+and 6 replicate in every split (min >= .96); axis 5 (compound words,
+REPRESENT-only) fails in 1 of 10 (median .97, min .07); axis 7 (physical vs
+character) fails in most (median .79). Why not K=6: the fit is not convex and
+the weak axes are near-degenerate, so which one takes slot 6 depends on the
+start (eigen init -> slim/slender, loss 1.140; Oct axes -> well-to-do, 1.125).
+At K=7 both are in. Names come from the Oct K=7 fit, matched by |cos| (NAMES
+below), and carried to any other fit by matching (|cos| >= .9), with signs aligned.
 
 Units (rgb 2026-10-18): percent of item variance, the PC1 table's convention
 (pkit.channels.SHARE_DIAG: unit diagonal for all five since 2026-10-18), via
@@ -33,8 +41,8 @@ the others are named in VARIANT_NAMES.
 fitted channels, set off by whitespace; scored on the fixed axes, not in the fit.
 Writes fig_joint_axes_ips.
 
-Usage: .venv/bin/python scripts/fig_joint_axes.py [--k 6] [--drop REPRESENT] [--ips]
-(--k 7 writes fig_joint_axes_k7, the previous main figure.)
+Usage: .venv/bin/python scripts/fig_joint_axes.py [--k 7] [--drop REPRESENT] [--ips]
+(--k 6 writes fig_joint_axes_k6, the previous main figure.)
 """
 import argparse
 import json, os
@@ -47,7 +55,7 @@ from matplotlib.patches import Patch, Rectangle
 import pkit
 from pkit import channels as C, jointdiag as J
 
-ap = argparse.ArgumentParser(); ap.add_argument("--k", type=int, default=6)
+ap = argparse.ArgumentParser(); ap.add_argument("--k", type=int, default=7)
 ap.add_argument("--drop", nargs="*", default=[])
 ap.add_argument("--ips", action="store_true",
                 help="add ipsatized Human/Self, scored on the fixed axes (not in the fit)")
@@ -58,7 +66,7 @@ args = ap.parse_args()
 SUF = "".join(f"_no{c}" for c in args.drop)
 REF = "results/persona_vectors/joint_diag/joint_diag_k7"       # where the names live
 SRC = f"results/persona_vectors/joint_diag/joint_diag_k{args.k}" + SUF
-OUT = ("results/persona_vectors/figs/fig_joint_axes" + ("" if args.k == 6 else f"_k{args.k}") + SUF
+OUT = ("results/persona_vectors/figs/fig_joint_axes" + ("" if args.k == 7 else f"_k{args.k}") + SUF
        + ("_ips" if args.ips else ""))
 z = np.load(SRC + ".npz", allow_pickle=True)
 Q, W, labels = z["Q"], z["W"], [str(s) for s in z["labels"]]
@@ -87,9 +95,22 @@ XPOS = np.array([t + (GAP if t >= NFIT else 0) for t in range(len(CH))])
 SH = np.clip(np.array(SH), 0, None); OWNK = np.array(OWNK)        # T x K; JUDGE -0.000 clipped
 
 # descriptive names (rgb may rename); poles oriented so the first-named pole reads first
-NAMES = ["Evaluation", "Generic vs. behavioral", "Bold vs. ordinary", "Serious vs. playful",
-         "Sensitive vs. shallow", "Compound vs. simple words", "Physical vs. character"]
-FLIP = [True, False, False, False, False, False, False]   # axis 1: kind pole first
+# names were given on the Oct K=7 fit (pre_2026-12-20/, five channels, ENACT 10 / JUDGE 12);
+# matched to the current K=7 reference by |cos| (all >= .99; axes 5/6 swapped 2026-12-20)
+_NAMES_OCT = ["Evaluation", "Generic vs. behavioral", "Bold vs. ordinary", "Serious vs. playful",
+              "Sensitive vs. shallow", "Compound vs. simple words", "Physical vs. character"]
+_perm, _cos = J.match(np.load(REF + ".npz", allow_pickle=True)["Q"],
+                      np.load("results/persona_vectors/joint_diag/pre_2026-12-20/joint_diag_k7.npz")["Q"])
+assert min(_cos) >= 0.9 and len(set(_perm)) == len(_perm), (_perm, _cos)
+NAMES = [_NAMES_OCT[k] for k in _perm]
+FLIP = [nm == "Evaluation" for nm in NAMES]   # axis 1: kind pole first
+# replication stars (five-channel K=7 only): fails in at least one half-split
+STAR = [False] * K; STAR_NOTE = None
+if args.k == 7 and not SUF:
+    _nz = json.load(open("results/persona_vectors/joint_diag/joint_diag_noise_k7.json"))
+    STAR = [m < 0.9 for m in _nz["cos_min"]]
+    STAR_NOTE = ("\u2021fails in some of " + f"{_nz['splits']} random half-splits of each channel's members (matched |cos| < .9)\nmedian / min |cos|: "
+                 + "; ".join(f"axis {k + 1} {_nz['cos_median'][k]:.2f} / {_nz['cos_min'][k]:.2f}" for k in range(K) if STAR[k]) + ")")
 VARIANT_NAMES = {"_noREPRESENT": {4: "Glamorous vs. blunt", 5: "Physical vs. damning",
                                   6: "Easygoing vs. controlling"}}   # 0-based new-axis index
 if SRC != REF:   # carry names/signs over from the K=7 five-channel fit where the axis matches
@@ -153,7 +174,7 @@ for k in range(K):
     p, n_ = poles(k)
     axa.add_patch(Rectangle((-0.5 - 0.16, k - 0.32), 0.1, 0.64, color=PAL[k], clip_on=False,
                             transform=axa.transData))
-    axa.text(-0.75, k - 0.13, f"{k + 1}  {NAMES[k]}", ha="right", va="center", fontsize=9,
+    axa.text(-0.75, k - 0.13, f"{k + 1}  {NAMES[k]}" + ("\u2021" if STAR[k] else ""), ha="right", va="center", fontsize=9,
              color=INK, fontweight="bold")
     axa.text(-0.75, k + 0.2, f"{p}  /  {n_}", ha="right", va="center", fontsize=7, color=MUTED)
 fig.text(0.015, 0.95, "(a) percent of each channel's variance on each shared axis", fontsize=10, ha="left", va="top")
@@ -191,6 +212,11 @@ cax.set_title("percent of variance (square-root scale)", fontsize=7.5, color=MUT
 
 fig.subplots_adjust(left=0.30, right=0.98, top=0.86, bottom=0.15)
 fig.text(axb.get_position().x0 - 0.06, 0.95, "(b) each channel's variance, by axis", fontsize=10, ha="left", va="top")
+if STAR_NOTE:
+    if args.ips:   # the ips note takes the left slot at .035
+        fig.text(axa.get_position().x0, 0.058, STAR_NOTE, ha="left", va="bottom", fontsize=7, color=MUTED)
+    else:
+        fig.text(axa.get_position().x0, 0.012, STAR_NOTE, ha="left", va="bottom", fontsize=7, color=MUTED)
 if args.ips:
     fig.text(axa.get_position().x0, 0.035, r"$^{\dagger}$ipsatized (each respondent's profile z-scored); scored on the fixed axes, not in the fit",
              ha="left", fontsize=7, color=MUTED)

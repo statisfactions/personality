@@ -6795,3 +6795,78 @@ Predictions (registered 2026-12-20, nothing run):
 
 Cheapest first step: word2vec on one open trace set vs size-matched web text,
 compared on the 525 adjectives against the existing GloVe baseline.
+
+## BOOKMARKED (2026-12-20, rgb: "good planning, bookmark it") — the lexical hypothesis as the paper's tie-together
+
+statisfactions' RQ1 (similarity structure of adjectives within models) and RQ2
+(correlation structure across models' trait profiles) are the two halves of the
+lexical hypothesis: the structure of personality language mirrors the structure
+of individual differences. In humans the halves coincide; in LLMs we can
+measure them separately. Candidate claim: models have the full lexicon (RQ1:
+JUDGE ~.82 vs HUMAN, survives top removal) but occupy a sliver of the space it
+describes (RQ2: SELF varies mainly in amplitude, PR 15 vs 24 at matched n;
+default axis ~80% desirability + shared serious/professional lean; individual
+signal small, ~half family). Maps onto statisfactions' two objects
+(person-attribution = RQ1, persona system = RQ2). Pitch to him as RQ3 ("do
+RQ1 and RQ2 agree?"), not a reframe of his RQs. Either outcome is a paper.
+
+rgb (2026-12-20): the lexical gamble is that words capture the variance in
+behavior, with no perpendicular dimension; "mostly true for humans, but
+probably not entirely", "could easily be false for models". And: the
+dimensions beyond the Big Five are almost certainly real, just not stable in
+ordering or direction. Mechanism: near-degenerate eigenvalues rotate
+eigenvectors within a stable subspace (Davis-Kahan; North et al. 1982); item-
+pool density also sets ordering. So compare spectra + stable subspaces, not
+factor lists.
+
+Planned analyses (none run; register predictions before running):
+1. RQ1-vs-RQ2 congruence: each model's within-model matrix vs the cohort's
+   across-model profile matrix, raw and desirability-removed, matched n,
+   against the human version (human "language" half: encoder/GloVe proxy
+   unless human similarity-rating data turn up).
+2. Perpendicular-dimension span test: fraction of the default-assistant axis
+   inside the span of the 525 ENACT adjective directions (ridge; ENACT effdim
+   ~10), vs nulls (random vectors; covariance-matched vectors; random ~.15 at
+   d~3500). Draft prediction: mostly inside (desirability), perpendicular part
+   well above null, shared across models, format/register-linked.
+3. Subspace stability: bootstrap over respondents and over adjectives;
+   principal angles between k-dim subspaces; largest k reproducing above
+   null, per channel. Also check whether W14's "2-factor evaluative core" was
+   tested per factor or per subspace.
+4. Exploratory: cross-model behavioral variance on non-personality tasks
+   (MT-bench texts) predicted by SELF/JUDGE/ENACT profiles (n=46, thin).
+rgb's bet to log if wanted: lexical gamble mostly true for humans, false for models.
+Refs: Saucier & Goldberg 1998 "What is beyond the Big Five?"; Mõttus nuances.
+
+## ADOPTED (2026-12-20, rgb: "cover the remaining todos to fully incorporate the enact runs") — ENACT paper roster = ENACT_GATED (n = 46); joint axes K = 7 with marked axes
+
+- pkit.channels.ENACT_ROSTER = ENACT_GATED (was the 10). scripts/enact_roster_compare.py
+  (results/persona_vectors/enact_roster_compare.json; JUDGE at 56), n10 -> n20 -> n46:
+  ENACT vs HUMAN raw .733/.748/.758, level .752/.767/.776, top-removed .536/.539/.550;
+  vs JUDGE level .800/.809/.810; vs SELF level .651/.681/.695; PC1 share .296/.307/.296,
+  PC1 half-split .970/.990/.996; residual PR 9.6/10.2/10.3; cohort split-half
+  .951/.977/.989. No outlier: per-model r with the LOO mean .746 (Falcon3-3B) to .961
+  (Ministral-8B); the original member gemma3 is .773.
+- Joint axes refit on the new rosters (ENACT 46, JUDGE 56). K=7 axes = the Oct K=7
+  axes (|cos| >= .99), axes 5/6 swap order. Noise check (joint_diag_noise.py, 10
+  half-splits): axes 1-4, 6 replicate in every split (min >= .96); axis 5 (compound
+  words, REPRESENT-only) fails 1 of 10 (median .97, min .07); axis 7 (physical vs
+  character) median .79, min .50.
+- NON-CONVEXITY (rgb: "oh, we're not convex?"): no. The K=6 eigen-init lands in a
+  worse basin (loss 1.1396, slot 6 = slim/slender, the non-replicating axis) than a
+  warm start from the Oct axes (1.1254, slot 6 = well-to-do). Random inits mostly
+  stall at 1.19-1.69 within 500 iters. The weak axes are near-degenerate, so which
+  one takes the last slot depends on the start. joint_diag_channels.py now takes
+  --init (warm starts); stored K=6 is the warm-start fit. K=7 eigen and warm starts
+  agree (1.0749). K=8 splits the weak tail differently again (busy/young/short;
+  glamorous/handsome).
+- Figure (rgb: "leave more axes in, with asterisks"): fig_joint_axes now K=7; axes
+  failing any half-split carry a double dagger (* already means not-PSD on Judge),
+  footnote gives median/min |cos|. Names matched to the Oct K=7 fit by |cos|
+  (anchor words failed: "rude" loads most on axis 5). Old K=6 figure ->
+  fig_joint_axes_k6. Paper caption (_04-overall-results.qmd) still says K = 6:
+  rgb's text.
+- Slides Default Enact panel now on ENACT_ROSTER (46; was 49 minus 2). P25 stays
+  graded on its 47 (Qwen2.5-1.5B included); not rerun.
+- Paper data rebuilt (results/paper_data, 219 files; enact/ = 46 + metas, joint_diag
+  k6 + k7); cohort table E on 46 rows. HF upload + dvc update NOT yet done.

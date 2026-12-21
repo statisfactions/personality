@@ -10,7 +10,8 @@ Part 2 (model personalities): Human | Self | Default Enact
   profile, cos(default_perp, adjective_perp) over the 525 (mean direction
   projected out; scripts/default_axis_grids.py), treated like SELF: models
   as respondents, rows centered, correlated across models (2026-12-13; was
-  a placeholder). Phi-3-medium and Qwen2.5-0.5B excluded (non-/weak enactors).
+  a placeholder). Models: the gated ENACT roster (n = 46; 2026-12-20, was
+  the 49 minus Phi-3-medium and Qwen2.5-0.5B).
 
 Usage: .venv/bin/python scripts/fig_slides_strips.py [--out ../personality-paper/figures/slides]
 """
@@ -39,9 +40,8 @@ edges = [0] + list(breaks) + [44]
 band = [max(cl[lo:hi], key=lambda c: len(c["members"]))["label"] for lo, hi in zip(edges[:-1], edges[1:])]
 N = {c: (None if mem[c][2] is None else len(mem[c][2])) for c in chn.CHANNELS}
 _z = np.load(Path(__file__).resolve().parents[1] / "results/persona_vectors/default_axis_profiles.npz")
-_FLAG = {"microsoft_Phi-3-medium-4k-instruct", "Qwen_Qwen2.5-0.5B-Instruct"}
 assert list(_z["adjectives"]) == list(labels)
-_X = np.array([_z[f"perp__{m}"] for m in _z["models"] if m not in _FLAG])
+_X = np.array([_z[f"perp__{m}"] for m in chn.ENACT_ROSTER])
 LV["DEFAULT"] = chn.level_removed("SELF", "respondents", _X)  # row-center, correlate across models
 G["DEFAULT"] = chn.blockify(LV["DEFAULT"]); N["DEFAULT"] = len(_X)
 V = 0.6
