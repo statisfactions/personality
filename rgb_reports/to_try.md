@@ -6761,3 +6761,37 @@ level, .6133 -> .6140 top-removed; PC1 share .1725 -> .1714). Anything
 saying "57" (paper_notes, paper text, memory) should read 56.
 build_paper_cohort.py now asserts no duplicate repos in the JUDGE roster,
 and the appendix table's J/E come from pkit's analysis rosters.
+
+## FILED (2026-12-20, rgb) — does a deliberately simple geometry drift in CoT text? (sidequest, paper 2+)
+
+rgb: LLM language is mostly pretraining, so REPRESENT looks like GloVe/word2vec;
+but there is a vast amount of CoT, and CoT has been shown to drift from human
+language. Would a word2vec-style geometry shift over time?
+
+Two separate questions. (a) Model internals: does RLVR move trait-adjective
+REPRESENT? (b) Corpus: train a simple static embedding on CoT text vs matched
+web text, and across generations/time. (b) is the cleaner version.
+
+Sources: open trace sets (R1 distillation sets, OpenThoughts, open-r1
+Mixture-of-Thoughts, s1; dated, source model known); our own thinking-model
+traces (check whether the RT runs saved think text); RL checkpoints where
+released (OLMo likeliest); post-2023 web as the feedback loop (cf. Kobak et al.
+excess vocabulary). Method: diachronic embeddings (Hamilton et al. 2016),
+orthogonal Procrustes, anchor-word displacement.
+
+Traps: corpus size (subsample web to the same token count, bootstrap reruns);
+frequency (trait adjectives are rare in CoT; frequency floor or
+frequency-matched null). Reliability before validity.
+
+Predictions (registered 2026-12-20, nothing run):
+- C1. RLVR barely moves trait-adjective REPRESENT (base→instruct ladder: merge
+  pretraining-fixed); |Δ| in congruence with HUMAN < .03 vs the instruct parent.
+- C2. Repurposed CoT words (o3-style "watchers", "vantage", "illusions")
+  move far more than trait adjectives in a CoT-trained static embedding.
+- C3. Evaluative adjectives in CoT reorganize toward self-monitoring/policy
+  use (careful, honest, helpful as policy words); the CoT embedding's
+  adjective geometry correlates MORE with the default-assistant-axis profile
+  than web-trained GloVe does.
+
+Cheapest first step: word2vec on one open trace set vs size-matched web text,
+compared on the 525 adjectives against the existing GloVe baseline.
