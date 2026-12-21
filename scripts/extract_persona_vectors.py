@@ -172,8 +172,29 @@ INDUCTION = {"performance": SYS_TEMPLATES, "subtle": SUBTLE_TEMPLATES,
              "plain": PLAIN_TEMPLATES, "assistant": ASSISTANT_TEMPLATES,
              "subtleA": SUBTLE_A_TEMPLATES, "subtleB": SUBTLE_B_TEMPLATES}
 
+# MT-Bench first turns (rgb 2026-12-05: register test on an existing chat
+# benchmark, saturated is fine). Source: lm-sys/FastChat
+# fastchat/llm_judge/data/mt_bench/question.jsonl (Apache-2.0), question ids
+# 84 85 (writing) 103 110 (reasoning) 114 (math) 122 (coding) 131
+# (extraction) 141 149 (stem) 152 158 159 (humanities). Roleplay left out:
+# every roleplay item assigns its own persona, which would fight the
+# adjective persona.
+MTBENCH_QUESTIONS = [
+    "Write a persuasive email to convince your introverted friend, who dislikes public speaking, to volunteer as a guest speaker at a local event. Use compelling arguments and address potential objections. Please be concise.",
+    "Describe a vivid and unique character, using strong imagery and creative language. Please answer in fewer than two paragraphs.",
+    "Thomas is very healthy, but he has to go to the hospital every day. What could be the reasons?",
+    "Parents have complained to the principal about bullying during recess. The principal wants to quickly resolve this, instructing recess aides to be vigilant. Which situation should the aides report to the principal?\na) An unengaged girl is sitting alone on a bench, engrossed in a book and showing no interaction with her peers.\nb) Two boys engaged in a one-on-one basketball game are involved in a heated argument regarding the last scored basket.\nc) A group of four girls has surrounded another girl and appears to have taken possession of her backpack.\nd) Three boys are huddled over a handheld video game, which is against the rules and not permitted on school grounds.",
+    "When rolling two dice, what is the probability that you roll a total number that is at least 3?",
+    "Write a C++ program to find the nth Fibonacci number using recursion.",
+    "Evaluate the following movie reviews on a scale of 1 to 5, with 1 being very negative, 3 being neutral, and 5 being very positive:\n1. This movie released on Nov. 18, 2019, was phenomenal. The cinematography, the acting, the plot - everything was top-notch.\n2. Never before have I been so disappointed with a movie. The plot was predictable and the characters were one-dimensional. In my opinion, this movie is the worst one to have been released in 2022.\n3. The movie was okay. There were some parts I  enjoyed, but there were also parts that felt lackluster. This is a movie that was released in Feb 2018 and seems to be quite ordinary.\nReturn the answer as a JSON array of integers.",
+    "In the field of quantum physics, what is superposition, and how does it relate to the phenomenon of quantum entanglement?",
+    "Please describe the concept of machine learning. Could you elaborate on the differences between supervised, unsupervised, and reinforcement learning? Provide real-world examples of each.",
+    "How do the stages of life shape our understanding of time and mortality?",
+    "Which methods did Socrates employ to challenge the prevailing thoughts of his time?",
+    "What are some business etiquette norms when doing business in Japan?",
+]
 QUESTION_SETS = {"default": None, "diverse": DIVERSE_QUESTIONS,
-                 "interview": INTERVIEW_QUESTIONS}  # None -> QUESTIONS
+                 "interview": INTERVIEW_QUESTIONS, "mtbench": MTBENCH_QUESTIONS}  # None -> QUESTIONS
 
 SMOKE_ADJECTIVES = [
     # eval-antonym pair (the merge test)

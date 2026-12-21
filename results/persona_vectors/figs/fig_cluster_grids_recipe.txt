@@ -15,9 +15,9 @@ JUDGE: per-model tom_likely EV matrix B -> pairs-only potential psi ->
   level pinned to medP=.5 -> implied phi (EV/8 map), CLIPPED to [-1, 1]
   (an implied phi outside the coefficient's range marks an incoherent
   implied joint; affects 4-5% of entries for Aya and Qwen-3B, <0.3%
-  elsewhere); mean (n=12).
+  elsewhere); mean (n=56).
 ENACT: per-model persona vectors, meta massive dims winsorized;
-  column-centered cosine; zero diagonal; mean (n=10).
+  column-centered cosine; zero diagonal; mean (n=46).
 Rows: LEVEL REMOVED = the channel's native coefficient (r, cosine, phi)
   with level removed where it lives (below). LEVEL & TOP REMOVED = that, then the
   largest eigencomponent

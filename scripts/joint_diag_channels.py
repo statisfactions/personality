@@ -39,6 +39,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--k", type=int, default=8)
 ap.add_argument("--iters", type=int, default=500)
 ap.add_argument("--seeds", type=int, default=4)
+ap.add_argument("--init", nargs="*", default=[], help="extra warm starts: npz files with a Q of the same K")
 ap.add_argument("--out", default="results/persona_vectors/joint_diag")
 ap.add_argument("--drop", nargs="*", default=[], help="channels to leave out (outputs get a _no<CH> suffix)")
 args = ap.parse_args()
@@ -61,6 +62,9 @@ w_step, fit = J.weights, (lambda Q0: J.fit(S, Q0, args.iters))
 rng = np.random.default_rng(0)
 # init 0: top-K eigenvectors of the summed (sign-agnostic: summed squares) matrices
 inits = [J.sumsq_axes(S, args.k)] + [np.linalg.qr(rng.standard_normal((n, args.k)))[0] for _ in range(args.seeds)]
+# warm starts (2026-12-20): on the n = 46 / 56 rosters the eigen init lands in a worse
+# K=6 basin (loss 1.140, axis 6 = slim/slender) than the Oct axes do (1.125, axis 6 = well-to-do)
+inits += [np.load(p)["Q"] for p in args.init]
 fits = [fit(Q0) for Q0 in inits]
 for i, (_, _, f, its) in enumerate(fits):
     print(f"init {i}: loss {f:.5f} ({its} iters)")

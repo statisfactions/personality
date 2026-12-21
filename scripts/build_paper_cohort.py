@@ -21,6 +21,19 @@ import json
 import os
 
 import hf_logprobs as hf
+from pkit import channels as pk_channels, roster as pk_roster
+
+
+def _repo(stem):
+    return pk_roster.MODELS.get(stem) or hf.MODELS.get(stem) or stem.replace("_", "/", 1)
+
+
+# J and E mark membership in the channel's ANALYSIS roster (pkit), not mere
+# capture, so the table follows roster decisions (2026-12-15: JUDGE = the 56
+# under the digit-mass rule; ENACT = pkit's default ENACT_ROSTER)
+JUDGE_REPOS = {_repo(s) for s in pk_channels.JUDGE_ROSTER}
+ENACT_REPOS = {_repo(s) for s in pk_channels.ENACT_ROSTER}
+assert len(JUDGE_REPOS) == len(pk_channels.JUDGE_ROSTER), "duplicate model in JUDGE_ROSTER"
 
 PAPER = os.path.expanduser("~/src/personality-paper")
 MANIFEST = "instruments/cohort100_manifest.json"
@@ -288,7 +301,7 @@ def cite_for(repo):
 SHOW_DEFAULT_ENACT = False
 
 
-def coverage(repo, alt=None, deep=False):
+def coverage(repo, alt=None):
     names = [repo.replace("/", "_")] + ([alt] if alt else [])
     pats = [("S", "results/adjectives/selfreport/{n}_self_full.json"),
             ("R", "results/adjectives/acts/{n}__pers.pt"),
@@ -297,9 +310,10 @@ def coverage(repo, alt=None, deep=False):
         pats.insert(2, ("D", "results/cohort100/default_enact/{n}_default.pt"))
     ch = [tag for tag, pat in pats
           if any(glob.glob(pat.format(n=n)) for n in names)]
-    if deep:            # cohort-10 program: JUDGE + persona ENACT captured
-        ch = [c for c in ch if c not in "JE"]
+    ch = [c for c in ch if c not in "JE"]
+    if repo in JUDGE_REPOS:
         ch.insert(min(2, len(ch)), "J")
+    if repo in ENACT_REPOS:
         ch.insert(min(3, len(ch)), "E")
     return "".join(ch)
 
@@ -327,7 +341,7 @@ def main():
             "name": e["name"], "repo": repo, "family": e["family"],
             "params_b": e["params_b"], "generation": e.get("generation", ""),
             "cohort": "deep+wide" if repo in deep_repos else "wide",
-            "channels": coverage(repo, deep=repo in deep_repos),
+            "channels": coverage(repo),
             "thinking": think_mode(e.get("flags", [])),
             "status": status, "cite": cite_for(repo)})
     DEEP_META = {  # family, params_b, generation for standing-cohort rows
@@ -346,7 +360,7 @@ def main():
         rows.append({
             "name": short, "repo": repo, "family": fam,
             "params_b": pb, "generation": gen,
-            "cohort": "deep+wide", "channels": "SRJE", "thinking": "none",
+            "cohort": "deep+wide", "channels": coverage(repo, alt=short), "thinking": "none",
             "status": "ok", "cite": cite_for(repo)})
     for short, (repo, fam, pb, gen, flags) in EXTRA_WIDE.items():
         rows.append({
@@ -421,7 +435,8 @@ def main():
     lines = render_pipe(["Model", "Gen", "Channels", "Think", "Status",
                          "Citation"], body, cap=[0, 0, 0, 0, 0, 26])
     chan_legend = ("Channels: S = SELF, R = REPRESENT, J = JUDGE, E = persona "
-                   "ENACT, T = thinking-mode SELF arm"
+                   "ENACT, T = thinking-mode SELF arm; J and E mark the models "
+                   "in that channel's analysis roster"
                    + (", D = default-persona rollouts" if SHOW_DEFAULT_ENACT
                       else "") + ". ")
     lines.append("\n: The wide cohort. " + chan_legend + "Status: excluded/flagged "

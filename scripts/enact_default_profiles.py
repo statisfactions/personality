@@ -3,6 +3,7 @@ the assistant must move to enact each adjective (D), how far in units of
 its own question-to-question variation (S), and the Def-2 cosine profile
 (c). Reliability across rollout halves, correlations with the model's own
 SELF EVs and with human desirability, cross-model agreement.
+Extended 2026-12-05 to the pda_wide models (20 total).
 Usage: .venv/bin/python scripts/enact_default_profiles.py
 """
 import glob, json, os
@@ -15,12 +16,16 @@ H = chn.channel_matrices(labels)["HUMAN"]; w, v = np.linalg.eigh(H); t = v[:, np
 S_all, s_names = chn.self_members(labels); S_all = np.asarray(S_all, float)
 rng = np.random.default_rng(0)
 rows = {}; profiles = {}
-for p in sorted(glob.glob("results/persona_vectors/*_pda.pt")):
+# cohort-10 (acts inside *_pda.pt) + the pda_wide models (acts in *_pda_acts.pt), 2026-12-05
+SRC = [(p, None) for p in sorted(glob.glob("results/persona_vectors/*_pda.pt"))] + \
+      [(p, p.replace("_pda.pt", "_pda_acts.pt")) for p in sorted(glob.glob("results/persona_vectors/pda_wide/*_pda.pt"))]
+for p, acts_pt in SRC:
     short = os.path.basename(p).replace("_pda.pt", "")
     if short.endswith("Base") or "backfill" in short: continue
-    b = torch.load(p, map_location="cpu", weights_only=False)
-    rep = b["report"]; mid = rep["mid_layer"]; li = b["acts_layers"].index(mid); mass = np.asarray(rep["massive_dims"], int)
-    acts = b["acts"]; adjs = [a for a in rep["adjectives"] if a in acts and a.lower() in labels]
+    b = torch.load(p, map_location="cpu", weights_only=False, mmap=True)
+    rep = b["report"]; mid = rep["mid_layer"]; li = list(b["acts_layers"]).index(mid); mass = np.asarray(rep["massive_dims"], int)
+    acts = b["acts"] if acts_pt is None else torch.load(acts_pt, map_location="cpu", weights_only=False, mmap=True)
+    adjs = [a for a in rep["adjectives"] if a in acts and a.lower() in labels]
     if "__default__" not in acts or len(adjs) < 500: print(short, "skipped: no default or few adjectives"); continue
     def mid_acts(key): return measures.winsorize(np.asarray(acts[key][:, li, :], np.float32).astype(np.float64), mass)
     D0 = mid_acts("__default__"); mu0 = D0.mean(0); R = len(D0); half = rng.permutation(R)
@@ -37,7 +42,7 @@ for p in sorted(glob.glob("results/persona_vectors/*_pda.pt")):
     idx = [labels.index(a.lower()) for a in adjs]
     for name, vec in [("D", D), ("S", S), ("c", c)]:
         full = np.full(n, np.nan); full[idx] = vec; profiles.setdefault(name, {})[short] = full
-    repo_tail = roster.MODELS.get(short, short).split("/")[-1]
+    repo_tail = roster.MODELS.get(short, short.split("_", 1)[-1]).split("/")[-1]
     ev = S_all[s_names.index(repo_tail)] if repo_tail in s_names else None
     ok = np.isfinite(profiles["D"][short]) & (np.isfinite(ev) if ev is not None else True)
     def r(x, y): return np.corrcoef(x[ok], y[ok])[0, 1]

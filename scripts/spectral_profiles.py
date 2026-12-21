@@ -16,19 +16,21 @@ from pkit import channels as chn, measures
 labels = pkit.load.adjectives(); n = len(labels)
 CH = chn.CHANNELS
 mats, mem = chn.channel_matrices(labels, with_members=True)
-lev = {c: chn.level_removed(c, mem[c][0], mem[c][1]) for c in CH}
-res = {c: chn.residual(c, mem[c][0], mem[c][1]) for c in CH}
+# as is (rgb 2026-12-08): every stage keeps its diagonal for spectral work
+lev = {c: chn.level_removed(c, mem[c][0], mem[c][1], keep_diag=True) for c in CH}
+res = {c: chn.residual(c, mem[c][0], mem[c][1], keep_diag=True) for c in CH}
+mats = {c: chn.as_is(mats[c]) for c in CH}
 
 
-def spectrum(S, c):
-    """Shares and PR with the diagonal convention of pkit.channels.SHARE_DIAG
-    (rgb 2026-10-11): unit diagonal (percent of item variance) for the
-    correlation/cosine channels, positive zero-diagonal spectrum for JUDGE.
-    Also returns the former zero-diagonal positive-part PR for comparison."""
-    w = np.sort(np.linalg.eigvalsh(chn._zero_diag(S)))[::-1]
-    sh = chn.spectrum_share(w, chn.SHARE_DIAG[c]); p = sh[sh > 0]
-    p0 = w[w > 0]
-    return w, sh, 1.0 / (p ** 2).sum(), p0.sum() ** 2 / (p0 ** 2).sum()
+def spectrum(S, c, total=None):
+    """Spectrum of the similarity matrix AS IS (diagonal kept, rgb
+    2026-12-08): shares = eigenvalue / trace (percent of item variance), PR
+    = (sum w)^2 / sum w^2. Also returns the former zero-diagonal
+    positive-part PR for comparison."""
+    w = np.sort(np.linalg.eigvalsh(S))[::-1]
+    sh = w / (total if total is not None else np.trace(S))   # residual: over the level trace
+    w0 = np.sort(np.linalg.eigvalsh(chn._zero_diag(S)))[::-1]; p0 = w0[w0 > 0]
+    return w, sh, w.sum() ** 2 / (w ** 2).sum(), p0.sum() ** 2 / (p0 ** 2).sum()
 
 
 def horn_k(X, n_perm=20, seed=0):
@@ -47,7 +49,7 @@ rows = {}
 for c in CH:
     kind, X, _ = mem[c]
     for stage, S in [("similarity", mats[c]), ("level-removed", lev[c]), ("residual", res[c])]:
-        w, sh, pr, pr0 = spectrum(S, c); rows[(c, stage)] = sh
+        w, sh, pr, pr0 = spectrum(S, c, np.trace(lev[c]) if stage == "residual" else None); rows[(c, stage)] = sh
         hk = ""
         if kind == "respondents" and stage != "residual":
             Xs = np.asarray(X, float) if stage == "similarity" else np.asarray(X, float) - np.asarray(X, float).mean(1, keepdims=True)

@@ -77,36 +77,76 @@ def double_center(S):
 LEVEL = {"HUMAN": "rows", "SELF": "rows", "REPRESENT": "none", "ENACT": "none", "JUDGE": "double"}
 
 
-def level_removed(channel, kind, X):
-    """Cohort 525 matrix with the channel's level removed (see LEVEL)."""
+def _unit_diag(S):
+    S = np.array(S, float)
+    np.fill_diagonal(S, 1.0)
+    return S
+
+
+def level_removed(channel, kind, X, keep_diag=False):
+    """Cohort 525 matrix with the channel's level removed (see LEVEL).
+    keep_diag=False (default): zero diagonal, for off-diagonal (Mantel)
+    comparison. keep_diag=True: the similarity matrix AS IS, for anything
+    spectral (rgb 2026-12-08): unit diagonal for correlations and cosines;
+    for JUDGE, phi with its unit diagonal, then Gower-centered without
+    re-zeroing (J S J keeps its own, non-constant diagonal)."""
     how = LEVEL[channel]
     if how == "rows":
         assert kind == "respondents"
         X = np.asarray(X, float)
-        return cohort_matrix(kind, X - X.mean(1, keepdims=True))
-    S = cohort_matrix(kind, X)
-    return double_center(S) if how == "double" else S
+        S = cohort_matrix(kind, X - X.mean(1, keepdims=True))
+    else:
+        S = cohort_matrix(kind, X)
+    if not keep_diag:
+        return double_center(S) if how == "double" else S
+    S = _unit_diag(S)
+    if how == "double":
+        n = len(S); Jm = np.eye(n) - np.ones((n, n)) / n
+        return Jm @ S @ Jm
+    return S
 
 
-def residual(channel, kind, X):
-    """Level removed, then the largest eigencomponent removed."""
+def residual(channel, kind, X, keep_diag=False):
+    """Level removed, then the top eigencomponent of the as-is matrix
+    (diagonal included) removed. Zero diagonal unless keep_diag.
+    (Before 2026-12-08: the top component of the zero-diagonal matrix,
+    residual_legacy; same eigenvector for unit-diagonal channels, but it
+    under-removed by v_i v_j off the diagonal, and for JUDGE the vector
+    itself differed.)"""
+    R = measures.remove_top(level_removed(channel, kind, X, keep_diag=True))
+    return R if keep_diag else _zero_diag(R)
+
+
+def residual_legacy(channel, kind, X):
+    """Pre-2026-12-08 residual: top component of the zero-diagonal matrix."""
     return _zero_diag(measures.remove_pc1(level_removed(channel, kind, X)))
 
 
-def channel_level_removed(labels=None, mem=None):
+def channel_level_removed(labels=None, mem=None, keep_diag=False):
     """Dict of the five level-removed cohort matrices (the summary figures'
     first row, rgb 2026-10-10; the raw native coefficients stay available
-    from channel_matrices for the SELF section's messiness)."""
+    from channel_matrices for the SELF section's messiness). keep_diag: as is,
+    for spectral work (see level_removed)."""
     labels = labels or load.adjectives()
     mem = mem or {c: members(c, labels) for c in CHANNELS}
-    return {c: level_removed(c, mem[c][0], mem[c][1]) for c in CHANNELS}
+    return {c: level_removed(c, mem[c][0], mem[c][1], keep_diag) for c in CHANNELS}
 
 
-def channel_residuals(labels=None, mem=None):
+def channel_residuals(labels=None, mem=None, keep_diag=False):
     """Dict of the five residual matrices (adopted recipe)."""
     labels = labels or load.adjectives()
     mem = mem or {c: members(c, labels) for c in CHANNELS}
-    return {c: residual(c, mem[c][0], mem[c][1]) for c in CHANNELS}
+    return {c: residual(c, mem[c][0], mem[c][1], keep_diag) for c in CHANNELS}
+
+
+def as_is(M):
+    """A matrix for spectral work: unchanged if it carries a diagonal; a
+    zero-diagonal correlation/cosine matrix gets its unit diagonal back.
+    (Exact for every channel except a zero-diagonal level-removed JUDGE,
+    whose Gower diagonal is not constant: pass level_removed(...,
+    keep_diag=True) for that.)"""
+    M = np.array(M, float)
+    return _unit_diag(M) if np.allclose(np.diag(M), 0) else M
 
 
 # ---- members ---------------------------------------------------------------
@@ -143,41 +183,184 @@ def represent_members(labels=None, core_sd=CORE_SD):
 # The JUDGE roster is explicit (2026-10-18): the wide-roster JUDGE chain writes
 # into the same directory, with partial checkpoints under the final filename,
 # so a glob would pull new (and half-filled) models into the paper's channel
-# mid-run. Adding the wide models is a deliberate step (cf. ENACT pda_wide).
-JUDGE_ROSTER = ("Aya", "FalconMamba", "Gemma", "Gemma12", "Gemma27", "Gemma4",
-                "Llama", "Llama8", "Phi4", "Qwen", "Qwen32", "Qwen7")
+# mid-run. Adding models is a deliberate step.
+JUDGE_ROSTER_12 = ("Aya", "FalconMamba", "Gemma", "Gemma12", "Gemma27", "Gemma4",
+                   "Llama", "Llama8", "Phi4", "Qwen", "Qwen32", "Qwen7")
+# Inclusion rule (rgb 2026-12-05; paper_notes Judge): median digit mass at the
+# read position >= .5, in the original run or the prefill rerun (_pf, used
+# when it exists). 57 in (56 after the 2026-12-15 dedupe below); excluded: R1-Distill-Llama-8B, stablelm-2-12b,
+# Mistral-Small-24B, aya-expanse-32b, gemma-2b-it, InternLM2.5/3, falcon-7b.
+# 2026-12-15: meta-llama_Llama-3.1-8B-Instruct removed: same model as Llama8 in
+# the 12 (two runs, r .95), so the roster double-counted it. 56 models.
+JUDGE_PREFILL = (
+    "HuggingFaceH4_zephyr-7b-beta", "Qwen_Qwen2.5-14B-Instruct", "Qwen_Qwen3-8B",
+    "THUDM_glm-4-9b-chat-hf", "allenai_OLMo-2-1124-13B-Instruct",
+    "deepseek-ai_DeepSeek-R1-Distill-Qwen-7B", "google_gemma-2-2b-it", "google_gemma-7b-it",
+    "lmsys_vicuna-7b-v1.5", "meta-llama_Llama-2-13b-chat-hf", "meta-llama_Llama-2-7b-chat-hf",
+    "meta-llama_Llama-3.2-1B-Instruct",
+    "meta-llama_Meta-Llama-3-8B-Instruct", "microsoft_Phi-3-medium-4k-instruct",
+    "microsoft_Phi-3-mini-4k-instruct", "microsoft_Phi-3.5-mini-instruct", "microsoft_phi-4",
+    "mistralai_Mistral-7B-Instruct-v0.1", "mistralai_Mistral-7B-Instruct-v0.3")
+JUDGE_WIDE = (
+    "01-ai_Yi-1.5-34B-Chat", "01-ai_Yi-1.5-6B-Chat", "01-ai_Yi-1.5-9B-Chat",
+    "CohereLabs_c4ai-command-r7b-12-2024", "HuggingFaceTB_SmolLM2-1.7B-Instruct",
+    "LGAI-EXAONE_EXAONE-3.5-7.8B-Instruct", "Qwen_Qwen1.5-7B-Chat", "Qwen_Qwen2-7B-Instruct",
+    "Qwen_Qwen2.5-0.5B-Instruct", "Qwen_Qwen2.5-1.5B-Instruct", "Qwen_Qwen3-14B",
+    "Qwen_Qwen3.8-27B", "allenai_Llama-3.1-Tulu-3-8B", "allenai_OLMo-2-0325-32B-Instruct",
+    "google_gemma-2-27b-it", "google_gemma-2-9b-it", "google_gemma-3-1b-it",
+    "ibm-granite_granite-3.1-8b-instruct", "ibm-granite_granite-3.3-8b-instruct",
+    "mistralai_Ministral-8B-Instruct-2410", "mistralai_Mistral-Nemo-Instruct-2407",
+    "nvidia_Llama-3.1-Nemotron-Nano-8B-v1", "tiiuae_Falcon3-10B-Instruct",
+    "tiiuae_Falcon3-3B-Instruct", "tiiuae_Falcon3-7B-Instruct")
+JUDGE_ROSTER = JUDGE_ROSTER_12 + JUDGE_PREFILL + JUDGE_WIDE
+
+
+def judge_path(stem):
+    """A roster model's tom_likely file: the prefill rerun if it exists."""
+    pf = paths.INTROSPECT / f"{stem}_tom_likely_dir_pf.npz"
+    return pf if pf.exists() else paths.INTROSPECT / f"{stem}_tom_likely_dir.npz"
 
 
 def judge_members(labels=None, phi_clip=PHI_CLIP, roster=JUDGE_ROSTER):
     """Per-model clipped implied-phi matrices (adopted cooking); returns (mats, names).
-    roster: model stems to include (None = every COMPLETE file in the directory)."""
+    roster: model stems (default: the 56 under the inclusion rule; JUDGE_ROSTER_12
+    for the pre-2026-12-05 channel)."""
     labels = labels or load.adjectives()
     mats, names = [], []
-    for p in sorted(glob.glob(str(paths.INTROSPECT / "*_tom_likely_dir.npz"))):
-        stem = os.path.basename(p).split("_tom_likely")[0]
-        if roster is not None and stem not in roster:
+    for stem in roster:
+        B = judge_B(judge_path(stem), labels)
+        if B is None:                                  # checkpoint of a running model
             continue
-        zj = np.load(p, allow_pickle=True)
-        if "n_pairs" in zj.files and int(zj["done"]) < int(zj["n_pairs"]):
-            continue                                   # checkpoint of a running model
-        ja = [str(a).lower() for a in zj["adjectives"]]
-        idx = [ja.index(l) for l in labels]
-        B = np.asarray(zj["B"], float)[np.ix_(idx, idx)]
-        psi = cooking.pairs_potential(B)
-        P = np.clip(np.exp(psi - np.median(psi) + np.log(0.5)), 0.01, 0.99)
-        phi = np.clip(cooking.implied_phi(cooking.EV2P(B), P), -phi_clip, phi_clip)
-        mats.append(_zero_diag(phi))
+        mats.append(judge_phi(B, phi_clip))
         names.append(stem)
     return np.array(mats), names
 
 
-def enact_members(labels=None):
-    """Per-model persona-vector cosine matrices; returns (mats, names)."""
+def judge_phi(B, phi_clip=PHI_CLIP):
+    """One model's tom_likely EV matrix -> clipped implied phi (adopted cooking:
+    pairs-only potential, level pinned to medP = .5, EV/8 map), zero diagonal."""
+    psi = cooking.pairs_potential(B)
+    P = np.clip(np.exp(psi - np.median(psi) + np.log(0.5)), 0.01, 0.99)
+    return _zero_diag(np.clip(cooking.implied_phi(cooking.EV2P(B), P), -phi_clip, phi_clip))
+
+
+def judge_B(path, labels=None):
+    """EV matrix B (row = premise "very a", col = target b) from a
+    *_tom_likely_dir*.npz, in label order; None if the run is incomplete."""
+    labels = labels or load.adjectives()
+    z = np.load(path, allow_pickle=True)
+    if "n_pairs" in z.files and int(z["done"]) < int(z["n_pairs"]):
+        return None
+    ja = [str(a).lower() for a in z["adjectives"]]
+    if not set(labels) <= set(ja):
+        return None
+    idx = [ja.index(l) for l in labels]
+    return np.asarray(z["B"], float)[np.ix_(idx, idx)]
+
+
+# ---- JUDGE floor ("never") response style (rgb 2026-11-30) ------------------
+# Some models answer "1 = very unlikely" for a whole band of merely-unlikely
+# pairs (zephyr, gemma-2-2b, Phi-3.5, Qwen1.5, granite: 13-26% of cells at
+# EV < 1.25, vs 0-2% for most). FLOOR_EV is the "never" threshold on the EV.
+FLOOR_EV = 1.25
+HUMAN_HI = 6      # "very a" on the 1-7 self-report scale (6-7: ~34% of responses)
+
+
+def human_conditional(labels=None, hi=HUMAN_HI):
+    """Human co-occurrence matching the tom_likely question: C[a, b] =
+    P(b >= hi | a >= hi) over ESCS respondents, observed (integer) responses
+    only (non-integers in the .por are imputed). Also returns N[a, b], the
+    respondents with a >= hi and b observed, and base[b] = P(b >= hi)."""
+    X = human_members(labels)
+    obs = np.isclose(X, np.round(X))
+    Hi = ((X >= hi) & obs).astype(float); O = obs.astype(float)
+    N = Hi.T @ O
+    with np.errstate(invalid="ignore", divide="ignore"):
+        C = (Hi.T @ Hi) / N
+    base = Hi.sum(0) / O.sum(0)
+    return C, N, base
+
+
+def judge_floor(B, thresh=FLOOR_EV):
+    """Share of off-diagonal cells a model answers at the floor (EV < thresh)."""
+    off = ~np.eye(len(B), dtype=bool) & np.isfinite(B)
+    return float(np.mean(B[off] < thresh))
+
+
+def judge_floor_table(paths_=None, labels=None, thresh=FLOOR_EV, unreal=0.20, min_n=30):
+    """Per-model floor index plus a realism check against human co-occurrence.
+    paths_: *_tom_likely_dir*.npz files (default: every complete one in
+    INTROSPECT, prefill reruns included). Columns:
+      floor        share of cells at EV < thresh ("never")
+      unreal       share of the floor cells where humans say otherwise:
+                   P(b >= 6 | a >= 6) >= `unreal` (with >= min_n very-a respondents)
+      human_p      median human conditional on the floor cells
+      lift         median human conditional / base rate of b, floor cells
+                   (< 1 = humans also show avoidance; ~1 = independent)
+      human_r      implied-phi congruence with level-removed HUMAN
+    """
+    import pandas as pd
+    labels = labels or load.adjectives()
+    paths_ = paths_ or sorted(glob.glob(str(paths.INTROSPECT / "*_tom_likely_dir*.npz")))
+    C, N, base = human_conditional(labels)
+    H = level_removed("HUMAN", "respondents", human_members(labels))
+    off = ~np.eye(len(labels), dtype=bool)
+    good = off & (N >= min_n) & np.isfinite(C)
+    rows = {}
+    for p in paths_:
+        if p.endswith("_smoke.npz"):
+            continue
+        B = judge_B(p, labels)
+        if B is None or np.isnan(B[off]).mean() > .01:
+            continue
+        name = os.path.basename(p).replace("_tom_likely_dir", "").replace(".npz", "")
+        fl = (B < thresh) & good
+        cf = C[fl]; lift = (C / base[None, :])[fl]
+        rows[name] = {"floor": judge_floor(B, thresh),
+                      "unreal": float(np.mean(cf >= unreal)) if fl.any() else np.nan,
+                      "human_p": float(np.median(cf)) if fl.any() else np.nan,
+                      "lift": float(np.median(lift)) if fl.any() else np.nan,
+                      "human_r": congruence(double_center(judge_phi(B)), H)}
+    return pd.DataFrame(rows).T.sort_values("floor", ascending=False)
+
+
+# ENACT roster (2026-12-05): explicit, like JUDGE. The cohort-10 live in
+# enact_mid/; the wide full-recipe chain (pda_wide, 14-34B) is packaged to
+# enact_mid_wide/ by package_vectors.py --src pda_wide --out enact_mid_wide.
+ENACT_ROSTER_10 = ("Aya", "Gemma12", "Gemma27", "gemma3", "llama3.2", "Llama8",
+                   "phi4", "qwen2.5", "Qwen32", "Qwen7")
+ENACT_WIDE = ("01-ai_Yi-1.5-34B-Chat", "allenai_OLMo-2-0325-32B-Instruct",
+              "CohereLabs_aya-expanse-32b", "google_gemma-2-27b-it", "google_gemma-4-31B-it",
+              "microsoft_phi-4", "mistralai_Mistral-Small-24B-Instruct-2501",
+              "Qwen_Qwen2.5-14B-Instruct", "Qwen_Qwen3-14B", "Qwen_Qwen3.8-27B")
+# The 29-model expansion (2026-12-13): JUDGE + SELF + REPRESENT models with no
+# ENACT, run at 3 framings x 4 questions (pda_expand/, packaged to
+# enact_mid_expand/). Includes Phi-3-medium, the gate's known non-enactor;
+# inclusion waits on the gate (judge-centered room gain >= 1.0).
+ENACT_EXPAND = ("01-ai_Yi-1.5-6B-Chat", "01-ai_Yi-1.5-9B-Chat", "allenai_Llama-3.1-Tulu-3-8B", "allenai_OLMo-2-1124-13B-Instruct", "CohereLabs_c4ai-command-r7b-12-2024", "google_gemma-2-2b-it", "google_gemma-2-9b-it", "google_gemma-3-1b-it", "google_gemma-7b-it", "HuggingFaceH4_zephyr-7b-beta", "ibm-granite_granite-3.1-8b-instruct", "ibm-granite_granite-3.3-8b-instruct", "meta-llama_Meta-Llama-3-8B-Instruct", "microsoft_Phi-3-medium-4k-instruct", "microsoft_Phi-3.5-mini-instruct", "mistralai_Ministral-8B-Instruct-2410", "mistralai_Mistral-7B-Instruct-v0.1", "mistralai_Mistral-7B-Instruct-v0.3", "mistralai_Mistral-Nemo-Instruct-2407", "Qwen_Qwen1.5-7B-Chat", "Qwen_Qwen2-7B-Instruct", "Qwen_Qwen2.5-0.5B-Instruct", "Qwen_Qwen2.5-1.5B-Instruct", "Qwen_Qwen3-8B", "THUDM_glm-4-9b-chat-hf", "tiiuae_falcon-mamba-7b-instruct", "tiiuae_Falcon3-10B-Instruct", "tiiuae_Falcon3-3B-Instruct", "tiiuae_Falcon3-7B-Instruct")
+# gate applied 2026-12-14 (judge-centered room gain >= 1.0, offsets from the 20):
+# fails Phi-3-medium, Qwen2.5-0.5B, Qwen2.5-1.5B. n = 46, the paper roster since
+# 2026-12-20 (enact_roster_compare.py: n10 -> n46 congruences move <= .03)
+ENACT_GATE_FAIL = ("Qwen_Qwen2.5-0.5B-Instruct", "Qwen_Qwen2.5-1.5B-Instruct", "microsoft_Phi-3-medium-4k-instruct")
+ENACT_GATED = ENACT_ROSTER_10 + ENACT_WIDE + tuple(m for m in ENACT_EXPAND if m not in ENACT_GATE_FAIL)
+ENACT_ROSTER = ENACT_GATED
+
+
+def enact_path(stem):
+    """A roster model's packaged mid-layer persona vectors."""
+    for d in (paths.ENACT_MID, paths.ENACT_MID.parent / "enact_mid_wide", paths.ENACT_MID.parent / "enact_mid_expand"):
+        if (d / f"{stem}.npz").exists():
+            return d / f"{stem}.npz"
+    return paths.ENACT_MID / f"{stem}.npz"
+
+
+def enact_members(labels=None, roster=None):
+    """Per-model persona-vector cosine matrices; returns (mats, names).
+    roster: model stems (default ENACT_ROSTER = ENACT_GATED, n = 46)."""
     labels = labels or load.adjectives()
     mats, names = [], []
-    for p in sorted(glob.glob(str(paths.ENACT_MID / "*.npz"))):
-        m = os.path.basename(p).replace(".npz", "")
-        ze = np.load(p, allow_pickle=True)
+    for m in (roster or ENACT_ROSTER):
+        ze = np.load(enact_path(m), allow_pickle=True)
         ea = [str(a).lower() for a in ze["adjectives"]]
         E = np.asarray(ze["dir"], np.float64)[[ea.index(l) for l in labels]]
         meta = json.load(open(paths.ENACT_META / f"{m}_pda_meta.json"))
@@ -262,14 +445,71 @@ def spectrum_share(w, diag="ones"):
 
 
 def top_component(M, labels, ref="kind", diag="ones"):
-    """The component measures.remove_pc1 removes (largest |eigenvalue| of the
-    zero-diagonal matrix; the diagonal shifts eigenvalues uniformly, so the
-    loadings do not depend on it), signed so `ref` loads positive.
-    Returns (loadings, zero-diagonal eigenvalue, share per spectrum_share(diag);
-    pass diag=SHARE_DIAG[channel])."""
-    A = np.array(M, float); np.fill_diagonal(A, 0.0)
-    w, V = np.linalg.eigh(A); k = np.argmax(np.abs(w)); v = V[:, k]
-    return v * np.sign(v[labels.index(ref)]), float(w[k]), float(spectrum_share(w, diag)[k])
+    """The component residual() removes: the largest eigenvalue of the
+    similarity matrix AS IS (as_is: a zero-diagonal input gets its unit
+    diagonal back), signed so `ref` loads positive. Returns (loadings,
+    eigenvalue, share = eigenvalue / trace, the percent of item variance).
+    (rgb 2026-12-08; before, the zero-diagonal matrix's largest |eigenvalue|.
+    `diag` is kept for call compatibility and ignored.)"""
+    A = as_is(M)
+    w, V = np.linalg.eigh(A); k = np.argmax(w); v = V[:, k]
+    return v * np.sign(v[labels.index(ref)]), float(w[k]), float(w[k] / np.trace(A))
+
+
+def top_loaded(v, labels, k=10):
+    """The k highest- and k lowest-loading adjectives on direction v (one
+    loading per label: an eigenvector, a joint axis, a norm vector).
+    DataFrame with rank rows 1..k and columns pos, pos_load, neg, neg_load."""
+    import pandas as pd
+    v = np.asarray(v, float); o = np.argsort(v)
+    hi, lo = o[::-1][:k], o[:k]
+    return pd.DataFrame({"pos": [labels[i] for i in hi], "pos_load": v[hi],
+                         "neg": [labels[i] for i in lo], "neg_load": v[lo]},
+                        index=pd.RangeIndex(1, k + 1, name="rank"))
+
+
+def pc_top_loaded(n_pcs=5, k=10, which="level", labels=None, mem=None):
+    """top_loaded for the leading PCs of every channel's cohort matrix.
+    which: "raw", "level" (level removed, the default) or "top" (level and
+    top removed, so pc1 here is the second component of "level"). PCs are
+    the largest eigenvalues of the as-is matrix (diagonal kept); PC1 is signed so
+    "kind" loads positive (as top_component), later PCs so their longer tail
+    is positive (sum of cubed loadings > 0). Returns a long DataFrame
+    indexed (channel, pc, rank) with share (spectrum_share, SHARE_DIAG) and
+    the top_loaded columns, plus unique_pos / unique_neg: words specific to
+    this PC (as scripts/battery_pcs.py): among the 20% largest |loadings| on
+    it, ranked by purity |v_j| / sqrt(sum over the n_pcs PCs of v^2), so a
+    word that loads on every leading PC drops out. (Cross-channel
+    specificity, PC1 loadings beyond the other four channels' mean, is
+    pc1_summary's unique_pos / unique_neg.)"""
+    import pandas as pd
+    labels = labels or load.adjectives()
+    mem = mem or {c: members(c, labels) for c in CHANNELS}
+    M = {"raw": lambda: {c: as_is(cohort_matrix(mem[c][0], mem[c][1])) for c in CHANNELS},
+         "level": lambda: channel_level_removed(labels, mem, keep_diag=True),
+         "top": lambda: channel_residuals(labels, mem, keep_diag=True)}[which]()
+    total = ({c: np.trace(L) for c, L in channel_level_removed(labels, mem, keep_diag=True).items()}
+             if which == "top" else None)
+    rows = []
+    for c in CHANNELS:
+        # as is (rgb 2026-12-08): eigenvectors of the similarity matrix with its
+        # diagonal, so "top" PC k is exactly "level" PC k+1; share = eigenvalue /
+        # trace of the level-removed matrix (percent of item variance, all three)
+        A = M[c]; w, V = np.linalg.eigh(A); o = np.argsort(w)[::-1]
+        share = w / (total[c] if total else np.trace(A))
+        Vk = V[:, o[:n_pcs]]; norm = np.sqrt((Vk ** 2).sum(1)) + 1e-12
+        for j in range(n_pcs):
+            v = V[:, o[j]]
+            v = v * (np.sign(v[labels.index("kind")]) if j == 0 and which != "top"
+                     else np.sign((v ** 3).sum()))
+            t = top_loaded(v, labels, k).reset_index()
+            big = np.abs(v) >= np.percentile(np.abs(v), 80); pur = np.abs(v) / norm
+            for side, sgn in (("unique_pos", 1), ("unique_neg", -1)):
+                idx = np.where(big & (sgn * v > 0))[0]; idx = idx[np.argsort(-pur[idx])][:k]
+                t[side] = [labels[i] for i in idx] + [None] * (k - len(idx))
+            t.insert(0, "share", float(share[o[j]])); t.insert(0, "pc", j + 1); t.insert(0, "channel", c)
+            rows.append(t)
+    return pd.concat(rows).set_index(["channel", "pc", "rank"])
 
 
 def congruence_table(which="level", labels=None, mem=None):
@@ -302,7 +542,7 @@ def pc1_summary(labels=None, mem=None, n_splits=20, k_words=6, k_unique=5, seed=
     import pandas as pd
     labels = labels or load.adjectives(); n = len(labels)
     mem = mem or {c: members(c, labels) for c in CHANNELS}
-    LV = channel_level_removed(labels, mem)
+    LV = channel_level_removed(labels, mem, keep_diag=True)
     P, share = {}, {}
     for c in CHANNELS:
         P[c], _, share[c] = top_component(LV[c], labels, diag=SHARE_DIAG[c])
@@ -311,8 +551,8 @@ def pc1_summary(labels=None, mem=None, n_splits=20, k_words=6, k_unique=5, seed=
         kind, X = mem[c][0], mem[c][1]; N = X.shape[0]; cs = []
         for _ in range(n_splits):
             p = rng.permutation(N); a, b = p[: N // 2], p[N // 2:]
-            cs.append(abs(top_component(level_removed(c, kind, X[a]), labels)[0]
-                          @ top_component(level_removed(c, kind, X[b]), labels)[0]))
+            cs.append(abs(top_component(level_removed(c, kind, X[a], True), labels)[0]
+                          @ top_component(level_removed(c, kind, X[b], True), labels)[0]))
         stab[c] = float(np.mean(cs))
     top = lambda v, k, s: [labels[i] for i in np.argsort(s * v)[::-1][:k]]
     out = dict(cos=pd.DataFrame([[float(P[a] @ P[b]) for b in CHANNELS] for a in CHANNELS], index=CHANNELS, columns=CHANNELS),
@@ -343,7 +583,7 @@ def desirability_summary(labels=None, mem=None, joint_k=6, n_boot=2000, seed=0):
     sdy = load.hampson_sdy(); low = [a.lower() for a in labels]
     ii = np.array([i for i, a in enumerate(low) if a in sdy.index])
     s = sdy.loc[[low[i] for i in ii]].values
-    L = channel_level_removed(labels, mem)
+    L = channel_level_removed(labels, mem, keep_diag=True)
     vecs = {c: top_component(L[c], labels)[0] for c in CHANNELS}
     vecs["JOINT"] = np.load(paths.JOINT_DIAG / f"joint_diag_k{joint_k}.npz")["Q"][:, 0]
     rng = np.random.default_rng(seed)
@@ -380,8 +620,8 @@ def level_removal_summary(labels=None, mem=None, channels=("HUMAN", "SELF", "JUD
     for c in channels:
         kind, X = mem[c][0], np.asarray(mem[c][1], float)
         raw, lvl = cohort_matrix(kind, X), level_removed(c, kind, X)
-        v_raw, _, sh_raw = top_component(raw, labels, diag=SHARE_DIAG[c])
-        v_lvl, _, sh_lvl = top_component(lvl, labels, diag=SHARE_DIAG[c])
+        v_raw, _, sh_raw = top_component(raw, labels)
+        v_lvl, _, sh_lvl = top_component(level_removed(c, kind, X, True), labels)
         r = dict(n=len(X), method=LEVEL[c], rowmean_var_frac=np.nan,
                  mean_offdiag_raw=raw[off].mean(), mean_offdiag_level=lvl[off].mean(),
                  cos_rawpc1_ones=abs(v_raw @ one), cos_rawpc1_levelpc1=abs(v_raw @ v_lvl),

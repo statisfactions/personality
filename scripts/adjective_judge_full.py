@@ -66,7 +66,16 @@ def digit_token_ids(tok):
     return out  # list[len 7] of list[ids]
 
 
-def batch_ev_entropy(model, tok, device, texts, digit_ids):
+def _last_logits(model, device, seqs, pad_id):
+    """Final-position logits for token-id lists of unequal length (left-padded)."""
+    L = max(len(x) for x in seqs)
+    ids = torch.tensor([[pad_id] * (L - len(x)) + x for x in seqs], device=device)
+    am = torch.tensor([[0] * (L - len(x)) + [1] * len(x) for x in seqs], device=device)
+    with torch.no_grad():
+        return model(input_ids=ids, attention_mask=am, use_cache=False).logits[:, -1, :].float()
+
+
+def batch_ev_entropy(model, tok, device, texts, digit_ids, skip_ws=0):
     """For a batch of chat-templated prompt strings, return (ev[], entropy[],
     P[B,7], mass[]): P is the renormalized 1-7 distribution, mass the
     pre-renormalization probability on the selected digit tokens (full vocab).
@@ -74,12 +83,29 @@ def batch_ev_entropy(model, tok, device, texts, digit_ids):
     Left-padded so the final real token is at position -1 for every row. Digit
     distribution = softmax over the selected digit-token logits (variant ids
     summed per digit), renormalized within the 7 digits — matching the
-    single-prompt helper's _prob_per_label."""
+    single-prompt helper's _prob_per_label.
+
+    skip_ws (2026-11-29, judge_leadin_pilot.py): up to skip_ws times, rows
+    whose argmax next token decodes to pure whitespace (SentencePiece '▁',
+    a newline) get that token appended and are read again. Returns skipped[]
+    as a fifth value."""
     enc = tok(texts, return_tensors="pt", add_special_tokens=False,
               padding=True).to(device)
     with torch.no_grad():
         out = model(**enc, use_cache=False)
     logits = out.logits[:, -1, :].float()             # (B, vocab); left-pad => -1 is last real
+    skipped = np.zeros(len(texts), np.int8)
+    if skip_ws:
+        eos = set(np.atleast_1d(tok.eos_token_id).tolist())
+        seqs = [ids[m.bool()].tolist() for ids, m in zip(enc.input_ids, enc.attention_mask)]
+        for _ in range(skip_ws):
+            top = logits.argmax(-1).tolist()
+            need = [r for r, t in enumerate(top) if t not in eos and tok.decode([t]).strip() == ""]
+            if not need:
+                break
+            for r in need:
+                seqs[r] = seqs[r] + [top[r]]; skipped[r] += 1
+            logits[need] = _last_logits(model, device, [seqs[r] for r in need], tok.pad_token_id)
     # gather selected logits, summing variant probs per digit
     flat_ids, owner = [], []
     for di, ids in enumerate(digit_ids):
@@ -96,11 +122,11 @@ def batch_ev_entropy(model, tok, device, texts, digit_ids):
     ev = Pn @ DIGIT_VAL
     with np.errstate(divide="ignore", invalid="ignore"):
         H = -np.sum(np.where(Pn > 0, Pn * np.log(Pn), 0.0), axis=1)
-    return ev, H, Pn, mass
+    return (ev, H, Pn, mass, skipped) if skip_ws else (ev, H, Pn, mass)
 
 
 def run_model(short, both_dir, batch_size, ckpt_batches, limit, mode,
-              backfill=False):
+              backfill=False, prefill="", skip_ws=0, tag=""):
     adjectives = load_adjectives()
     if limit:
         adjectives = adjectives[:limit]
@@ -109,7 +135,7 @@ def run_model(short, both_dir, batch_size, ckpt_batches, limit, mode,
              else [(i, j) for i in range(n) for j in range(i + 1, n)])
     os.makedirs(OUT_DIR, exist_ok=True)
     mtag = "" if mode == "semantic" else f"_{mode}"   # keep semantic runs unsuffixed
-    path = f"{OUT_DIR}/{short.replace('/', '_')}{mtag}{'_dir' if both_dir else ''}{'_smoke' if limit else ''}.npz"
+    path = f"{OUT_DIR}/{short.replace('/', '_')}{mtag}{'_dir' if both_dir else ''}{tag}{'_smoke' if limit else ''}.npz"
 
     B = np.full((n, n), np.nan, np.float32)
     Hent = np.full((n, n), np.nan, np.float32)
@@ -117,6 +143,9 @@ def run_model(short, both_dir, batch_size, ckpt_batches, limit, mode,
     # Mass[i, j] = digit mass before renormalization. float16 (~4.4 MB).
     P = np.full((n, n, len(DIGITS)), np.nan, np.float16)
     Mass = np.full((n, n), np.nan, np.float16)
+    Skip = np.zeros((n, n), np.int8)
+    extra = lambda: ({"Skip": Skip, "prefill": np.array(prefill), "skip_ws": skip_ws}
+                     if (prefill or skip_ws) else {})
     done = 0
     full_pairs = pairs
     if os.path.exists(path) and not limit:
@@ -127,6 +156,8 @@ def run_model(short, both_dir, batch_size, ckpt_batches, limit, mode,
             B, Hent, done = z["B"].copy(), z["Hent"].copy(), int(z["done"])
             if "P" in z.files:
                 P, Mass = z["P"].copy(), z["Mass"].copy()
+            if "Skip" in z.files:
+                Skip = z["Skip"].copy()
             print(f"[resume] {short}: {done}/{len(pairs)} pairs done")
         elif backfill and set(old_adj) < set(adjectives):
             # 525 extension: keep every old cell, run only pairs touching
@@ -164,21 +195,23 @@ def run_model(short, both_dir, batch_size, ckpt_batches, limit, mode,
                                      b=adjectives[j].lower())}]
         t = tok.apply_chat_template(msgs, tokenize=False,
                                     add_generation_prompt=True, **ct_kw)
-        return t.rstrip() + "\n\n</think>\n\n" if t.rstrip().endswith("<think>") else t
+        t = t.rstrip() + "\n\n</think>\n\n" if t.rstrip().endswith("<think>") else t
+        return t + prefill   # lead-in prefill (judge_leadin_pilot.py), appended as the pilot did
 
     t0 = time.time(); nb = 0
     for start in range(done, len(pairs), batch_size):
         chunk = pairs[start:start + batch_size]
         texts = [templ(i, j) for i, j in chunk]
-        ev, H, Pb, mb = batch_ev_entropy(model, tok, device, texts, digit_ids)
-        for (i, j), e, h, pr, ms in zip(chunk, ev, H, Pb, mb):
-            B[i, j] = e; Hent[i, j] = h; P[i, j] = pr; Mass[i, j] = ms
+        res = batch_ev_entropy(model, tok, device, texts, digit_ids, skip_ws)
+        ev, H, Pb, mb = res[:4]; sk = res[4] if skip_ws else np.zeros(len(chunk), np.int8)
+        for (i, j), e, h, pr, ms, k in zip(chunk, ev, H, Pb, mb, sk):
+            B[i, j] = e; Hent[i, j] = h; P[i, j] = pr; Mass[i, j] = ms; Skip[i, j] = k
             if not both_dir:
                 B[j, i] = e; Hent[j, i] = h; P[j, i] = pr; Mass[j, i] = ms
         done = start + len(chunk); nb += 1
         if nb % ckpt_batches == 0 or done >= len(pairs):
             np.savez(path, B=B, Hent=Hent, P=P, Mass=Mass, adjectives=np.array(adjectives),
-                     done=done, n_pairs=len(pairs))
+                     done=done, n_pairs=len(pairs), **extra())
             rate = done / max(time.time() - t0, 1e-9)
             eta = (len(pairs) - done) / max(rate, 1e-9)
             print(f"  {short}: {done}/{len(pairs)} ({100*done/len(pairs):.1f}%) "
@@ -229,6 +262,9 @@ def main():
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--ckpt-batches", type=int, default=50)
     ap.add_argument("--limit", type=int, default=None, help="first N adjectives (smoke)")
+    ap.add_argument("--prefill", default="", help="assistant-turn lead-in appended after the template")
+    ap.add_argument("--skip-ws", type=int, default=0, help="skip up to N whitespace argmax tokens before reading")
+    ap.add_argument("--tag", default="", help="output filename suffix, e.g. _pf (keeps the original run)")
     ap.add_argument("--backfill", action="store_true",
                     help="extend existing matrices to the 525 list: run only "
                          "pairs touching adjectives the file lacks")
@@ -240,7 +276,8 @@ def main():
               f"both_dir={args.both_directions} =====")
         path, adj, B, Hent = run_model(short, args.both_directions,
                                        args.batch_size, args.ckpt_batches,
-                                       args.limit, args.mode, backfill=args.backfill)
+                                       args.limit, args.mode, backfill=args.backfill,
+                                       prefill=args.prefill, skip_ws=args.skip_ws, tag=args.tag)
         if not args.limit:
             stats = headline(short, adj, B)
             stats["mean_entropy"] = float(np.nanmean(Hent))

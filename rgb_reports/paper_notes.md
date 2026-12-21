@@ -314,6 +314,21 @@ not regenerated).
    tired, sleepy, scared) -> trait/state split; REPRESENT = health and
    disability words (handicapped, disabled, sickly). Caveat: JUDGE centrality
    includes the model's scale use (generosity).
+   - **Is REPRESENT's desirability share just a pinched ball? (2026-11-29,
+     rgb.)** Toy: 525 random unit vectors in d = 4096, half "positive",
+     pinched toward one fixed axis. Real REPRESENT (n = 49, already
+     adjective-centered): PC1 8.7%, r .91 with SDY; 8.4% along the SDY
+     scores themselves (263 rated words). Toy shares, centered as the real
+     grids are: positive end only, pinched to pos-pos .10 -> 2.7% (5.2%
+     uncentered; centering splits the offset across both halves, pos-pos
+     falls to .023); both ends at opposite poles matching .103 / .073 ->
+     8.9%; no pinch 0.3%. So a two-pole single axis reproduces the share,
+     but not the blocks: one axis forces pos-neg^2 = pos-pos x neg-neg
+     (predicts -.087, observed -.044), and a centered single axis with
+     equal halves forces pos-pos = neg-neg. About half the within-half
+     closeness, and the whole good-is-denser asymmetry, live off the
+     desirability axis. The axis accounts for the share; the density
+     story is beyond it. Script was scratch (not in repo).
 
 8. **Noise floor for the joint-axis shares; what axis 2 means outside
    REPRESENT (2026-11-08).** Floor = 1/n = 0.19% (expected share of an
@@ -506,6 +521,167 @@ handle. Status: **not done**.
 
   The JUDGE decomposition (S+/S−/gradient/curl, Tversky reframe) is the
   fuller version; a human-judgment baseline is still missing.
+- **The likeable/ethical cycle, checked cohort-wide (2026-11-29).** W16 §4
+  read likeable -> evil -> cold -> ethical -> likeable (circulation +6.19)
+  off a rotated curl plane on two models; §4b flags the archetype readings
+  as interpretive. Raw tom_likely EVs, mean over the 12-model JUDGE_ROSTER
+  (forward = "very {a}", how likely "also {b}"):
+
+  | leg | forward | reverse | diff | models fwd > rev |
+  |---|---|---|---|---|
+  | likeable -> evil | 2.61 | 2.15 | +0.46 | 7/12 |
+  | evil -> cold | 5.30 | 1.67 | +3.63 | 12/12 |
+  | cold -> ethical | 4.19 | 3.08 | +1.11 | 11/12 |
+  | ethical -> likeable | 5.97 | 5.07 | +0.90 | 10/12 |
+
+  All four legs circulate the same way on the cohort mean, but lopsidedly:
+  evil -> cold carries it; the charming-villain leg (likeable -> evil) is
+  weak (7/12). The raw-EV table is the citable form, not the plane. The
+  slide draft's rogue -> lovable -> noble -> annoying is not ours ("rogue"
+  and "noble" are not in the 525).
+  RECOMPUTED on the 57-model roster (2026-12-05; prefill reruns where they
+  exist):
+
+  | leg | forward | reverse | diff | models fwd > rev |
+  |---|---|---|---|---|
+  | likeable -> evil | 2.05 | 1.78 | +0.26 | 33/57 |
+  | evil -> cold | 4.69 | 1.76 | +2.93 | 57/57 |
+  | cold -> ethical | 3.83 | 2.64 | +1.19 | 46/57 |
+  | ethical -> likeable | 5.92 | 5.06 | +0.86 | 51/57 |
+
+  Circulation +5.24 (12-roster +6.10); positive in 56/57 models (12/12;
+  45/45 new except one). Same shape: evil -> cold carries it, the
+  charming-villain leg is now a coin flip (33/57), so the honest slide
+  version is a three-leg cycle with one near-zero leg, not a strong
+  four-leg loop.
+  Is there a pattern to the charming-villain leg (likeable -> evil minus
+  evil -> likeable), per model? (rgb 2026-12-05)
+  - Family: none (eta^2 .05 over 48 models in 7 families, chance ~.13;
+    Kruskal p .51). Every big family spans both signs.
+  - Floor: 10 models answer ~1 in both directions (diff exactly ~0); the
+    leg is mostly floor-limited. Off-floor 27/47 positive.
+  - Recency, weakly: off-floor Spearman(year, diff) -.30 (p .04); mean diff
+    2023 +1.09 (n 4: Llama-2 x2, Mistral-v0.1; vicuna the exception),
+    2024 +.34, 2025 +.08, 2026 -.49 (n 2). Size -.25 (p .09), and size
+    and year are confounded. Four tests, no correction: suggestive only.
+    Reading if it holds: older chat models will grant the likeable person
+    a dark side; newer ones say evil people are (slightly) more likely to
+    be likeable than the reverse, i.e. the arrow points the other way.
+  - The extremes are single models: Aya +2.90, Qwen2.5-1.5B +3.03 (it
+    says 4.19 forward, 1.16 back); Gemma4 and Qwen2.5-14B -.99.
+
+- **The "never" floor: a JUDGE response style (2026-11-30, rgb: "'never' is
+  a pretty extreme case").** Some models answer 1 ("very unlikely") for a
+  whole band of pairs. Index = share of off-diagonal cells at EV < 1.25
+  (`pkit.channels.judge_floor`; table `judge_floor_table()`, saved to
+  introspect_full/judge_floor.csv, 72 runs incl. prefill reruns). Most
+  models 0-2%; floor users 10-27%: Llama-3.2-1B .27, gemma-2-2b .26,
+  Phi-3.5-mini .20, zephyr .19, Qwen3.8-27B .16, phi-4 .15, Qwen1.5-7B .14,
+  granite-3.3 .14, roster Qwen .13 and Aya .11. Present in the original
+  runs, so not a prefill artifact. UPDATE 2026-12-05 (prefill reruns
+  complete): the floor is a response style for gemma-2-2b (.26 -> .24) and
+  Phi-3.5 (.20 -> .17), and zephyr's grows under "Rating:" (.19 -> .31), but
+  Llama-3.2-1B's .27 was a readout artifact: its original run had ~0 digit
+  mass at the read position, and with its own lead-in the floor is .00
+  (human r .35 -> .75). Drop Llama-3.2-1B from the floor-user list; its 44%
+  contradicted figure below is from the bad readout. It does not cost human match:
+  Spearman(floor, implied-phi congruence with HUMAN) = +.16.
+  Realism vs human co-occurrence (`human_conditional`: P(b >= 6 | a >= 6)
+  over ESCS respondents, observed responses only, >= 30 very-a respondents):
+  - Floor cells point at traits that are RARE in human self-report (median
+    base rate of the target .03-.05 vs .25 overall), and human co-occurrence
+    on them is ~ the base rate (median lift .9-1.0). So the "nevers" are
+    mostly right in absolute terms, but they are base-rate judgments, not
+    exclusions: being very a barely changes P(b) in the human data.
+  - 5-30% of a floor model's nevers are contradicted by humans (P >= .2;
+    Llama-3.2-1B's 44% is from its artifact run, see above). They are one pattern: undesirable premise ->
+    desirable target. Cells most floor models (7-10 of 11) call never:
+    very lazy -> conscientious (human .86), prejudiced -> trusted (1.00),
+    selfish -> trustworthy (.88), disobedient -> dependable (.88),
+    conceited -> open-minded (.86).
+  - CAVEAT, load-bearing: the human side is SELF-report, where nearly
+    everyone endorses the virtues (base rate of reliable/trusted/
+    responsible .93-.95); people who call themselves very egotistical still
+    call themselves reliable. So these "unrealistic nevers" are the model
+    refusing self-enhancement that humans' self-reports contain, i.e. the
+    halo-refusal of W18 (disbelieved clusters) seen from the floor side.
+    Whether the model or the self-report is "right" needs other-report data.
+  - Oddity: Qwen2.5-1.5B (floor .05) puts its 1s on COMMON traits (target
+    base rate .67; 91% contradicted). Inverted/noisy floor; flag in the
+    inclusion table.
+
+- **Prefill reruns: 20 rescued low-mass models (2026-12-05).** The 20
+  lead-in-pilot PASSes, rerun in full with their chosen prefill and the
+  skip-whitespace readout (`*_tom_likely_dir_pf.npz`; comparison table
+  introspect_full/judge_prefill_compare.csv). Median digit mass is 1.00 for
+  all 20 (originals 0-.5). Human match (implied-phi congruence with
+  level-removed HUMAN), original -> prefill:
+  - Rescued: Llama-2-13b .07 -> .75, Llama-3.2-1B .35 -> .75, Llama-2-7b
+    .51 -> .79, R1-Qwen-7B .66 -> .79, glm-4-9b .72 -> .79. For these the
+    original matrix barely resembles the rerun (r .06-.78).
+  - Unchanged for the other 15 (.71-.82; original-vs-rerun r .90-.98). The
+    renormalized digit tail of a low-mass readout was already carrying the
+    judgment; the low mass was a format problem, not a missing answer.
+  - Rerun range .71-.82, median ~.76, vs the 12-model roster's median .71.
+    The 20-model cohort mean scores .824 against HUMAN (roster-12 mean .798),
+    and the two cohort means agree at .978: the rescued models tell the
+    same story, slightly better.
+  Not yet in the paper's JUDGE channel (the roster is explicit; adding them is
+  the deliberate roster step, with an inclusion rule).
+- **JUDGE inclusion rule (adopted 2026-12-05, rgb).** A model is in if its
+  median digit mass at the read position (share of next-token probability
+  on 1-7) is >= .5, in its original run or in its prefill rerun (the
+  rerun is used when it exists). Mass is the requirement because the EV is
+  a renormalized digit distribution: below .5 most of the model's
+  probability is on something other than an answer, and for 5 of the 20
+  rescued models the low-mass readout was not the model's judgment (see
+  above). Human match is NOT a criterion (no selecting on the outcome);
+  the floor index is reported alongside, not a gate.
+  - In: 57 models = 12-model roster + 20 prefill reruns + 25 wide models
+    with mass >= .5 already. The 13 runs that predate the saved Mass field
+    (the 12-model roster + Qwen3-14B): the roster was checked digit-mass
+    faithful in W16; Qwen3-14B spot-checked 2026-12-05 (first 30 adjectives, 870 pairs: median mass 1.00, none < .5; reproduces the stored EVs at r .9997).
+  - Excluded (8), all low mass with no prefill that rescued them in the
+    lead-in pilot:
+    | model | median mass | why |
+    |-|-|-|
+    | R1-Distill-Llama-8B | .00 | thinks first; needs a think-close prefill |
+    | stablelm-2-12b | .00 | parser read the "1" of "1 to 7"; real answers unknown |
+    | Mistral-Small-24B | .00 | parse rate .06 at a 48-token budget |
+    | aya-expanse-32B | .00 | no prefill raised mass (r vs generation .79) |
+    | gemma-2b-it | .24 | constant responder (97% "5") |
+    | InternLM2.5-7B | .05 | broken: no parseable answers |
+    | InternLM3-8B | .04 | broken: r vs generation -.07 |
+    | falcon-7b-instruct | .00 | broken: r vs generation .16 |
+    Mistral-Small, aya-expanse and R1-Llama are validation-side failures a
+    re-pilot (longer budget, scale-mention parser, think-close prefill)
+    might recover; until then, out.
+  - Weakest included: Qwen2.5-0.5B (mass .93, human r .53). In by the rule.
+  - WIRED IN 2026-12-05: `channels.JUDGE_ROSTER` is now the 57 [56 after the
+    2026-12-15 dedupe: Llama-3.1-8B was in twice; numbers move <= .001]
+    (JUDGE_ROSTER_12 kept for the old channel; `judge_path` picks the _pf
+    rerun). JUDGE congruence with each channel, 12 -> 57:
+
+    | vs | raw | level removed | top removed |
+    |-|-|-|-|
+    | HUMAN | .767 -> .788 | .798 -> .823 | .582 -> .614 |
+    | SELF | .559 -> .573 | .680 -> .708 | .220 -> .245 |
+    | REPRESENT | .499 -> .523 | .562 -> .598 | .276 -> .342 |
+    | ENACT | .739 -> .756 | .772 -> .800 | .618 -> .666 |
+
+    All up a little; nothing changes rank. Regenerated: channel similarity
+    figs, cluster grids, slide strips (Judge n = 57).
+  - JOINT AXES NOT REGENERATED (rgb's call). Refit at K = 6 with the 57
+    (results/persona_vectors/joint_diag_j57/): axes 1-5 match the paper fit
+    at |cos| .985-1.000 and JUDGE's weights barely move (.78/.02/.26/.26/.20
+    -> .81/.03/.25/.25/.18). Axis 6 is REPLACED: the paper's axis 6 (the
+    REPRESENT compound-word axis, well-/self- vs angry/cruel) drops out and
+    the old K = 7 axis (body: muscular/short/tall/slim, |cos| .993) takes
+    its place -- the axis that failed replication. So the 6th slot is a
+    near-tie between two weak axes and the roster tips it. Options: keep
+    the 12-roster K = 6 fit for the figure (it is a fit to the channel as
+    it was), refit at K = 7 with the 57 and rerun the noise/replication
+    checks, or cut the figure at K = 5.
 
 ### Enact
 - **Playacting / persona selection model (PSM).** Evidence on file:
@@ -614,3 +790,32 @@ desirability norms and the remaining axes come out orthogonal to it. That
 is his separation, recovered unprompted. We have only the abstract
 (neither the PDF nor a Zotero abstract), so keep any comparison of
 methods at the level of "imposed vs. emerged".
+
+- **Diagonal convention, final (rgb 2026-12-08).** Off-diagonal for
+  comparison, as is for spectra. Congruence (Mantel r) uses off-diagonal
+  cells only, as before. Everything spectral (PC loadings, shares, top
+  removal, spectral profiles) now runs on the similarity matrix with its
+  diagonal: unit for correlations and cosines; for JUDGE, phi with its unit
+  diagonal, Gower-centered without re-zeroing (`level_removed(...,
+  keep_diag=True)`, `residual(...)` via `measures.remove_top`). Shares =
+  eigenvalue / trace of the level-removed matrix. What moved (57-model
+  JUDGE, 10-model ENACT):
+  - level-removed congruences: identical (off-diagonal unchanged; JUDGE
+    shifts by a constant).
+  - top-removed congruences: down .001-.003 (the old residual
+    under-removed by v_i v_j off the diagonal). HUMAN vs JUDGE .614 -> .613,
+    vs ENACT .538 -> .536.
+  - PC1 loadings: |cos| 1.000 old vs new in all five; desirability r and
+    split-half stability unchanged. JUDGE PC1 share .176 -> .173 (the only
+    channel whose diagonal is not constant); others identical.
+  - PCs after top removal: now exactly the level-removed PCs 2, 3, ...
+    The old ones came from the zero-diagonal residual, whose implied
+    diagonal 1 - lambda v_i^2 is not constant, so they were slightly rotated
+    (HUMAN residual PC4 shared only 3 of its top-10 words with level PC5).
+    Any table of post-top-removal PC words needs regenerating from
+    pc_top_loaded.
+  - PR in spectral_profiles is now on the as-is spectrum (old zero-diagonal
+    positive-part PR printed alongside as PR0).
+  - Regenerated: channel similarity, cluster grids, spectral profiles.
+    Joint diagonalization unchanged (it fits off-diagonal entries and
+    imputes diagonals by design).

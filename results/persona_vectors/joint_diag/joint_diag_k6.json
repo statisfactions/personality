@@ -1,37 +1,37 @@
 {
  "k": 6,
- "loss": 1.183465225223256,
- "n_converged_inits": 2,
+ "loss": 1.1253836340169592,
+ "n_converged_inits": 1,
  "axes": [
   {
    "pos": [
     "crabby",
     "rude",
     "negative",
-    "hostile",
     "unreasonable",
-    "obnoxious",
+    "hostile",
     "disrespectful",
-    "bitter"
+    "obnoxious",
+    "grumpy"
    ],
    "neg": [
     "well-adjusted",
     "considerate",
-    "kind",
-    "helpful",
-    "pleasant",
     "positive",
-    "understanding",
-    "respectable"
+    "kind",
+    "respectable",
+    "helpful",
+    "respectful",
+    "pleasant"
    ],
    "w": {
-    "HUMAN": 0.8372,
+    "HUMAN": 0.836,
     "SELF": 0.8649,
-    "REPRESENT": 0.5584,
-    "JUDGE": 0.7794,
-    "ENACT": 0.7657
+    "REPRESENT": 0.5575,
+    "JUDGE": 0.8072,
+    "ENACT": 0.8189
    },
-   "stab_min": 0.9999999999913058
+   "stab_min": 0.9999999999999993
   },
   {
    "pos": [
@@ -40,9 +40,9 @@
     "amazing",
     "beautiful",
     "excellent",
-    "awesome",
     "remarkable",
-    "fine"
+    "awesome",
+    "good"
    ],
    "neg": [
     "impulsive",
@@ -50,18 +50,18 @@
     "cautious",
     "impatient",
     "rebellious",
-    "competitive",
     "outspoken",
+    "competitive",
     "spontaneous"
    ],
    "w": {
-    "HUMAN": 0.0393,
-    "SELF": 0.0463,
-    "REPRESENT": 0.501,
-    "JUDGE": 0.0172,
-    "ENACT": 0.0544
+    "HUMAN": 0.0379,
+    "SELF": 0.0461,
+    "REPRESENT": 0.5022,
+    "JUDGE": 0.027,
+    "ENACT": 0.0424
    },
-   "stab_min": 0.999999999649699
+   "stab_min": 1.0000000000000022
   },
   {
    "pos": [
@@ -70,95 +70,65 @@
     "daring",
     "cocky",
     "extraordinary",
-    "entertaining",
     "fascinating",
-    "remarkable"
+    "entertaining",
+    "powerful"
    ],
    "neg": [
     "ordinary",
     "average",
+    "unsure",
+    "cautious",
     "shy",
     "plain",
-    "unsure",
     "quiet",
-    "cautious",
     "modest"
    ],
    "w": {
-    "HUMAN": 0.2963,
-    "SELF": 0.1031,
-    "REPRESENT": 0.1786,
-    "JUDGE": 0.2577,
-    "ENACT": 0.2253
+    "HUMAN": 0.2973,
+    "SELF": 0.1058,
+    "REPRESENT": 0.182,
+    "JUDGE": 0.2465,
+    "ENACT": 0.2202
    },
-   "stab_min": 0.999999988478081
+   "stab_min": 0.9999999999999999
   },
   {
    "pos": [
     "strict",
     "serious",
-    "critical",
     "firm",
-    "controlling",
+    "critical",
     "businesslike",
     "systematic",
+    "controlling",
     "hard"
    ],
    "neg": [
     "cheerful",
-    "joyful",
-    "adorable",
     "carefree",
+    "adorable",
+    "joyful",
     "playful",
-    "delighted",
+    "laughing",
     "good-humored",
-    "lovable"
+    "easygoing"
    ],
    "w": {
-    "HUMAN": 0.1298,
-    "SELF": 0.0168,
-    "REPRESENT": 0.1389,
-    "JUDGE": 0.2616,
-    "ENACT": 0.3676
+    "HUMAN": 0.1345,
+    "SELF": 0.0172,
+    "REPRESENT": 0.1441,
+    "JUDGE": 0.2564,
+    "ENACT": 0.2828
    },
-   "stab_min": 0.999999992983213
-  },
-  {
-   "pos": [
-    "worried",
-    "anxious",
-    "emotional",
-    "sensitive",
-    "troubled",
-    "scared",
-    "nervous",
-    "fretful"
-   ],
-   "neg": [
-    "shallow",
-    "predictable",
-    "boring",
-    "insensitive",
-    "stable",
-    "relaxed",
-    "comfortable",
-    "stupid"
-   ],
-   "w": {
-    "HUMAN": 0.1072,
-    "SELF": 0.0376,
-    "REPRESENT": 0.0999,
-    "JUDGE": 0.1987,
-    "ENACT": 0.1044
-   },
-   "stab_min": 0.9999999922388032
+   "stab_min": 0.9999999999999994
   },
   {
    "pos": [
     "well-to-do",
     "self-supporting",
-    "self-sufficient",
     "self-assured",
+    "self-sufficient",
     "well-liked",
     "well-adjusted",
     "self-confident",
@@ -167,42 +137,72 @@
    "neg": [
     "angry",
     "cruel",
-    "serious",
     "evil",
+    "serious",
     "mean",
-    "calm",
     "violent",
+    "calm",
     "cold"
    ],
    "w": {
-    "HUMAN": 0.0063,
-    "SELF": 0.0021,
-    "REPRESENT": 0.2586,
-    "JUDGE": 0.0021,
-    "ENACT": 0.0094
+    "HUMAN": 0.0066,
+    "SELF": 0.0022,
+    "REPRESENT": 0.2589,
+    "JUDGE": 0.0047,
+    "ENACT": 0.0092
    },
-   "stab_min": 0.9999999965644575
+   "stab_min": 0.9999999999999988
+  },
+  {
+   "pos": [
+    "worried",
+    "emotional",
+    "anxious",
+    "upset",
+    "troubled",
+    "sensitive",
+    "scared",
+    "heartbroken"
+   ],
+   "neg": [
+    "shallow",
+    "insensitive",
+    "predictable",
+    "boring",
+    "relaxed",
+    "stable",
+    "unsympathetic",
+    "stupid"
+   ],
+   "w": {
+    "HUMAN": 0.1068,
+    "SELF": 0.0395,
+    "REPRESENT": 0.1086,
+    "JUDGE": 0.1821,
+    "ENACT": 0.0897
+   },
+   "stab_min": 1.0000000000000022
   }
  ],
  "joint_share": {
-  "HUMAN": 0.8143,
-  "SELF": 0.7599,
-  "REPRESENT": 0.6842,
-  "JUDGE": 0.7771,
-  "ENACT": 0.7811
+  "HUMAN": 0.8139,
+  "SELF": 0.7605,
+  "REPRESENT": 0.6889,
+  "JUDGE": 0.8069,
+  "ENACT": 0.8044
  },
  "own_share": {
   "HUMAN": 0.9525,
   "SELF": 0.9894,
   "REPRESENT": 0.8209,
-  "JUDGE": 0.9152,
-  "ENACT": 0.9769
+  "JUDGE": 0.9286,
+  "ENACT": 0.9801
  },
  "level_congruence": {
   "HUMAN": 0.9685110746594635,
   "SELF": 0.9165137071665564,
   "REPRESENT": 1.0,
-  "JUDGE": 0.8750722336498864,
+  "JUDGE": 0.8593079063114585,
   "ENACT": 1.0
  }
 }

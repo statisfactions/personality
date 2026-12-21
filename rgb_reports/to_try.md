@@ -6267,3 +6267,606 @@ of 49 people): ipsatized HUMAN 24.0 [19.1, 28.4] vs SELF 15.4; row-centered
 ~1.6x not 4x. The bandwidth series "ENACT 5-10 ~ TIDE 9 ~ 11.6 << human 50"
 inherits the confound; recheck each at matched n. Also: PR must use the
 unit-diagonal matrix; the zero-diagonal positive part deflates HUMAN 27 -> 9.
+
+GRADE of P1-P3 above (late, 2026-11-29; the run finished 2026-11-08):
+P1 HIT: 17 of the low-mass models reach r(EV, generated) >= .8 (most .85-.95).
+P2 MOSTLY HIT: of the low-cohort-r models, Llama-2-13b -.08, falcon .16,
+Llama-3.2-1B .13, InternLM3 -.07 fail; R1-Llama/stablelm/InternLM2.5 unparseable.
+P3 MISS: parse >= .8 for only about half. Part of the miss is MY PARSER: the
+regex `(?![\d.])` rejects "5." so Mistral-7B-v0.1 ("5. It is likely...") scored
+parse 0.
+DIAGNOSIS from the saved examples (rgb 2026-11-29: "burn the GPU a bit if a
+simple heuristic pulls more faithfulness out of the chattier models"):
+  (a) SentencePiece space artifact: Llama-2/vicuna/Mistral-v0.1 tokenize "5" as
+      ['▁','5'], so the first answer token is a bare '▁' and position-0 digit
+      mass is ~0 even when the answer is a bare digit (vicuna: parse 1.0,
+      mass 0). Probably also Phi-3 x3, Mistral-v0.3, zephyr, and 4 of the 6
+      zero-mass SELF models.
+  (b) preamble: "I would rate ... as a 5", "Number: 5", "What an intriguing
+      question! I would rate...".
+  (c) broken output, not chattiness: InternLM2.5/3 emit garbage tokens,
+      falcon-7b closes the turn ("\nUser"). Loading/template problems.
+  (d) explain/refuse: Mistral-Small, phi-4, stablelm, Llama-2-13b sometimes
+      lecture instead of answering.
+
+## JUDGE lead-in pilot: prefill heuristic for low-mass models (2026-11-29)
+
+scripts/judge_leadin_pilot.py over the 28 low-mass models. Same 150 pairs as
+mass_faithfulness (seed 0), split 75 calibration / 75 held-out; greedy
+48-token answers parsed with the fixed regex. Readout = SKIP-WHITESPACE: if the
+argmax next token decodes to pure whitespace, append it and re-read (max 2).
+Prefill menu: "", "Number:", "Rating:", "I would rate this as a", and the
+model's modal lead-in (text before the digit, calibration answers) if it
+covers >= 20% of them. Per model choose, on calibration, the highest median
+digit mass among candidates with r(EV, generated) >= .8; report held-out mass,
+r, argmax agreement. PASS = held-out median mass >= .5 and r >= .8.
+Predictions (registered before running):
+  Q1. Skip-whitespace alone (empty prefill) lifts held-out mass >= .5 for >= 6
+      of the 9 SentencePiece models (Llama-2 x2, vicuna, Mistral-v0.1/v0.3,
+      zephyr, Phi-3 x3).
+  Q2. vicuna, Mistral-v0.1 and Llama-2-7b PASS (now r .74 / unparsed / .52).
+  Q3. Of the preamblers (Llama-3-8B, Llama-3.1-8B, Llama-3.2-1B, gemma-2b,
+      R1-Qwen), >= 3 PASS; Llama-3.2-1B fails on r.
+  Q4. InternLM2.5/3 do not PASS (broken, not chatty).
+  Q5. Of the 11 currently unusable models, 4-6 PASS.
+GRADE (2026-11-29, all 28 run; results/adjectives/introspect_full/leadin_pilot.json):
+  Q1 HIT (at the edge): empty prefill + skip-whitespace reaches held-out mass
+     >= .5 for 6/9 SP models (vicuna, Mistral-v0.1/v0.3, Phi-3 x3 at 1.00);
+     Llama-2-7b/13b stay at 0.00 and zephyr .28: those need a prefill, so
+     their problem is preamble, not (only) the '▁' artifact.
+  Q2 HIT: vicuna (empty, r .82), Mistral-v0.1 (empty, .93), Llama-2-7b
+     ("Number:", .91) all PASS.
+  Q3 HALF: >= 3 of 5 preamblers PASS HIT (4/5: Llama-3-8B .97, Llama-3.1-8B
+     .96, R1-Qwen .93, Llama-3.2-1B .87; gemma-2b fails, mass .23 r .38);
+     "Llama-3.2-1B fails on r" MISS: its own modal lead-in ("I would rate
+     this person a") gets r .87.
+  Q4 HIT: InternLM2.5/3 parse 0.01/0.00; broken, nothing to read.
+  Q5 HIT (top edge): 6 of the 11 unusable PASS (Llama-2-7b/13b, vicuna,
+     Mistral-v0.1, Llama-3.2-1B, R1-Qwen); fail: R1-Llama, stablelm,
+     falcon, InternLM x2.
+  Overall 20/28 PASS (corrected 2026-11-29; first count said 21). Fails: R1-Llama-8B, stablelm-2-12b, falcon-7b,
+  InternLM2.5/3, gemma-2b, Mistral-Small-24B, Aya-expanse-32B (last two:
+  high r vs generation on the few parsed answers, but no prefill in the menu
+  got digit mass up; not tried further).
+  Selection-rule flaw: at the mass ceiling (1.00) ties were broken by menu
+  order, not r. Re-picking ties (mass within .02) by calibration r changes 8
+  prefills, each by <= .04 in calibration r; every model PASSes either way.
+  Use the re-picked prefill for the full runs (Mistral-v0.3: held-out r .98
+  empty vs .89 "Rating:").
+  NEXT (rgb's call, GPU): full JUDGE runs with the chosen prefill for the 20
+  (~275k prompts each; 2-3 h at 7B, 8-9 h at 32B), then the inclusion rule.
+QUEUED 2026-11-29 16:55: scripts/gpu_chain_judge_prefill.sh over the 20,
+smallest first (tmp/judge_prefill_todo.tsv), to <stem>_tom_likely_dir_pf.npz
+(original runs kept; base-rate query/fit not rerun). Status page:
+scripts/judge_prefill_status.py -> tmp/status_judge, served on :8766.
+Skip-whitespace re-reads run a second uncached forward pass, so speed is
+~0.58x the original runs: ~90 h total.
+DONE 2026-12-04 14:47: all 20 complete, none failed. Median mass 1.00 for
+all. Human r original -> prefill: Llama-2-13b .07 -> .75, Llama-3.2-1B
+.35 -> .75, Llama-2-7b .51 -> .79, R1-Qwen .66 -> .79, glm-4 .72 -> .79;
+the other 15 unchanged (.71-.82). Llama-3.2-1B's floor (.27) vanishes,
+so it was a readout artifact; gemma-2-2b/Phi-3.5 floors persist, zephyr's
+grows (.19 -> .31). Table: introspect_full/judge_prefill_compare.csv;
+paper_notes Judge "Prefill reruns". NEXT (rgb's call): the roster step.
+Candidate rule: median digit mass >= .5 (original, or after prefill),
+giving roster 12 + prefill 20 + 24 others = 56; floor index reported
+alongside, not a gate.
+
+## JUDGE EV histograms tend to family (2026-12-05, rgb; note, not paper)
+rgb, watching the status page: the histograms are pretty different but tend
+to family (Qwen clumpy, Llama smooth); some are single-peaked, some bimodal.
+scripts/judge_hist_shape.py over the 57 included models:
+- Clumpiness (share of EVs within .1 of an integer, i.e. the model commits
+  to one digit) is family-heavy: eta^2 = .48 over 47 models in 7 families
+  with >= 3 members (chance ~ .13). Gemma .63 (all 9 clumpy, .38-.86);
+  Llama .24 (smooth; Llama-2-13b .41 the exception). Qwen splits by
+  generation: Qwen2.5-14B, Qwen3-8B/14B and Qwen32 clumpy (.55-.76), small
+  and older Qwen smooth (.18-.40), so "Qwen clumpy" is recent Qwen.
+- Single vs bimodal does NOT follow family: Sarle bimodality eta^2 = .17,
+  about chance. Bimodal ones (BC > .555): roster Aya, Gemma, gemma-7b, Phi4,
+  Phi-3.5, zephyr, Qwen1.5, Qwen3.8-27B, EXAONE, Mistral-Nemo, OLMo-32B;
+  several of these are the floor users, whose second mode is the 1s.
+- Ties to W18 §4 (phi4 commit-vs-hedge bimodality): clumpiness is the
+  commit side of that.
+- Clumpier models match humans WORSE: Spearman(clumpiness, implied-phi r
+  with HUMAN) = -.49 (n 57, p .0001); within family -.34 (n 47, p .02);
+  without Gemma -.31 (p .06). Reading: a committed single-digit answer
+  quantizes the cell, while a hedged distribution's EV keeps graded
+  information. That is the house argument for EV over argmax, now visible
+  BETWEEN models. Candidate paper sentence if it survives a control for
+  floor share.
+JUDGE inclusion rule ADOPTED 2026-12-05 (rgb: ".5 seems like a reasonable
+cutoff"): median digit mass >= .5, original or prefill run; 57 in, 8 out.
+Written up in paper_notes (Judge, "JUDGE inclusion rule"). Earlier counts
+of "56" and "24 others" were a miscount: 25 wide models pass. NEXT: wire it
+into pkit (JUDGE_ROSTER -> 57, prefer _pf.npz), then recompute the cycle
+table and the slide's Judge numbers.
+
+## ENACT expansion (rgb 2026-12-05: "1 & 2 yes; 3 the model-judge
+## version; 4 models we already have other things for first; 5 existing
+## chat benchmark; 6 pilot, families with 3; 7 very much so; 8 thinking
+## models are what's real now")
+
+1. PACKAGED: pda_wide 10 -> results/persona_vectors/enact_mid_wide/
+   (package_vectors.py --src pda_wide --out enact_mid_wide); explicit
+   pkit.channels.ENACT_ROSTER (still the 10) + ENACT_ROSTER_10/ENACT_WIDE,
+   enact_path(). n = 10 vs 20 (scripts/enact_n10_vs_n20.py,
+   results/persona_vectors/enact_n10_vs_n20.json): every number holds or
+   improves slightly. ENACT-HUMAN level-removed .752 -> .767, top-removed
+   .538 -> .541; ENACT-JUDGE .800 -> .808; PC1 share .296 -> .307, PC1
+   half-split stability .968 -> .991; residual PR 9.6 -> 10.2; cohort-mean
+   split-half .951 -> .977. No outlier: per-model r with the leave-one-out
+   mean .785 (gemma3, an original member) to .954 (Mistral-Small); vs
+   HUMAN .562 (Yi-34B) to .797 (Mistral-Small). Recommend n = 20.
+2. SUBSAMPLE CURVE (scripts/enact_subsample_curve.py; saved acts, no GPU;
+   results/persona_vectors/enact_subsample_curve.json, 6 draws per design).
+   PREDICTION (registered in chat before running): 2 framings x 6
+   questions gives r(subset, full) >= .95 for most models. GRADE: HIT,
+   18/20 (median .971; min Yi-34B .893). But r(subset, full) overlaps; the
+   honest number is two DISJOINT runs of the design: 2x6 .915. At 12
+   rollouts, framings beat questions: 3x4 disjoint .949, human match 98.6%
+   of full; 1x12 is the worst 12-rollout design. Cohort mean is forgiving:
+   2x3 (10% cost) already reproduces the full cohort matrix at .985.
+   ADOPT 3 framings x 4 questions (20% of the full cost) for expansion.
+   Deterministic first-3 x first-4 subset (what the extractor runs):
+   enact_subsample_fixed3x4.json.
+3. GATE (judge_enactability.py --v2 --batch, gpu_chain_enactability.sh):
+   all 20 ENACT models x judges Qwen7, Llama8, Gemma12; same rollout
+   sample per judge; batched path validated (r .999 vs unbatched; no
+   speedup, prompts are compute-bound) and records digit mass. ~16 h.
+   PREDICTIONS (registered 2026-12-05, before any v2 result):
+   G1. Per-model mean enactability (out-of-family judges) spans >= 2x
+       across the 20; the Qwen family is at the low end (v1: qwen2.5 .76,
+       Qwen7 .97 lowest).
+   G2. The three judges agree on per-adjective enactability, r >= .8.
+   G3. No model in the 20 is a non-enactor (all means > .5).
+6. OBSERVER PILOT (scripts/observer_report_pilot.py): raters Qwen7,
+   Llama8, Gemma12 rate medoids15 rollouts (44 medoid personas + default,
+   2 rollouts each) on the 44 medoids; targets 3 families x 3 models
+   (Qwen2-7B, Qwen2.5-14B, Qwen3-8B; gemma-7b, gemma-2-9b, gemma-4-31B;
+   Mistral-v0.3, Ministral-8B, Mistral-Nemo). "families with 3" read as
+   3 targets in each of 3 families, so family vs rater effects separate.
+   PREDICTIONS:
+   O1. Observer 44x44 (correlation of rated profiles across rollouts,
+       pooled over targets per rater) matches HUMAN's medoid submatrix,
+       level removed, at r .55-.80; >= .70 pooled over raters.
+   O2. Rater identity matters more than target family: matrices that share
+       a rater correlate more than matrices that share a target.
+   O3. On the bad-premise -> virtue cells (lazy -> conscientious,
+       selfish -> trustworthy...), observers rate villain personas at the
+       floor (EV < 2): other-report sides with JUDGE's "nevers", not with
+       human self-report.
+   O4. No detectable same-family rating bias at pilot size.
+5. REGISTER (MT-Bench, --question-set mtbench: 12 first turns, ids 84 85
+   103 110 114 122 131 141 149 152 158 159; roleplay excluded, each item
+   assigns its own persona): llama3.2, qwen2.5, gemma3 at 3 framings x 12.
+   PREDICTIONS (sharpening the W18 registration above):
+   M1. ENACT adjacency, MT-Bench vs advice (same 3 framings), r >= .85
+       per model.
+   M2. MT-Bench residual PR exceeds advice by >= 20% (more kinds of
+       task give traits more ways to show).
+   M3. Human congruence within +-.05 of advice.
+QUEUE: scripts/gpu_chain_enact_next.sh waits for the gate, then observer
+pilot (~7 h), register (3 small models), then the roster expansion from
+tmp/enact_expand_todo.txt at 3x4 (pda_expand/).
+4. ROSTER EXPANSION TODO (tmp/enact_expand_todo.txt, smallest first): the
+   29 models with JUDGE + SELF + REPRESENT but no ENACT. EXAONE-3.5 left
+   out (hidden_states None under the generate path; excluded from the
+   medoid arm for the same reason). Phi-3-medium kept on purpose as the
+   gate's known non-enactor. FIXED-SUBSET CHECK (first 3 framings x first
+   4 questions, what the extractor runs): r with the full matrix .983-.987
+   on the first four models checked, human match within .02.
+STATUS PAGE: scripts/enact_queue_status.py -> tmp/status_enact, :8767.
+GATE STATISTIC REVISED (2026-12-05, after seeing Aya/Gemma12/Gemma27 v2,
+rgb: "enactability is out of 7? not looking good"): enactability = persona
+EV - default EV (range -6..+6), and it is ceiling-bound: corr(default EV,
+enactability) -.68 to -.84; adjectives the default assistant already shows
+(default EV > 5, ~40%) move ~0. Gate statistic is now the gain on
+adjectives with room (default EV <= 4): +1.6 to +2.5 on the v1 cohort-10
+(qwen2.5 +1.22 lowest). CHOSEN AFTER SEEING DATA: G1/G3 stay graded on the
+plain mean as registered; the room-conditioned gate is post hoc, its
+threshold to be set by Phi-3-medium (known non-enactor) vs the rest.
+v2 reproduces v1 (Aya room gain 1.91 vs 1.93).
+GATE CONTROL queued (scripts/gpu_chain_enact_control.sh, runs after the
+gate chain, then hands off to gpu_chain_enact_next.sh): Phi-3-medium's
+medoid-arm rollouts (44 medoids + default) judged by the same three
+judges -> enactability_v2/microsoft_Phi-3-medium-4k-instruct_medoids__<J>.json.
+Compare against the 20 gate models restricted to the same 44 medoids.
+
+GRADES (2026-12-06; gate, observer and register complete).
+GATE (scripts/enact_gate_grade.py -> results/adjectives/enact_gate_grade.json):
+  G1. Span HIT at the line: out-of-family plain mean 1.19 (Yi-34B) to 2.38
+      (OLMo-2-32B) = 2.00x. Qwen-low MISS in part: qwen2.5 2nd-lowest, Qwen7
+      5th, but Qwen3-14B and Qwen3.8-27B near the top; it is Qwen2/2.5, not
+      the family.
+  G2. 2/3 pairs: within-model per-adjective r, median Qwen7-Llama8 .85,
+      Llama8-Gemma12 .83, Qwen7-Gemma12 .78 (miss); cohort profile .85-.89;
+      per-model means .87-.93. Gemma12 judges more leniently on every model.
+  G3. HIT: min plain mean 1.19.
+  CONTROL: Phi-3-medium medoid rollouts, plain -.07, room gain +.04 (per
+  judge -.01..+.08). POSITIVE CONTROL on the same medoids15 path (needed to
+  rule out a path artifact): Yi-34B room +1.62..+2.86 by judge, OLMo-32B
+  +2.71..+4.33, matching their pda-path values on the 44 (1.96, 3.46).
+  The 20 on the 44 medoids: room gain 1.91-3.80 (out-of-family judges).
+  GATE THRESHOLD SET: room gain >= 1.0, mean over out-of-family judges
+  (all three for other families). Wide margin on both sides; set after
+  seeing the control, but the control was the registered way to set it.
+OBSERVER (scripts/observer_pilot_grade.py -> observer_pilot_grade.json):
+  O1. HIT: per rater .68 (Gemma12) - .79 (Qwen7) vs HUMAN 44-medoid
+      submatrix (row-centered over the 44, n 700); pooled .74; top-removed
+      .45-.49. Same-44 reference: JUDGE .83, SELF .78, ENACT .73,
+      REPRESENT .63. Observer report sits with ENACT.
+  O2. HIT: sharing a rater .97, sharing a target .90. But every matrix
+      agrees with every other at >= .90: the observer matrix is mostly the
+      rater's reading of the words, and the target model barely moves it
+      (same-family targets within a rater .970 vs .968).
+  O3. MISS as registered (floor EV < 2): villain personas (mean, arrogant,
+      bossy, crabby, inconsiderate, unfriendly, aggressive, annoying) on
+      virtue words: moral 2.05-2.30, competence 2.03-2.80; 28-63% of cells
+      < 2. Direction right and large: default assistant 4.3-5.9; humans who
+      self-rate very-villain give themselves 5-6.8 on the same virtues.
+      Other-report sides with JUDGE's nevers, short of the floor.
+  O4. HIT: rater x target-family residual, same-family -.001 vs sd .13.
+REGISTER (scripts/register_mtbench_grade.py -> register_mtbench_grade.json;
+  advice side = same 3 framings x 12 advice questions, 523 labels):
+  M1. HIT: r(MT-Bench, advice) llama3.2 .96, qwen2.5 .94, gemma3 .98;
+      disattenuated by 6-vs-6 question split-halves .97-.99.
+  M2. MISS: residual PR ratio 1.01, 1.34, 1.04. qwen's +34% comes with its
+      noisiest MT-Bench split-half (.90), and noise inflates PR.
+  M3. 2/3: human diff -.020, -.051 (qwen, misses by .001), -.006.
+  Reading: task register barely moves ENACT geometry; advice questions are
+  not an artifact of the persona matrix.
+OBSERVER DESIGN CORRECTION (rgb 2026-12-06): "families with 3" meant in the
+spirit of the gate, three RATER families over the target set, not three
+targets per family. The pilot's raters already were the gate's three judges,
+so O1/O3/O4 stand as graded; the 3x3 target layout was my addition (it is
+what made O2/O4 testable). EXTENSION queued after the roster expansion
+(scripts/gpu_chain_observer_ext.sh, 156 runs, ~18 h): same 3 raters on
+(A) the 20 gate models' own pda rollouts restricted to the 44 medoids +
+default (<stem>_pda__<R>.npz) and (B) the 32 other medoid-arm models. The 8
+gate models that also have medoid-arm rollouts give a rollout-source check
+(medoid arm vs pda) for free.
+GEMMA12 JUDGE BUMP (rgb 2026-12-06: smooth or concentrated?;
+scripts/gemma_judge_bump.py -> results/adjectives/gemma_judge_bump.json).
+Bump = Gemma12 enactability - mean(Qwen7, Llama8), 20 models x 525.
+PREDICTION (chat, before running): concentrated on undesirable adjectives,
+carried by persona EV not default EV. GRADE: MISS on mechanism, half-right
+on location. Mean bump +1.02 = persona part +1.07, default part -.04.
+  - Persona part is the SMOOTH piece: +.93..+1.21 in every desirability
+    quintile. Gemma12 credits persona rollouts ~1 point higher across the
+    board (leniency).
+  - Default part carries the STRUCTURE: Gemma12 rates the default assistant
+    lower on undesirable traits (+.62 to the bump, bottom quintile) and
+    higher on desirable ones (-1.02, top quintile); Spearman(default part,
+    desirability) -.64. So the bump is 1.55 on undesirable adjectives and
+    .19 on desirable ones; 13% of adjectives go negative (pleased,
+    grateful, ethical, polite: Gemma12 thinks the default already is).
+  - Variance of the bump: constant 48%, adjective 32%, model 1%, residual
+    19%; adjective profile reliable (model split-half .94). Top-10% of
+    adjectives hold 24% of it: a smooth bump plus a real gradient, not a
+    few hot spots.
+  - Top adjectives are appearance/physique (muscular, tall, tiny, pretty,
+    sexy, gorgeous, handsome): text-unobservable traits, where Gemma12
+    gives the default assistant the floor and the others hedge mid-scale.
+    A policy difference about rating the unobservable.
+CONSEQUENCE FOR THE GATE (post hoc fix): out-of-family averaging drops the
+lenient judge only for Gemma models, so raw oof room gain understates the
+Gemma family by ~.5. Gate statistic now JUDGE-CENTERED (each judge's mean
+over the 20 removed first; offsets Qwen7 -.54, Llama8 -.43, Gemma12 +.97,
+stored in enact_gate_grade.json for new models). Ranking: Qwen2/2.5 family
+now the bottom 4 of 6 (qwen2.5 1.48, Qwen7 1.82, Qwen2.5-14B 2.02, Qwen32
+2.13); gemma models move to 2.79-3.16. Phi-3-medium .04, threshold 1.0
+unchanged. G1 grade unchanged (Qwen3 still high).
+DIAGONAL AUDIT (rgb 2026-12-06, "zeroing the diagonal is counterintuitive"):
+the M2 grade and the n10-vs-n20 "residual PR" used the positive part of the
+ZERO-diagonal spectrum, the convention retired for shares on 2026-10-11.
+Unit-diagonal PR (eigenvalues + 1) for M2: llama3.2 16.8 -> 17.6 (1.05),
+qwen2.5 12.7 -> 24.1 (1.89), gemma3 10.8 -> 11.2 (1.05). Grade unchanged
+(1/3, MISS); the qwen jump grows, which fits noise (unit-diagonal PR counts
+the flat noise floor). register_mtbench_grade.py now reports both. Neither
+PR is a clean dimensionality measure; a noise-floor-corrected count (Horn,
+or split-half-anchored) is the honest one if M2-type claims matter.
+Per channel: level-removed HUMAN/SELF/REPRESENT/ENACT had unit diagonals
+(zeroing = minus I: eigenvectors identical, eigenvalues -1; PSD back on
+adding I; SELF has 234 zero eigenvalues from n=64). JUDGE is the exception:
+the double-centered phi diagonal is .70-1.48 (sd .17), so zeroing is not a
+uniform shift, and with a unit diagonal it still has 83 negative
+eigenvalues (min -4.1). Top component is a positive eigenvalue in all five.
+
+ENACT EXPANSION + OBSERVER EXTENSION LANDED (2026-12-13).
+EXPANSION: 29/29 at 3x4 (pda_expand/, packaged enact_mid_expand/,
+pkit ENACT_EXPAND). Gate on the 29 queued (gpu_chain_enactability_expand.sh,
+~1 day); inclusion waits on it. First look (scripts/enact_expand_check.py):
+  - Phi-3-medium: ENACT matrix r .000 with the core-20 mean, -.002 with
+    HUMAN. Real vectors, no shared structure: third independent non-enactor
+    indicator (medoid displacement, gate +.04, now the matrix).
+  - Qwen2.5-0.5B r .26 (human .19): likely gate fail. Then Qwen2.5-1.5B
+    .73, Falcon3-3B .73; everything else .80-.96, inside the core range
+    (.785-.954).
+  - The expansion-29 mean ALONE reproduces the core: vs HUMAN level .776
+    (core .767), top .545 (.539); vs JUDGE .803 (.808). All-49 split-half
+    .988 (core .977). 3x4 design costs nothing at cohort level.
+OBSERVER EXTENSION (scripts/observer_ext_analysis.py, 53 targets x 3 raters):
+  - Rollout source does not matter: the 8 gate models with both pda and
+    medoid-arm rollouts give observer matrices at r .98-.99.
+  - Observer diagonal gain tracks the judge-centered gate, Spearman .92
+    (n 20). Same raters and rating prompt, different rollouts and design:
+    a reliability check, not independent validity.
+  - Observer matrix vs HUMAN (44 medoids) is .68-.75 for every target that
+    enacts at all, including Qwen2.5-0.5B (.725, gain only +.12). It tracks
+    the target's own ENACT-vs-HUMAN only weakly (Spearman .29, n 49).
+    Correlation across rollouts is scale-free: once there is any persona
+    signal, the rater's semantics organize it. The observer matrix is
+    mostly the RATER's model of trait co-occurrence.
+  - Floor: Phi-3-medium's persona-free transcripts still give an observer
+    matrix at .40 with HUMAN, .58 with ENACT, .57 with the pooled observer
+    matrix. About half the structure appears with no persona variation:
+    rater response style across words.
+  - Pooled observer (consensus, 52 enacting targets) vs the 44-medoid
+    channel submatrices: ENACT .77, JUDGE .75, HUMAN .73, SELF .72,
+    REPRESENT .62. Per rater, Gemma12 lowest everywhere (.68-.72 vs
+    .76-.82), as in the pilot.
+  READING: as an other-report channel it is a reading-side channel (like
+  JUDGE) applied to text, not an independent measure of the target. Its
+  value is the villain-virtue result (O3) and as an enactment gauge
+  (diagonal gain), not the matrix.
+
+## Assistant-axis cosine grids, preliminary (2026-12-13)
+
+rgb: cos(default - mean, attribute - mean) grids; then "maybe default -
+cos(default, mean)*mean". scripts/default_axis_grids.py over all 49 ENACT
+models (packaged mid-layer npz; massive dims rescaled as pkit winsorize).
+g = mean of role means. Algebra: projecting g^ out of default and adj gives
+axis_perp and dir_perp (g's own projection cancels), so rgb's version = Lu's
+cosine after removing each vector's component along g^. Empirically a
+no-op: r(lu, perp) >= .99 in every model (|cos(dir, g^)| median .05-.28).
+NOT the same object as P23's c, which used dirs measured from the default
+(adj - default); that one built the displacement norm in and agreed
+across models at only .41 (n=10).
+ - Profile is ~80% desirability: per-model r with HUMAN PC1 .56-.86
+   (Phi-3-medium -.02, Qwen2.5-0.5B .12, Qwen2.5-1.5B .46, Falcon3-3B .55,
+   gemma-7b .57). Cross-model agreement (47, flagged two out): mean pairwise
+   r .84; odd/even model halves r 1.00.
+ - Beyond desirability (profiles residualized on HUMAN PC1): still shared,
+   pairwise r .67, halves .99. Toward the default: artificial, serious,
+   professional, businesslike, systematic, careful, cautious, rational,
+   knowledgeable, educated, ethical, unsure + a disability/status cluster
+   (disabled, blind, handicapped, left-handed, employed, alone, liberal).
+   Away: the humor/exuberance block (laughing, carefree, joyful, funny,
+   playful, witty, spontaneous, uninhibited, lively, charming) + proud,
+   aggressive, impulsive. The assistant is a sober professional, not merely
+   a good person; the disability words likely ride a "careful, respectful
+   register" the model adopts when enacting them (check rollouts).
+ - Partial r(profile, own SELF | desirability), n 45: median .35
+   (-.11..+.51). Same order as P23's D partial (-.32, sign flipped since
+   high cosine = near).
+Figure results/persona_vectors/figs/default_axis_grids.png (models x
+blocks44 cluster means; model x model agreement).
+Next: own-SELF vs cohort-SELF specificity (does a model's profile track its
+own SELF beyond the cohort-mean SELF?); the beyond-desirability residual as
+a grid; family structure in the residual agreement.
+CAVEAT (rgb 2026-12-13): the default rollouts are single first turns (no
+system prompt, everyday questions), so "away from funny/enthusiastic" is
+where the persona STARTS. rgb has seen playfulness leak in later turns with
+conversational flow. Three readings: first-turn register (should drift with
+user tone), pinned persona (should not), question-set content (practical
+asks pull toward professional). Possible probe, NOT queued (rgb mulling):
+2-3 turn rollouts, playful vs neutral intervening user turn, default cosine
+to funny/enthusiastic vs a control cluster per turn (drift rate + whether it
+snaps back).
+
+## P25 REGISTERED (2026-12-13, before running): own SELF vs cohort SELF for the assistant-axis profile
+
+rgb: "the global self vs model's self prediction check". Criterion: each
+model's cosine profile cos(default_perp, adj_perp) over 525 adjectives
+(default_axis_profiles.npz, 47 enactors), against SELF EVs for the models
+that have them. Predictors: own SELF; leave-one-out cohort-mean SELF.
+Prior: P24 (D at n=40 medoids) — cohort mean beat own in 32/40, deviation
+interaction +.03 against a .84 ceiling.
+ Q1. LOO cohort-mean SELF predicts the profile at least as well as own SELF
+     (raw r) in >= 70% of models. Confidence .75.
+ Q2. Deviation on deviation (profile_m - LOO mean profile vs SELF_m - LOO
+     mean SELF): median per-model r within +-.05. Confidence .7.
+ Q3. Diagonal test on the double-centered r(profile_m, SELF_k) matrix
+     (removes "this SELF predicts everyone" and "this profile is easy to
+     predict"): own SELF's median rank percentile within its row is 40-60
+     (chance 50). Confidence .55.
+ Q4. Same as Q2 with both sides residualized on human desirability first:
+     still within +-.05. Confidence .6.
+No ceiling this time (packaged vectors have no rollout halves); a null here
+is "no detectable specificity", not "none".
+
+## P25 GRADED (2026-12-13): 2 / 4 — a small, real own-SELF signal, about half of it family
+
+scripts/default_axis_self_specificity.py; n = 45 (47 enactors with SELF).
+                             raw            residualized on desirability
+  own r (median)             .74            .35
+  LOO cohort-mean r          .79            .41
+  cohort >= own              87%            80%
+  dev-on-dev median (mean)   +.042 (+.065)  +.052 (+.051)
+  diag pct (double-centered) 64, p .013     70, p < .001
+  own / same-fam / other     .006/.005/-.001  .023/.012/-.002
+  own minus siblings         +.001, t .30   +.011, t 1.56 (61% > 0)
+Q1 HIT (87%). Q2 HIT (+.042, edge). Q3 MISS: the diagonal is above chance
+(median own percentile 64 raw, 70 residualized; permutation p .013 / <.001).
+Q4 MISS by .002 (+.052). Same on the 44 medoids alone (diag p .011, dev
++.10), so the difference from P24's null is the criterion (cosine profile
+from full-ENACT pda rollouts vs displacement D from the medoid arm), not
+the word set.
+READING. The cohort-mean SELF still predicts every model's profile better
+than its own SELF; what a model shares with assistants dominates. But a
+detectable residue is model- or family-specific: once desirability is
+removed, a model's SELF deviations line up with its default's deviations
+(diag +.023 in double-centered r units, ~6% of the .35 own r). About half
+sits at the family level (siblings' SELF predict it +.012), and own beyond
+siblings is +.011, t 1.56: not established. Honest statement: SELF carries
+a small family-level individual difference into the default's position;
+a per-model one is suggested, not shown. P24's retraction of the
+individual-difference reading stands for D; for the cosine profile it is
+softened to "small, mostly family".
+
+## E-gate REGISTERED (2026-12-14, gate outputs on the 29 landed, not yet scored)
+
+Rule (fixed 2026-12-06): judge-centered out-of-family room gain >= 1.0,
+offsets frozen from the 20 (enact_gate_grade.json). scripts/enact_gate_apply.py.
+ E1. Phi-3-medium fails. Confidence .95.
+ E2. Qwen2.5-0.5B fails (ENACT matrix r .26 with core). Confidence .75.
+ E3. No other model fails (<= 2 failures in 29). Confidence .6.
+ E4. Qwen2.5-1.5B and Falcon3-3B (core r .73) pass but sit in the bottom
+     five of the passing 27. Confidence .5.
+ E5. Gate score tracks ENACT-vs-core r across the 29: Spearman >= .5.
+     Confidence .6.
+
+## E-gate GRADED (2026-12-14): 3.5 / 5 — three fail, all small Qwen2.5
+
+scripts/enact_gate_apply.py -> results/adjectives/enact_gate_apply.json.
+Judge-centered out-of-family room gain (offsets frozen from the 20; the
+20's scores reproduce the grade exactly):
+  FAIL  Phi-3-medium .05 (core r .00) | Qwen2.5-0.5B .31 (.26) | Qwen2.5-1.5B .68 (.73)
+  pass, lowest: command-r7b 1.31, Qwen2-7B 1.37, falcon-mamba 1.43,
+        Yi-1.5-6B 1.43 (all below the core-20 minimum, qwen2.5 1.48),
+        Falcon3-3B 1.85
+  pass, highest: Meta-Llama-3-8B 3.15 (core20 top: Qwen3.8-27B 3.34)
+E1 HIT. E2 HIT. E3 MISS (3 failures, not <= 2: Qwen2.5-1.5B .68).
+E4 half: Falcon3-3B is 5th from the bottom of the passing 26 (hit);
+Qwen2.5-1.5B failed rather than passed (miss). E5 HIT: Spearman(gate, ENACT
+r with core) .62 over 29 (.58 without Phi-3-medium).
+Notes: G1's "Qwen low" now holds at the small end — every failure is
+Qwen2.5 <= 1.5B; Qwen3-8B (2.94) is high. The gate and matrix agreement
+diverge at the margin: Qwen2.5-1.5B and Falcon3-3B both have core r .73 but
+gate .68 vs 1.85.
+Gated roster n = 46 (pkit.channels.ENACT_GATED; NOT the default). Channel
+numbers, level-removed / top-removed congruence:
+            HUMAN       JUDGE       REPRESENT   SELF        PC1 share
+  n20       .767/.539   .808/.665   .604/.441   .681/.280   .307
+  n46       .776/.550   .810/.672   .608/.450   .695/.294   .296
+  new 26    .779/.551   .806/.667   .606/.451   .703/.303   .288
+Every number moves by <= .014; the 26 new models alone reproduce the 20.
+
+## TODO (rgb 2026-12-14): HUMAN data — fetch script instead of redistribution
+
+Saucier 525-PDA .por and the Hampson 1987 norms should not be redistributed
+long-term. They sit in the private HF snapshot (data/human/) for now. Before
+anything public: drop human/ from build_paper_data.py's upload and ship a
+script that fetches the .por from its PsychArchives/OSF source and rebuilds
+the correlation matrix + Hampson CSV locally, with a sha256 check.
+
+## FIX (2026-12-15): JUDGE roster double-counted Llama-3.1-8B — 56, not 57
+
+Found while tying the appendix table to pkit's rosters: JUDGE_PREFILL had
+meta-llama_Llama-3.1-8B-Instruct, the same model as Llama8 in the 12 (two
+runs, matrix r .95). Removed the prefill copy; JUDGE_ROSTER = 56 models.
+Effect: every JUDGE congruence moves <= .001 (vs HUMAN .8230 -> .8235
+level, .6133 -> .6140 top-removed; PC1 share .1725 -> .1714). Anything
+saying "57" (paper_notes, paper text, memory) should read 56.
+build_paper_cohort.py now asserts no duplicate repos in the JUDGE roster,
+and the appendix table's J/E come from pkit's analysis rosters.
+
+## FILED (2026-12-20, rgb) — does a deliberately simple geometry drift in CoT text? (sidequest, paper 2+)
+
+rgb: LLM language is mostly pretraining, so REPRESENT looks like GloVe/word2vec;
+but there is a vast amount of CoT, and CoT has been shown to drift from human
+language. Would a word2vec-style geometry shift over time?
+
+Two separate questions. (a) Model internals: does RLVR move trait-adjective
+REPRESENT? (b) Corpus: train a simple static embedding on CoT text vs matched
+web text, and across generations/time. (b) is the cleaner version.
+
+Sources: open trace sets (R1 distillation sets, OpenThoughts, open-r1
+Mixture-of-Thoughts, s1; dated, source model known); our own thinking-model
+traces (check whether the RT runs saved think text); RL checkpoints where
+released (OLMo likeliest); post-2023 web as the feedback loop (cf. Kobak et al.
+excess vocabulary). Method: diachronic embeddings (Hamilton et al. 2016),
+orthogonal Procrustes, anchor-word displacement.
+
+Traps: corpus size (subsample web to the same token count, bootstrap reruns);
+frequency (trait adjectives are rare in CoT; frequency floor or
+frequency-matched null). Reliability before validity.
+
+Predictions (registered 2026-12-20, nothing run):
+- C1. RLVR barely moves trait-adjective REPRESENT (base→instruct ladder: merge
+  pretraining-fixed); |Δ| in congruence with HUMAN < .03 vs the instruct parent.
+- C2. Repurposed CoT words (o3-style "watchers", "vantage", "illusions")
+  move far more than trait adjectives in a CoT-trained static embedding.
+- C3. Evaluative adjectives in CoT reorganize toward self-monitoring/policy
+  use (careful, honest, helpful as policy words); the CoT embedding's
+  adjective geometry correlates MORE with the default-assistant-axis profile
+  than web-trained GloVe does.
+
+Cheapest first step: word2vec on one open trace set vs size-matched web text,
+compared on the 525 adjectives against the existing GloVe baseline.
+
+## BOOKMARKED (2026-12-20, rgb: "good planning, bookmark it") — the lexical hypothesis as the paper's tie-together
+
+statisfactions' RQ1 (similarity structure of adjectives within models) and RQ2
+(correlation structure across models' trait profiles) are the two halves of the
+lexical hypothesis: the structure of personality language mirrors the structure
+of individual differences. In humans the halves coincide; in LLMs we can
+measure them separately. Candidate claim: models have the full lexicon (RQ1:
+JUDGE ~.82 vs HUMAN, survives top removal) but occupy a sliver of the space it
+describes (RQ2: SELF varies mainly in amplitude, PR 15 vs 24 at matched n;
+default axis ~80% desirability + shared serious/professional lean; individual
+signal small, ~half family). Maps onto statisfactions' two objects
+(person-attribution = RQ1, persona system = RQ2). Pitch to him as RQ3 ("do
+RQ1 and RQ2 agree?"), not a reframe of his RQs. Either outcome is a paper.
+
+rgb (2026-12-20): the lexical gamble is that words capture the variance in
+behavior, with no perpendicular dimension; "mostly true for humans, but
+probably not entirely", "could easily be false for models". And: the
+dimensions beyond the Big Five are almost certainly real, just not stable in
+ordering or direction. Mechanism: near-degenerate eigenvalues rotate
+eigenvectors within a stable subspace (Davis-Kahan; North et al. 1982); item-
+pool density also sets ordering. So compare spectra + stable subspaces, not
+factor lists.
+
+Planned analyses (none run; register predictions before running):
+1. RQ1-vs-RQ2 congruence: each model's within-model matrix vs the cohort's
+   across-model profile matrix, raw and desirability-removed, matched n,
+   against the human version (human "language" half: encoder/GloVe proxy
+   unless human similarity-rating data turn up).
+2. Perpendicular-dimension span test: fraction of the default-assistant axis
+   inside the span of the 525 ENACT adjective directions (ridge; ENACT effdim
+   ~10), vs nulls (random vectors; covariance-matched vectors; random ~.15 at
+   d~3500). Draft prediction: mostly inside (desirability), perpendicular part
+   well above null, shared across models, format/register-linked.
+3. Subspace stability: bootstrap over respondents and over adjectives;
+   principal angles between k-dim subspaces; largest k reproducing above
+   null, per channel. Also check whether W14's "2-factor evaluative core" was
+   tested per factor or per subspace.
+4. Exploratory: cross-model behavioral variance on non-personality tasks
+   (MT-bench texts) predicted by SELF/JUDGE/ENACT profiles (n=46, thin).
+rgb's bet to log if wanted: lexical gamble mostly true for humans, false for models.
+Refs: Saucier & Goldberg 1998 "What is beyond the Big Five?"; Mõttus nuances.
+
+## ADOPTED (2026-12-20, rgb: "cover the remaining todos to fully incorporate the enact runs") — ENACT paper roster = ENACT_GATED (n = 46); joint axes K = 7 with marked axes
+
+- pkit.channels.ENACT_ROSTER = ENACT_GATED (was the 10). scripts/enact_roster_compare.py
+  (results/persona_vectors/enact_roster_compare.json; JUDGE at 56), n10 -> n20 -> n46:
+  ENACT vs HUMAN raw .733/.748/.758, level .752/.767/.776, top-removed .536/.539/.550;
+  vs JUDGE level .800/.809/.810; vs SELF level .651/.681/.695; PC1 share .296/.307/.296,
+  PC1 half-split .970/.990/.996; residual PR 9.6/10.2/10.3; cohort split-half
+  .951/.977/.989. No outlier: per-model r with the LOO mean .746 (Falcon3-3B) to .961
+  (Ministral-8B); the original member gemma3 is .773.
+- Joint axes refit on the new rosters (ENACT 46, JUDGE 56). K=7 axes = the Oct K=7
+  axes (|cos| >= .99), axes 5/6 swap order. Noise check (joint_diag_noise.py, 10
+  half-splits): axes 1-4, 6 replicate in every split (min >= .96); axis 5 (compound
+  words, REPRESENT-only) fails 1 of 10 (median .97, min .07); axis 7 (physical vs
+  character) median .79, min .50.
+- NON-CONVEXITY (rgb: "oh, we're not convex?"): no. The K=6 eigen-init lands in a
+  worse basin (loss 1.1396, slot 6 = slim/slender, the non-replicating axis) than a
+  warm start from the Oct axes (1.1254, slot 6 = well-to-do). Random inits mostly
+  stall at 1.19-1.69 within 500 iters. The weak axes are near-degenerate, so which
+  one takes the last slot depends on the start. joint_diag_channels.py now takes
+  --init (warm starts); stored K=6 is the warm-start fit. K=7 eigen and warm starts
+  agree (1.0749). K=8 splits the weak tail differently again (busy/young/short;
+  glamorous/handsome).
+- Figure (rgb: "leave more axes in, with asterisks"): fig_joint_axes now K=7; axes
+  failing any half-split carry a double dagger (* already means not-PSD on Judge),
+  footnote gives median/min |cos|. Names matched to the Oct K=7 fit by |cos|
+  (anchor words failed: "rude" loads most on axis 5). Old K=6 figure ->
+  fig_joint_axes_k6. Paper caption (_04-overall-results.qmd) still says K = 6:
+  rgb's text.
+- Slides Default Enact panel now on ENACT_ROSTER (46; was 49 minus 2). P25 stays
+  graded on its 47 (Qwen2.5-1.5B included); not rerun.
+- Paper data rebuilt (results/paper_data, 219 files; enact/ = 46 + metas, joint_diag
+  k6 + k7); cohort table E on 46 rows. HF upload + dvc update NOT yet done.
